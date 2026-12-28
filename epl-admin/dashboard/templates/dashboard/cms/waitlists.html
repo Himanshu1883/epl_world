@@ -1,0 +1,30 @@
+{% extends 'dashboard/base.html' %}{% load static %}
+{% block title %}Waitlist pages · TixTransfer{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dashboard/workspace.css' %}">
+<style>
+.waitlists{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:24px;align-items:start}
+.waitlists>section{background:white;border:1px solid #dee3ed;border-radius:16px;padding:22px}
+.waitlists label,.waitlists summary{display:block;font-weight:600;margin:12px 0 5px}
+.waitlists input:not([type=checkbox]),.waitlists textarea{box-sizing:border-box;width:100%;border:1px solid #cdd3e0;border-radius:8px;padding:10px;font:inherit}
+.waitlists fieldset,.waitlists article{border:0;border-top:1px solid #dee3ed;padding:14px 0;margin-top:14px;overflow-wrap:anywhere}
+.waitlists .errorlist{color:#a71831}.waitlists button{margin:12px 0}
+@media(max-width:820px){.waitlists{grid-template-columns:1fr}}
+</style>
+{% endblock %}
+{% block content %}
+<header class="ws-heading"><div><h1>Waitlist pages</h1><p>Write a separate introduction and FAQs for each language. They appear when the page has no fixtures.</p></div>
+<a class="ws-button" href="{% url 'dashboard:waitlists' %}">New page</a></header>
+<div class="waitlists"><section>
+<form method="post">{% csrf_token %}
+{{ form.as_p }}
+<h2>Frequently asked questions</h2>
+<p>Leave unused questions blank. Save the page to add another question.</p>
+{{ questions.management_form }}{{ questions.non_form_errors }}
+{% for q in questions %}<fieldset><legend>FAQ {{ forloop.counter }}</legend>{{ q.as_p }}</fieldset>{% endfor %}
+<button class="ws-button ws-button--primary">Save page</button>
+</form></section>
+<section><h2>Saved pages</h2><form method="get"><label for="search-path">Search by path</label><input id="search-path" name="q" value="{{ search }}"><button class="ws-button">Search</button></form>
+{% for item in pages %}<article><a href="{% url 'dashboard:waitlist-edit' item.pk %}">{{ item.path }}</a><br>{{ item.published|yesno:"Published,Draft" }}</article>{% empty %}<p>No matching pages.</p>{% endfor %}
+</section></div>
+{% endblock %}

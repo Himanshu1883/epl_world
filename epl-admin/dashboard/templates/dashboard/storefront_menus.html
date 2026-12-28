@@ -1,0 +1,54 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+{% block title %}Navigation &amp; footer · TixTransfer{% endblock %}
+{% block heading %}Navigation &amp; footer{% endblock %}
+{% block subtitle %}Open any menu item to manage its links. The preview follows your selection.{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dashboard/homepage-editor.css' %}">
+<link rel="stylesheet" href="{% static 'dashboard/menu-editor.css' %}">
+{% endblock %}
+{% block content %}
+{{ layout|json_script:'menu-layout' }}
+{{ catalog|json_script:'menu-catalog' }}
+<form id="menu-editor" class="hp me" method="post" data-version="{{ version }}">
+  {% csrf_token %}
+  <div class="me-toolbar">
+    <nav class="me-switch" aria-label="Layout">
+      <button type="button" data-action="header">Navbar</button>
+      <button type="button" data-action="footer">Footer</button>
+    </nav>
+    <button type="button" data-action="preview" aria-expanded="false" aria-controls="me-preview">Preview</button>
+    <div class="me-status" role="status">Published layout</div>
+    <div class="me-tools">
+      <button type="button" data-action="undo" disabled>Undo</button>
+      <button type="button" data-action="reset" disabled>Discard</button>
+      <button class="me-apply" type="submit" disabled>Save changes</button>
+    </div>
+  </div>
+  <div class="me-grid">
+    <section class="hp-panel me-main">
+        <nav class="me-trail" aria-label="Menu path"></nav>
+        <div class="me-head"><div><h2 id="me-title"></h2><p id="me-info"></p></div>
+          <button type="button" data-action="add" class="me-add"></button>
+        </div>
+        <div id="me-heading"></div>
+        <div id="me-search"><input type="search" placeholder="Filter by name or destination" aria-label="Filter links"></div>
+        <div id="me-items"></div>
+        <div id="me-extra"></div>
+    </section>
+    <aside id="me-preview" class="hp-panel me-preview" aria-label="Storefront preview">
+      <div class="me-preview-bar">
+        <span>Live preview</span>
+        <div role="group" aria-label="Preview language">
+          <button type="button" data-action="en" aria-pressed="true">English</button>
+          <button type="button" data-action="ar" aria-pressed="false">العربية</button>
+        </div>
+      </div>
+      <div class="me-sample" data-logo="{{ logo }}" data-brand="{{ brand }}"></div>
+      <p class="me-tip">Select a link in the preview to edit it. Changes go live when you save.</p>
+    </aside>
+  </div>
+  <noscript>Enable JavaScript to edit the navigation.</noscript>
+</form>
+{% endblock %}
+{% block extra_scripts %}<script src="{% static 'dashboard/menu-editor.js' %}" defer></script>{% endblock %}

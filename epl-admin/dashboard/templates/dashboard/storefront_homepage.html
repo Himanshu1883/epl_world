@@ -1,0 +1,202 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+{% block title %}Homepage editor · TixTransfer{% endblock %}
+{% block heading %}Homepage editor{% endblock %}
+{% block subtitle %}Choose what visitors see on the homepage.{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'dashboard/homepage-editor.css' %}">{% endblock %}
+{% block main_class %} hp-main{% endblock %}
+{% block content %}
+<div class="hp">
+  <div class="hp-bar">
+    <div class="hp-state{% if publication.error or not publication.digest or publication.requested_revision != publication.built_revision %} pending{% endif %}" role="status">
+      {% if publication.error %}Publish failed · Previous version still live{% elif not publication.digest or publication.requested_revision != publication.built_revision %}Publication pending{% else %}Published <span>{{ publication.built_at|date:"j M Y, H:i" }}</span>{% endif %}
+    </div>
+    <div class="hp-tools">
+      <a href="{% url 'dashboard:storefront-menus' %}">{% include 'dashboard/includes/sidebar_icon.html' with name='topbar' %} Navigation &amp; footer</a>
+      <a href="{% url 'dashboard:storefront-settings' %}">{% include 'dashboard/includes/sidebar_icon.html' with name='settings' %} Site settings</a>
+      <a href="{% url 'dashboard:cms-media' %}">{% include 'dashboard/includes/sidebar_icon.html' with name='image' %} Media library</a>
+      <a href="{% url 'dashboard:catalog-config' %}">API &amp; sync</a>
+      {% if preview_url %}<a class="hp-btn" href="{{ preview_url }}" target="_blank" rel="noopener">Open storefront ↗</a>{% endif %}
+    </div>
+  </div>
+  <div class="hp-layout">
+    <aside class="hp-panel hp-rail">
+      <details class="hp-new">
+        <summary>＋ New section</summary>
+        <form method="post">{% csrf_token %}
+          <label>Section title<input name="title" maxlength="255" placeholder="Weekend picks" required></label>
+          <button class="hp-btn primary" name="action" value="create_section">Create section</button>
+        </form>
+      </details>
+      <nav aria-label="Homepage sections">
+        {% for link in section_links %}
+          {% ifchanged link.area %}<div class="hp-caption">{{ link.area }}</div>{% endifchanged %}
+          <a href="?section={{ link.key }}" {% if link.key == section_key %}aria-current="page"{% endif %}>
+            {% include 'dashboard/includes/sidebar_icon.html' with name=link.icon %}
+            <span>{{ link.title }}</span>
+            {% if not link.visible %}<small>Hidden</small>{% elif link.kind != 'personal' %}<small>{{ link.count }}</small>{% endif %}
+          </a>
+        {% endfor %}
+      </nav>
+      <form class="hp-switch" method="get">
+        <select name="section" aria-label="Select a section">
+          {% for link in section_links %}<option value="{{ link.key }}" {% if link.key == section_key %}selected{% endif %}>{{ link.area }} · {{ link.title }}</option>{% endfor %}
+        </select>
+        <button class="hp-btn">Go</button>
+      </form>
+    </aside>
+    <div class="hp-body">
+      <section class="hp-panel" id="selection">
+        <div class="hp-header">
+          <div>
+            <div class="hp-inline">
+              <h2>{{ current.heading }}</h2>
+              {% if not current.visible %}<span class="hp-badge">Hidden</span>
+              {% else %}<span class="hp-badge good">Visible</span>{% endif %}
+              {% if current.kind != 'personal' %}<span class="hp-badge">{{ current.mode|capfirst }}</span>{% endif %}
+            </div>
+            {% if current.kind == 'personal' %}<p>Visitors see their own history. You can rename, move or hide this section.</p>
+            {% else %}<p>{{ current.items|length }} of {{ limit }} slots used{% if unpriced_count %} · {{ unpriced_count }} without a current price{% endif %}</p>{% endif %}
+          </div>
+          {% if current.kind != 'personal' %}<a class="hp-btn primary" href="#catalogue">{% if is_catalog %}Browse catalogue{% elif current.kind == 'links' %}Add link{% else %}Add card{% endif %} ↓</a>{% endif %}
+        </div>
+        {% if pick_tabs %}
+        <nav class="hp-pick-tabs" aria-label="Event picks categories">
+          {% for tab in pick_tabs %}
+          <a href="?section=picks&amp;picks_tab={{ tab.key }}#selection"{% if tab.key == picks_tab %} aria-current="page"{% endif %}>
+            {{ tab.label }} <span>{{ tab.count }}</span>
+          </a>
+          {% endfor %}
+        </nav>
+        {% endif %}
+        <details class="hp-settings" {% if settings_form.is_bound %}open{% endif %}>
+          <summary>{% include 'dashboard/includes/sidebar_icon.html' with name='settings' %} Section settings</summary>
+          <form method="post" class="hp-fields">{% csrf_token %}
+            <input type="hidden" name="section" value="{{ section_key }}">{% if picks_tab %}<input type="hidden" name="picks_tab" value="{{ picks_tab }}">{% endif %}
+            {% for field in settings_hidden %}{{ field.as_hidden }}{% endfor %}
+            {% for field in settings_fields %}<div>{{ field.label_tag }} {{ field }} {{ field.errors }}{% if field.help_text %}<p id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}</div>{% endfor %}
+            <div class="hp-full"><button class="hp-btn primary" name="action" value="settings">Save settings</button></div>
+          </form>
+          {% if is_custom %}<form method="post" class="hp-pad" data-confirm="Delete this section and all its cards?">{% csrf_token %}
+            <input type="hidden" name="section" value="{{ section_key }}">{% if picks_tab %}<input type="hidden" name="picks_tab" value="{{ picks_tab }}">{% endif %}<button class="hp-btn danger" name="action" value="delete_section">Delete custom section</button>
+          </form>{% endif %}
+        </details>
+        {% if current.kind != 'personal' %}
+          {% if current.kind == 'events' %}
+          <div class="hp-note{% if unpriced_count %} warning{% endif %}">{% include 'dashboard/includes/sidebar_icon.html' with name='ticket' %}
+            Prices update automatically. Your selected cards keep their order. New events need a price to be added or used as replacements.
+          </div>
+          {% endif %}
+          {% if section_key == "competitions" %}
+            <div class="hp-note">{% include 'dashboard/includes/sidebar_icon.html' with name='image' %}<span>Manage shared artwork in <a href="{% url 'dashboard:tournaments' %}">Tournaments</a>.</span></div>
+          {% endif %}
+          {% if selection_cards %}
+          <form method="post" id="hp-remove" class="hp-bulk" data-confirm="Remove the selected cards from this section?">{% csrf_token %}
+            <input type="hidden" name="section" value="{{ section_key }}">{% if picks_tab %}<input type="hidden" name="picks_tab" value="{{ picks_tab }}">{% endif %}
+            <label><input id="hp-all" type="checkbox"> Select all</label>
+            <button class="hp-link danger" name="action" value="bulk_remove">Remove selected</button>
+          </form>
+          {% endif %}
+          {% for card in selection_cards %}
+          <article class="hp-row{% if current.kind == 'events' and not card.price %} unavailable{% endif %}">
+            <div class="hp-line">
+              <input type="checkbox" form="hp-remove" name="references" value="{{ card.ref }}" aria-label="Select {% firstof card.name card.title %}">
+              <span class="hp-order">{{ forloop.counter|stringformat:"02d" }}</span>
+              {% include 'dashboard/includes/homepage_card.html' %}
+              <div class="hp-controls">
+                <form method="post">{% csrf_token %}
+                  <input type="hidden" name="section" value="{{ section_key }}">{% if picks_tab %}<input type="hidden" name="picks_tab" value="{{ picks_tab }}">{% endif %}<input type="hidden" name="reference" value="{{ card.ref }}">
+                  <button name="action" value="up" title="Move up" aria-label="Move card {{ forloop.counter }} up" {% if forloop.first %}disabled{% endif %}><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+                  <button name="action" value="down" title="Move down" aria-label="Move card {{ forloop.counter }} down" {% if forloop.last %}disabled{% endif %}><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                  {% if is_catalog %}<a href="?{{ section_query }}&amp;replace={{ card.ref|urlencode:'' }}#catalogue" title="Replace card" aria-label="Replace card {{ forloop.counter }}"><svg viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg><span>Replace</span></a>{% endif %}
+                  <button class="danger" name="action" value="remove" data-confirm="Remove this card from the section?" title="Remove" aria-label="Remove card {{ forloop.counter }}"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button>
+                </form>
+              </div>
+            </div>
+            <details class="hp-edit">
+              <summary aria-label="Edit card {{ forloop.counter }}" title="Edit card"><svg viewBox="0 0 24 24"><path d="M4 16L16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg></summary>
+              <form class="hp-fields" method="post" enctype="multipart/form-data">{% csrf_token %}
+                <input type="hidden" name="section" value="{{ section_key }}">{% if picks_tab %}<input type="hidden" name="picks_tab" value="{{ picks_tab }}">{% endif %}<input type="hidden" name="reference" value="{{ card.ref }}">
+                {% include 'dashboard/includes/homepage_fields.html' %}
+                <div class="hp-full"><button class="hp-btn primary" name="action" value="update">Save changes</button></div>
+              </form>
+            </details>
+          </article>
+          {% empty %}<div class="hp-empty">No cards selected{% if picks_tab %} in this category{% endif %}. Add a card below.</div>{% endfor %}
+        {% endif %}
+      </section>
+      {% if current.kind != 'personal' %}
+      <section class="hp-panel" id="catalogue" data-live-search="off">
+        {% if is_catalog %}
+        <div class="hp-header">
+          <div>
+            <h2>{% if replacing %}Replace {% firstof replacing.name replacing.title %}{% else %}Card catalogue{% endif %}</h2>
+            <p>{% if replacing %}{% if current.kind == 'events' %}{% if replacing.price %}From {{ replacing.price }}{% else %}No price{% endif %} · {% endif %}Your replacement will keep this position.{% elif not free_slots %}All slots are full. Use Replace on a selected card to swap it.{% else %}Choose up to {{ free_slots }} card{{ free_slots|pluralize }}.{% if current.mode == 'automatic' %} Adding a card switches this section to manual selection.{% endif %}{% endif %}</p>
+          </div>
+          <a class="hp-link" href="?{{ section_query }}#selection">{% if replacing %}Cancel replacement{% else %}Back to selection ↑{% endif %}</a>
+        </div>
+        <form class="hp-search" action="#catalogue" method="get">
+          <input type="hidden" name="section" value="{{ section_key }}">{% if picks_tab %}<input type="hidden" name="picks_tab" value="{{ picks_tab }}">{% endif %}
+          {% if replacing %}<input type="hidden" name="replace" value="{{ replacing.ref }}">{% endif %}
+          <label>{% include 'dashboard/includes/sidebar_icon.html' with name='search' %}<input type="search" name="q" value="{{ query }}" aria-label="Search catalogue" placeholder="{% if current.kind == 'events' %}Search by event, team, artist or venue{% else %}Search by name{% endif %}" maxlength="120"></label>
+          {% if current.kind == 'events' %}
+          <select name="price" aria-label="Price filter">
+            <option value="">All · priced first</option>
+            <option value="priced" {% if price_filter == 'priced' %}selected{% endif %}>With price</option>
+            <option value="missing" {% if price_filter == 'missing' %}selected{% endif %}>No price</option>
+          </select>
+          {% endif %}
+          <button class="hp-btn">Search</button>
+          {% if query or price_filter %}<a class="hp-link" href="?{{ section_query }}{% if replacing %}&amp;replace={{ replacing.ref|urlencode:'' }}{% endif %}#catalogue">Reset</a>{% endif %}
+        </form>
+        <form method="post" enctype="multipart/form-data" id="hp-add" data-limit="{% if replacing %}1{% else %}{{ free_slots }}{% endif %}">{% csrf_token %}
+          <input type="hidden" name="section" value="{{ section_key }}">{% if picks_tab %}<input type="hidden" name="picks_tab" value="{{ picks_tab }}">{% endif %}
+          {% if replacing %}<input type="hidden" name="reference" value="{{ replacing.ref }}">{% endif %}
+          <div class="hp-bulk">
+            <span>{{ page_obj.paginator.count }} result{{ page_obj.paginator.count|pluralize }}</span>
+            {% if current.kind == 'events' %}<span>Starting price</span>{% endif %}
+          </div>
+          {% for card in page_obj %}
+            <label class="hp-option hp-line{% if card.disabled %} muted{% endif %}">
+              <input {% if replacing %}type="radio" name="replacement"{% else %}type="checkbox" name="references"{% endif %} value="{{ card.ref }}" {% if card.disabled or not replacing and not free_slots %}disabled{% endif %}>
+              {% include 'dashboard/includes/homepage_card.html' %}
+            </label>
+          {% empty %}<div class="hp-empty">No matches. Try another name or change the price filter.</div>{% endfor %}
+          {% if page_obj %}
+            {% include 'dashboard/includes/pager.html' with page_anchor='#catalogue' %}
+            {% if replacing or free_slots %}
+              <details class="hp-settings hp-custom">
+                <summary>Customise a single card</summary>
+                <div class="hp-fields">{% include 'dashboard/includes/homepage_fields.html' with optional=True %}</div>
+              </details>
+              <div class="hp-foot">
+                <span role="status" id="hp-count">Select a card</span>
+                {% if replacing %}<button class="hp-btn primary" name="action" value="replace">Replace card</button>
+                {% else %}<button class="hp-btn primary" name="action" value="bulk_add">Add selected</button>{% endif %}
+              </div>
+            {% endif %}
+          {% endif %}
+        </form>
+        {% else %}
+        <div class="hp-header"><h2>Add {% if current.kind == 'links' %}a link{% else %}a card{% endif %}</h2></div>
+        <form method="post" class="hp-fields" enctype="multipart/form-data">{% csrf_token %}
+          <input type="hidden" name="section" value="{{ section_key }}">{% if picks_tab %}<input type="hidden" name="picks_tab" value="{{ picks_tab }}">{% endif %}
+          {% include 'dashboard/includes/homepage_fields.html' %}
+          <div class="hp-full"><button class="hp-btn primary" name="action" value="add">Add {% if current.kind == 'links' %}link{% else %}card{% endif %}</button></div>
+        </form>
+        {% endif %}
+      </section>
+      {% endif %}
+      <nav class="hp-tools hp-resources" aria-label="Manage catalogue records">
+        <span>Manage records</span>
+        <a href="{% url 'dashboard:events' %}">Events</a>
+        <a href="{% url 'dashboard:tournaments' %}">Competitions</a>
+        <a href="{% url 'dashboard:performers' %}">Clubs &amp; artists</a>
+        <a href="{% url 'dashboard:venues' %}">Venues</a>
+        <a href="{% url 'dashboard:categories' %}">Categories</a>
+      </nav>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_scripts %}{{ block.super }}<script defer src="{% static 'dashboard/homepage-editor.js' %}"></script>{% endblock %}

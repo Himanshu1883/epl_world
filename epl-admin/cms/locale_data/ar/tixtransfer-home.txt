@@ -1,0 +1,752 @@
+Football tickets|تذاكر كرة القدم
+Concert tickets|تذاكر الحفلات
+Sports|الرياضة
+Other tickets|تذاكر أخرى
+Sell tickets|بع تذاكرك
+Track order|تتبّع طلبك
+Football · Concerts · Live events|كرة القدم · الحفلات · الفعاليات المباشرة
+Find your next|اكتشف فعاليتك
+live event.|القادمة
+Search events, teams or artists|ابحث عن فعالية أو فريق أو فنان
+Search|بحث
+Popular|الأكثر بحثًا
+Top competitions|أبرز البطولات
+View all|عرض الكل
+Trending events|الفعاليات الرائجة
+Starting from|تبدأ الأسعار من
+Request ticket|اطلب تذكرة
+Recently viewed|شاهدت مؤخرًا
+Guides you visit in this browser appear under Recently viewed on the homepage.|ستجد الأدلة التي تتصفّحها من هذا المتصفح في قسم «شاهدت مؤخرًا» على الصفحة الرئيسية.
+Top football clubs|أبرز أندية كرة القدم
+Club|نادٍ
+Top artists|أبرز الفنانين
+Artist|فنان
+Top football matches|أبرز مباريات كرة القدم
+Artists on tour|الجولات الغنائية
+More live sports|المزيد من الفعاليات الرياضية
+Event picks|فعاليات اخترناها لك
+Event calendar|تقويم الفعاليات
+Football|كرة القدم
+Concerts|الحفلات
+Concert|حفلة موسيقية
+Other sports|رياضات أخرى
+Top cities|أبرز المدن
+City guide|دليل المدينة
+Popular venues|أشهر الملاعب والقاعات
+Browse by category|تصفّح حسب الفئة
+Category|الفئة
+Comedy|الكوميديا
+Cricket|الكريكيت
+Culture, Theatre & Arts|الثقافة والمسرح والفنون
+F1|فورمولا 1
+Golf|الغولف
+LA 2028|لوس أنجلوس 2028
+Rugby|الرغبي
+Sightseeing|الجولات السياحية
+Tennis|التنس
+Music|الموسيقى
+Frequently asked questions|الأسئلة الشائعة
+How do I find an event?|كيف أجد الفعالية التي أبحث عنها؟
+Search for a team, artist or venue, or use the calendar to filter by city and date.|ابحث باسم الفريق أو الفنان أو مكان الفعالية، أو استخدم التقويم لتصفية النتائج حسب المدينة والتاريخ.
+Where can I check current ticket availability?|كيف أعرف إن كانت التذاكر متاحة الآن؟
+Open an event card to browse ticket options on TixTransfer.|اضغط على بطاقة الفعالية للاطّلاع على التذاكر المتاحة على TixTransfer.
+Where are my recently viewed guides?|أين أجد الأدلة التي تصفّحتها مؤخرًا؟
+YOUR TICKET MARKETPLACE|منصّتك لبيع التذاكر وشرائها
+Why TixTransfer?|لماذا تختار TixTransfer؟
+Plan a matchday or concert trip around your club, your artist or your destination.|خطّط لحضور مباراة فريقك المفضّل أو حفلة فنانك المفضّل، أو اكتشف الفعاليات في وجهتك القادمة.
+Find your tickets|ابحث عن تذاكرك
+Find your next live event|اكتشف فعاليتك القادمة
+Browse football, concerts and other live events by date or destination. Find an occasion that fits your plans.|تصفّح مباريات كرة القدم والحفلات وغيرها من الفعاليات حسب التاريخ أو الوجهة، واختر ما يناسب خططك.
+Choose the seats that suit you|اختر المقاعد التي تناسبك
+Explore ticket listings by section, price and quantity. Review the seating and delivery details before you choose.|قارن التذاكر حسب القسم والسعر والعدد، وراجع تفاصيل المقاعد وطريقة استلام التذاكر قبل الاختيار.
+Buy tickets or send a request|اشترِ تذاكرك أو أرسل طلبًا
+Continue to checkout when tickets are available. If an event has no listings, send a ticket request to our team.|إذا توفّرت التذاكر، تابع إلى صفحة الدفع لإتمام الشراء. وإذا لم تجد تذاكر معروضة، فأرسل طلبك إلى فريقنا.
+Plan your event|خطّط لحضور الفعالية
+Plan your live experience|خطّط لحضور الفعالية
+Choose your destination|اختر وجهتك
+Discover matches, concerts and live events in the city you’re visiting—or find something close to home.|اكتشف المباريات والحفلات والفعاليات في المدينة التي تزورها، أو ابحث عن فعالية قريبة منك.
+Browse cities|تصفّح المدن
+Get to know the venue|تعرّف على مكان الفعالية
+Explore stadiums and arenas, then check the event’s seating map and listing details to choose your spot.|استكشف الملاعب والقاعات، ثم راجع خريطة المقاعد وتفاصيل التذاكر لتختار مقعدك.
+Explore venues|استكشف الملاعب والقاعات
+Get ready for the event|استعدّ للفعالية
+Review your ticket type, delivery instructions and event details. Recheck the date and venue before travelling.|راجع نوع تذكرتك وتعليمات استلامها وتفاصيل الفعالية، وتأكّد من موعدها ومكانها قبل السفر.
+Read the FAQs|اطّلع على الأسئلة الشائعة
+Your next live experience starts here.|تجربتك القادمة تبدأ من هنا
+Explore football fixtures, discover artists on tour, and plan your next event by city or venue.|تصفّح مواعيد مباريات كرة القدم وجولات الفنانين، وخطّط لحضور فعاليتك القادمة حسب المدينة أو المكان.
+Find tickets|ابحث عن تذاكر
+Explore|استكشف
+All sports|جميع الرياضات
+Cities|المدن
+Venues|الملاعب والقاعات
+Popular clubs|أشهر الأندية
+Support|الدعم
+Help centre|مركز المساعدة
+Contact us|تواصل معنا
+About TixTransfer|عن TixTransfer
+Legal|معلومات قانونية
+Terms and conditions|الشروط والأحكام
+Privacy policy|سياسة الخصوصية
+Explore by city|استكشف حسب المدينة
+Event dates and venues may change. Check the event details before making travel plans.|قد تتغيّر مواعيد الفعاليات وأماكنها. راجع تفاصيل الفعالية قبل التخطيط للسفر.
+Blog|المدوّنة
+Live event|فعالية مباشرة
+Venue|مكان الفعالية
+Venue to be confirmed|سيُحدّد المكان لاحقًا
+Champions League|دوري أبطال أوروبا
+Premier League|الدوري الإنجليزي الممتاز
+Serie A|الدوري الإيطالي
+La Liga|الدوري الإسباني
+Bundesliga|الدوري الألماني
+Ligue 1|الدوري الفرنسي
+Six Nations|بطولة الأمم الست للرغبي
+Coppa Italia|كأس إيطاليا
+Conference League|دوري المؤتمر الأوروبي
+Europa League|الدوري الأوروبي
+Arsenal|أرسنال
+Manchester United|مانشستر يونايتد
+Nottingham Forest|نوتنغهام فورست
+Sunderland|سندرلاند
+Newcastle United|نيوكاسل يونايتد
+Liverpool|ليفربول
+Tottenham Hotspur|توتنهام هوتسبير
+Real Madrid|ريال مدريد
+Barcelona|برشلونة
+Manchester City|مانشستر سيتي
+Bayern Munich|بايرن ميونخ
+Juventus|يوفنتوس
+Chelsea|تشيلسي
+France|فرنسا
+Wales|ويلز
+Scotland|اسكتلندا
+Italy|إيطاليا
+England|إنجلترا
+Ireland|أيرلندا
+Monza|مونزا
+Bologna|بولونيا
+Palermo|باليرمو
+Napoli|نابولي
+Fiorentina|فيورنتينا
+Braga|براغا
+KF Egnatia|إغناتيا
+Ajax|أياكس
+Getafe|خيتافي
+Inter Escaldes|إنتر إسكالديس
+AGF|آرهوس
+Atalanta|أتالانتا
+Mjällby AIF|ميالبي
+Frosinone Calcio|فروزينوني
+Lazio|لاتسيو
+Lecce|ليتشي
+Inter Milan|إنتر ميلان
+Brentford|برينتفورد
+Leeds United|ليدز يونايتد
+Fulham|فولهام
+Bournemouth|بورنموث
+Coventry City|كوفنتري سيتي
+Sassuolo|ساسولو
+Parma|بارما
+Hull City|هال سيتي
+Celine Dion|سيلين ديون
+Janet Jackson|جانيت جاكسون
+Kanye West|كانييه ويست
+Ms. Lauryn Hill|لورين هيل
+Wyclef Jean|وايكلف جان
+Oasis|أواسيس
+Saadiyat Nights - Janet Jackson|ليالي السعديات – جانيت جاكسون
+Saadiyat Nights - Ms. Lauryn Hill & Wyclef Jean|ليالي السعديات – لورين هيل ووايكلف جان
+London New Years Eve Fireworks|ألعاب لندن النارية ليلة رأس السنة
+London Fireworks|عروض الألعاب النارية في لندن
+Emirates Stadium|ملعب الإمارات
+Old Trafford|أولد ترافورد
+Anfield|أنفيلد
+Stamford Bridge|ستامفورد بريدج
+Etihad|ملعب الاتحاد
+Etihad Stadium|ملعب الاتحاد
+Tottenham Hotspur Stadium|ملعب توتنهام هوتسبير
+Wembley Stadium|ملعب ويمبلي
+Allianz Arena|أليانز أرينا
+Saadiyat Island|جزيرة السعديات
+Paris La Défense Arena|باريس لا ديفانس أرينا
+Stade de France|ستاد دو فرانس
+Murrayfield Stadium|ملعب مورايفيلد
+Twickenham Stadium|ملعب تويكنهام
+Principality Stadium|ملعب برينسيباليتي
+Allianz Stadium|ملعب أليانز
+Stadio Renato Dall Ara|ملعب ريناتو دال آرا
+Diego Armando Maradona|ملعب دييغو أرماندو مارادونا
+Estádio Municipal de Braga|ملعب براغا البلدي
+Johan Cruijff ArenA|ملعب يوهان كرويف
+Nou Estadi Encamp|ملعب إنكامب الجديد
+New Balance Arena|نيو بالانس أرينا
+Estadio Benito Stripe|ملعب بينيتو ستيربي
+Stadio Via del mare|ملعب فيا ديل ماري
+Gtech Community Stadium|ملعب جي تك كوميونيتي
+Elland Road|إيلاند رود
+Vitality Stadium|ملعب فيتاليتي
+Mapei Stadium - Città del Tricolore|ملعب مابي – تشيتا ديل تريكولوري
+London|لندن
+Manchester|مانشستر
+Abu Dhabi|أبوظبي
+Paris|باريس
+Nanterre|نانتير
+Saint-Denis|سان دوني
+Edinburgh|إدنبرة
+Cardiff|كارديف
+Turin|تورينو
+Amsterdam|أمستردام
+Encamp|إنكامب
+Bergamo|بيرغامو
+Frosinone|فروزينوني
+Leeds|ليدز
+Reggio Emilia|ريدجو إميليا
+Adelaide|أديلايد
+Angers|أنجيه
+Athens|أثينا
+Augsburg|آوغسبورغ
+Auxerre|أوكسير
+Berlin|برلين
+Bilbao|بلباو
+Birmingham|برمنغهام
+Brest|بريست
+From the stands to the front of the stage, find your next live experience. Explore seller listings, choose your seats and take the next step towards being there.|من المدرّجات إلى الصفوف الأمامية للحفلات، اكتشف فعاليتك القادمة وقارن عروض التذاكر واختر مقعدك.
+Explore venues ↗|استكشف الملاعب والقاعات ↖
+Browse destinations ↗|تصفّح الوجهات ↖
+Find a fixture|ابحث عن مباراة
+Search by team, artist or competition.|ابحث باسم الفريق أو الفنان أو البطولة.
+Choose your date|اختر الموعد
+Explore dates and venues that fit your plans.|تصفّح المواعيد والأماكن التي تناسب خططك.
+Browse tickets|تصفّح التذاكر
+Continue to TixTransfer for current ticket options.|تابع إلى TixTransfer للاطّلاع على التذاكر المتاحة.
+Football clubs|أندية كرة القدم
+Competitions|البطولات
+Artists|الفنانون
+Explore upcoming events on TixTransfer.|اكتشف الفعاليات القادمة على TixTransfer.
+Help|المساعدة
+Search by team, artist or city to find a date that fits your plans.|ابحث باسم الفريق أو الفنان أو المدينة لتجد الموعد المناسب لك.
+Read more|اقرأ المزيد
+Boxing|الملاكمة
+BMX Freestyle|الدراجات الهوائية الحرة
+BMX Racing|سباقات دراجات بي إم إكس
+Cycling|ركوب الدراجات
+Oasis Concerts 2027|حفلات أواسيس 2027
+Kanye West in Abu Dhabi|كانييه ويست في أبوظبي
+Dubai|دبي
+United Kingdom|المملكة المتحدة
+United Arab Emirates|الإمارات العربية المتحدة
+Berlin, Germany|برلين، ألمانيا
+Archery Summer Games 2028|الرماية بالقوس والسهم في الألعاب الصيفية 2028
+Artistic Gymnastics Summer Games 2028|الجمباز الفني في الألعاب الصيفية 2028
+Artistic Swimming Summer Games 2028|السباحة الفنية في الألعاب الصيفية 2028
+Ashes Series|سلسلة آشز للكريكيت
+Athletics Track & Field Summer Games 2028|ألعاب القوى في الألعاب الصيفية 2028
+Zayed Sports City Stadium|استاد مدينة زايد الرياضية
+Etihad-Stadium|ملعب الاتحاد
+Aviva Stadium|ملعب أفيفا
+Dublin|دبلن
+Bahrain Grand Prix 2027|جائزة البحرين الكبرى 2027
+Bahrain International Circuit|حلبة البحرين الدولية
+Bahrain Formula 1|فورمولا 1 البحرين
+Japanese Grand Prix 2027|جائزة اليابان الكبرى 2027
+Suzuka International Racing Circuit|حلبة سوزوكا الدولية
+Japanese Formula 1|فورمولا 1 اليابان
+Chinese Grand Prix 2026|جائزة الصين الكبرى 2026
+Shanghai International Circuit|حلبة شنغهاي الدولية
+Chinese Formula 1|فورمولا 1 الصين
+Miami Grand Prix 2027|جائزة ميامي الكبرى 2027
+Miami International Autodrome|حلبة ميامي الدولية
+Miami|ميامي
+USA Formula 1|فورمولا 1 الولايات المتحدة
+From stadium to stage.|من الملعب إلى المسرح
+Find your tickets.|ابحث عن تذاكرك
+Navigation|التنقّل
+Upcoming events|الفعاليات القادمة
+No clubs with upcoming events in this competition.|لا توجد أندية لديها مباريات قادمة في هذه البطولة.
+No upcoming events for this club.|لا توجد مباريات قادمة لهذا النادي.
+Menu temporarily unavailable. Open the competition to browse events.|القائمة غير متاحة مؤقتًا. افتح صفحة البطولة لتصفّح الفعاليات.
+Santiago Bernabeu|سانتياغو برنابيو
+Madrid|مدريد
+Test Event -- Seller Integration DO NOT BUY|فعالية تجريبية لاختبار ربط البائع — يُرجى عدم الشراء
+Test Stadium|ملعب تجريبي
+Chicago|شيكاغو
+Levante|ليفانتي
+Brighton & Hove Albion|برايتون أند هوف ألبيون
+Craven Cottage|كرافن كوتيج
+testing|اختبار
+Ipswich Town|إيبسويتش تاون
+AMEX Community Stadium|ملعب أميكس
+Brighton|برايتون
+Bayer Leverkusen|باير ليفركوزن
+Eintracht Frankfurt|آينتراخت فرانكفورت
+Bay Arena|باي أرينا
+Leverkusen|ليفركوزن
+SC Freiburg|فرايبورغ
+Stuttgart|شتوتغارت
+Europa-Park Stadium|ملعب يوروبا بارك
+Freiburg|فرايبورغ
+Werder Bremen|فيردر بريمن
+Munich|ميونخ
+Union Berlin|يونيون برلين
+Hoffenheim|هوفنهايم
+Stadion An der Alten Försterei|ملعب آن دير ألتن فورستراي
+Mainz 05|ماينتس 05
+FC Koln|كولن
+Opel Arena|أوبل أرينا
+Mainz|ماينتس
+RB Leipzig|آر بي لايبزيغ
+Borussia Dortmund|بوروسيا دورتموند
+Red Bull Arena Leipzig|ريد بول أرينا لايبزيغ
+Leipzig|لايبزيغ
+Summer Games 2028|الألعاب الصيفية 2028
+Oasis concert|حفلة أواسيس
+Gillette Stadium concert|حفلة في ملعب جيليت
+Foxborough|فوكسبره
+Gillette Stadium|ملعب جيليت
+ABN AMRO Open 2027 - Session 9 (morning/afternoon)|بطولة إيه بي إن أمرو المفتوحة 2027 – الفترة التاسعة (صباحًا وبعد الظهر)
+Ahoy Rotterdam|أهوي روتردام
+Los Angeles|لوس أنجلوس
+Rugby World Cup 2027|كأس العالم للرغبي 2027
+Australia|أستراليا
+Hong Kong Pool A Men's Rugby World Cup 2027|هونغ كونغ – المجموعة الأولى في كأس العالم للرغبي للرجال 2027
+Adelaide Oval|ملعب أديلايد أوفال
+Hong Kong|هونغ كونغ
+Perth Stadium|ملعب بيرث
+Burswood|بورسوود
+Rugby Union|اتحاد الرغبي
+Tonga - Rugby World Cup 2027|تونغا – كأس العالم للرغبي 2027
+Brisbane Stadium|ملعب بريزبن
+Pomona|بومونا
+Zimbabwe|زيمبابوي
+Zimbabwe Pool F Men's Rugby World Cup 2027|زيمبابوي – المجموعة السادسة في كأس العالم للرغبي للرجال 2027
+New Zealand|نيوزيلندا
+Chile|تشيلي
+USA|الولايات المتحدة
+Aston Villa|أستون فيلا
+Everton|إيفرتون
+City Ground|سيتي غراوند
+Nottingham|نوتنغهام
+Crystal Palace|كريستال بالاس
+Stadium of Light|ملعب النور
+Allianz Stadion|ملعب أليانز
+Taylor Swift|تايلور سويفت
+Dua Lipa|دوا ليبا
+Baku|باكو
+2028 Stadium|ملعب 2028
+3 Arena|ثري أرينا
+713 Music Hall|قاعة 713 الموسيقية
+A. Le Coq Arena|إيه لو كوك أرينا
+ABBA Arena|آبا أرينا
+AEK Athens|أيك أثينا
+AS Roma|روما
+Accor Stadium|ملعب أكور
+Ahmad Bin Ali Stadium|استاد أحمد بن علي
+Atletico Madrid|أتلتيكو مدريد
+Benteler Arena|بنتيلر أرينا
+Bodø/Glimt|بودو غليمت
+Borussia Monchengladbach|بوروسيا مونشنغلادباخ
+Borussia Park|بوروسيا بارك
+Club Brugge|كلوب بروج
+Como FC|كومو
+Deutsche Bank Park|دويتشه بنك بارك
+EFL Championship|دوري الدرجة الأولى الإنجليزي
+EFL Cup|كأس رابطة الأندية الإنجليزية
+Elversberg|إلفرسبرغ
+Euro 2028|كأس أمم أوروبا 2028
+FA Cup|كأس الاتحاد الإنجليزي
+FC Porto|بورتو
+Fenerbahce|فنربخشة
+Feyenoord|فينورد
+Galatasaray|غلطة سراي
+Hamburg|هامبورغ
+Hamburger SV|هامبورغ
+Italian Super Cup|كأس السوبر الإيطالي
+Lask|لاسك لينتس
+Lens|لانس
+Liga Portugal|الدوري البرتغالي
+Lille|ليل
+MHPArena|إم إتش بي أرينا
+Max Amini at Dubai Opera 10PM|ماكس أميني في دبي أوبرا – العاشرة مساءً
+Max Amini at Dubai Opera 6PM|ماكس أميني في دبي أوبرا – السادسة مساءً
+Nations League|دوري الأمم الأوروبية
+OPAP Arena|أوباب أرينا
+PSV Eindhoven|آيندهوفن
+Paderborn|بادربورن
+Paris Saint-Germain|باريس سان جيرمان
+Real Betis|ريال بيتيس
+Rhein Energie Stadion|ملعب راين إنرغي
+Rhein Neckar Arena|راين نيكار أرينا
+SK Slovan Bratislava|سلوفان براتيسلافا
+Sabah FK|صباح
+Schalke|شالكه
+Shakhtar Donetsk|شاختار دونيتسك
+Signal Iduna Park|سيغنال إيدونا بارك
+Slavia Praha|سلافيا براغ
+Spanish Super Cup|كأس السوبر الإسباني
+Sporting CP|سبورتينغ لشبونة
+Super Lig|الدوري التركي الممتاز
+TBC|يُحدّد لاحقًا
+Team 1|الفريق الأول
+Team 2|الفريق الثاني
+The Weserstadion|ملعب فيزر
+Veltins Arena|فيلتينس أرينا
+Viking FK|فيكينغ
+Villarreal CF|فياريال
+Volksparkstadion Hamburg|ملعب فولكسبارك في هامبورغ
+WWK Arena|دبليو دبليو كي أرينا
+Waldstadion an der Kaiserlinde|ملعب فالدشتاديون آن دير كايزرلينده
+City|مدينة
+Stadium|ملعب
+Sport|رياضة
+Competition|بطولة
+AC Milan|إيه سي ميلان
+AJ Auxerre|أوكسير
+AZ Alkmaar|ألكمار
+Alanyaspor|الانياسبور
+Alaves|ألافيس
+Anderlecht|أندرلخت
+Angers SCO|أنجيه
+Athletic Bilbao|أتلتيك بلباو
+Belarus|بيلاروسيا
+Belgium|بلجيكا
+Benfica|بنفيكا
+Besiktas|بشكتاش
+Birmingham City|برمنغهام سيتي
+Blackburn Rovers|بلاكبيرن روفرز
+Bolton Wanderers|بولتون واندررز
+Bosnia and Herzegovina|البوسنة والهرسك
+Burnley|بيرنلي
+CD Nacional|ناسيونال
+CD Santa Clara|سانتا كلارا
+Cagliari|كالياري
+Cardiff City|كارديف سيتي
+Casa Pia AC|كازا بيا
+Celta Vigo|سيلتا فيغو
+Celtic|سلتيك
+Croatia|كرواتيا
+Cyprus|قبرص
+Denmark|الدنمارك
+Deportivo La Coruna|ديبورتيفو لاكورونيا
+ES Troyes AC|تروا
+Elche CF|إلتشي
+Estonia|إستونيا
+Estoril Praia|إستوريل برايا
+Estrela Amadora|إستريلا أمادورا
+Eyüpspor|ايوبسبور
+FC Ararat-Armenia|أرارات-أرمينيا
+FC Arouca|أروكا
+Famalicao FC|فاماليكاو
+Faroe Islands|جزر فارو
+Gaziantep|غازي عنتاب
+Genclerbirligi|غنتشلربيرليغي
+Genoa|جنوى
+Georgia|جورجيا
+Germany|ألمانيا
+Gil Vicente FC|جيل فيسنتي
+Hapoel Beer Sheva|هبوعيل بئر السبع
+Hellas Verona|هيلاس فيرونا
+Hungary|المجر
+Israel|إسرائيل
+Istanbul Basaksehir|إسطنبول باشاك شهير
+Jagiellonia|ياغيلونيا
+Le Havre|لو هافر
+Le Mans|لومان
+Levski Sofia|ليفسكي صوفيا
+Lillestrøm|ليلستروم
+Lincoln City|لينكولن سيتي
+Lorient|لوريان
+Lyon|ليون
+Malaga CF|مالقة
+Marseille|مارسيليا
+Millwall|ميلوول
+Monaco|موناكو
+Moreirense FC|موريرينسي
+Netherlands|هولندا
+Nice|نيس
+North Macedonia|مقدونيا الشمالية
+Norway|النرويج
+Norwich City|نورويتش سيتي
+Omonia|أومونيا
+Osasuna|أوساسونا
+Paris FC|باريس إف سي
+Portsmouth|بورتسموث
+Portugal|البرتغال
+RCD Espanyol|اسبانيول
+Racing Santander|راسينغ سانتاندير
+Rayo Vallecano|رايو فايكانو
+Real Sociedad|ريال سوسيداد
+Rennais|رين
+Rio Ave|ريو آفي
+Romania|رومانيا
+Salzburg|سالزبورغ
+Serbia|صربيا
+Sevilla|إشبيلية
+Sheffield United|شيفيلد يونايتد
+Slovenia|سلوفينيا
+Spain|إسبانيا
+Sparta Prague|سبارتا براغ
+Strasbourg|ستراسبورج
+Swansea FC|سوانزي سيتي
+Torino|تورينو
+Toulouse|تولوز
+Trabzonspor|طرابزون سبور
+Udinese|أودينيزي
+Union SG|يونيون سان جيلواز
+Valencia|فالنسيا
+Venezia FC|فينيتسيا
+Viktoria Plzen|فيكتوريا بلزن
+Vitoria SC|فيتوريا غيماريش
+Watford FC|واتفورد
+West Ham United|وست هام يونايتد
+Bodø|بودو
+Bratislava|براتيسلافا
+Bremen|بريمن
+Bruges|بروج
+Castello|كاستيون
+Como|كومو
+Coventry|كوفنتري
+Dortmund|دورتموند
+Eindhoven|أيندهوفن
+Elche|إلتشي
+Florence|فلورنسا
+Frankfurt|فرانكفورت
+Gengenbach|غينغنباخ
+Glasgow|غلاسكو
+Hull|هال
+Ipswich|إيبسويتش
+Istanbul|إسطنبول
+Koln|كولونيا
+Linz|لينتس
+Lisbon|لشبونة
+Malaga|مالقة
+Milan|ميلان
+Monchengladbach|مونشنغلادباخ
+Navarra|نافارا
+Newcastle upon Tyne|نيوكاسل أبون تاين
+Plzeň|بلزن
+Porto|بورتو
+Prague|براغ
+Rennes|رين
+Roma|روما
+Rome|روما
+Rotterdam|روتردام
+San Sebastian de los Reyes|سان سيباستيان دي لوس رييس
+Santander|سانتاندير
+Sinsheim|زينسهايم
+Spiesen-Elversberg|شبيزن إلفرسبيرغ
+Stavanger|ستافانغر
+TBA|سيُعلن لاحقاً
+Troyes|تروا
+Udine|أودينيزي
+Venezia|البندقية
+Vigo|فيغو
+Vitoria-Gasteiz|فيتوريا غاستيز
+Allianz Riviera|أليانز ريفييرا
+Aspmyra Stadion|ملعب أسبميرا
+Bank Respublika Arena|ملعب بنك ريسبوبليكا
+Celtic Park|سلتيك بارك
+Coventry Building Society Arena|ملعب كوفنتري بيلدينغ سوسايتي
+Doosan Arena|دوسان أرينا
+Ennio Tardini Stadium|ملعب إنيو تارديني
+Estadio Anoeta|ملعب أنويتا
+Estadio Ciudad de Valencia|ملعب مدينة فالنسيا
+Estadio Coliseum Alfonso Pérez|ملعب كوليسيوم ألفونسو بيريز
+Estadio da Luz|ملعب النور
+Estadio de Balaídos|ملعب بالايدوس
+Estadio de la Cerámica|ملعب لا سيراميكا
+Estadio de Vallecas|استاد دي فاييكاس
+Estádio do Dragão|ملعب دو دراغاو
+Estadio El Sadar|ملعب إل سادار
+Estadio El Sardinero|ملعب إل ساردينيرو
+Estadio La Cartuja|ملعب لا كارتوخا
+Estadio La Rosaleda|ملعب لا روساليدا
+Estadio Martínez Valero|ملعب مارتينيز فاليرو
+Estadio Mestalla|ملعب ميستايا
+Estadio Ramon Sanchez|ملعب رامون سانشيز
+Estadio Riazor|ملعب ريازور
+Feijenoord Stadion (De Kuip)|ملعب فينورد (دي كويب)
+Fortuna Arena|فورتونا أرينا
+Groupama Stadium|غروباما ستاديوم
+Hill Dickinson Stadium|ملعب هيل ديكنسون
+Jan Breydel Stadium|ملعب يان بريدل
+Jose de Alvalade Stadium|ملعب جوزيه ألفالادي
+London Stadium|ملعب لندن
+Mendizorrotza Stadium|ملعب مينديزوروتزا
+MKM Stadium|ملعب إم كي إم
+Olympic Grande Torino Stadium|ملعب غراندي تورينو الأولمبي
+Parc Des Princes|بارك دي برانس
+Philips Stadion|ملعب فيليبس
+Portman Road Stadium|ملعب بورتمان رود
+Raiffeisen Arena|رايفايزن أرينا
+RAMS Park|رامس بارك
+RCDE Stadium|ملعب إسبانيول
+Red Bull Arena Salzburg|ريد بول أرينا سالزبورغ
+Riyadh Air Metropolitano|ملعب رياض إير ميتروبوليتانو
+Roazhon Park|روازون بارك
+San Mamés Stadium|ملعب سان ماميس
+San Siro|سان سيرو
+Sardegna Cagliari|سردينيا كالياري
+Selhurst Park Stadium|ملعب سيلهيرست بارك
+Spotify Camp Nou|ملعب كامب نو
+St. James Park|سانت جيمس بارك
+Stade Abbé Deschamps|ملعب آبي ديشان
+Stade Bollaert-Delelis|ملعب بولار ديليليس
+Stade de l'Aube|ملعب لوب
+Stade de la Meinau|ملعب دو لا مينو
+Stade du Moustoir|ملعب دو موستوار
+Stade Francis Le Blé|ملعب فرانسيس لو بليه
+Stade Jean-Bouin|ملعب جان بوان
+Stade Louis II|ملعب لويس الثاني
+Stade Marie-Marvingt|ملعب ماري مارفان
+Stade Oceane|ملعب أوسيان
+Stade Pierre-Mauroy|ستاد بيير موروا
+Stade Raymond Kopa|ملعب ريمون كوبا
+Stadio Artemio Franchi|ملعب أرتيميو فرانكي
+Stadio Brianteo|ملعب بريانتيو
+Stadio Friuli|ملعب فريولي
+Stadio Giuseppe Sinigaglia|ملعب جوزيبي سينيغاليا
+Stadio Luigi Ferraris|ملعب لويجي فيراريس
+Stadio Olimpico|الملعب الأولمبي
+Stadio Pier Luigi Penzo|ملعب بيير لويجي بينزو
+Stadium de Toulouse|ملعب تولوز
+Şükrü Saracoğlu Stadium|ملعب شكري سراج أوغلو
+Tehelné Pole|ملعب تيهيلنه بولي
+Test Map|خريطة تجريبية
+Tupras Stadium|مخطط جلوس ملعب توفراش
+Velodrome|فيلودروم
+Viking Stadion|ملعب فايكينغ
+Villa Park|ملعب فيلا بارك
+Ligue1|الدوري الفرنسي
+UEFA Champions League|دوري أبطال أوروبا
+UEFA Europa League|الدوري الأوروبي
+UEFA Conference League|دوري المؤتمر الأوروبي
+Europa Conference League|دوري المؤتمر الأوروبي
+UEFA Nations League|دوري الأمم الأوروبية
+Euro 2028 Qualifiers|تصفيات كأس أمم أوروبا ٢٠٢٨
+UEFA Super Cup|كأس السوبر الأوروبي
+Copa del Rey|كأس ملك إسبانيا
+Coupe de France|كأس فرنسا
+DFB Pokal|كأس ألمانيا
+DFB-Pokal|كأس ألمانيا
+Primeira Liga|الدوري البرتغالي الممتاز
+Eredivisie|الدوري الهولندي الممتاز
+Scottish Premiership|الدوري الإسكتلندي الممتاز
+International Friendlies|مباريات دولية ودية
+Friendly Matches|مباريات ودية
+Club Friendlies|مباريات ودية للأندية
+Arab Cup|كأس العرب
+AFC Asian Cup|كأس آسيا
+Africa Cup of Nations|كأس أمم أفريقيا
+World Cup|كأس العالم
+FIFA World Cup|كأس العالم لكرة القدم
+Club World Cup|كأس العالم للأندية
+Community Shield|الدرع الخيرية
+FA Community Shield|درع الاتحاد الإنجليزي
+Saudi Pro League|الدوري السعودي للمحترفين
+Championship|دوري الدرجة الأولى الإنجليزي
+More sports|رياضات أخرى
+Find events|ابحث عن فعاليات
+1B|متصدر المجموعة B
+1C|متصدر المجموعة C
+1D|متصدر المجموعة D
+2A|وصيف المجموعة A
+2B|وصيف المجموعة B
+2D|وصيف المجموعة D
+2E|وصيف المجموعة E
+2F|وصيف المجموعة F
+3 A/D/E/F|ثالث المجموعة A/D/E/F
+3 D/E/F|ثالث المجموعة D/E/F
+A2|المجموعة A – المركز 2
+A3|المجموعة A – المركز 3
+A4|المجموعة A – المركز 4
+B1|المجموعة B – المركز 1
+B2|المجموعة B – المركز 2
+B3|المجموعة B – المركز 3
+B4|المجموعة B – المركز 4
+C1|المجموعة C – المركز 1
+C2|المجموعة C – المركز 2
+C3|المجموعة C – المركز 3
+C4|المجموعة C – المركز 4
+D1|المجموعة D – المركز 1
+D2|المجموعة D – المركز 2
+D3|المجموعة D – المركز 3
+D4|المجموعة D – المركز 4
+E2|المجموعة E – المركز 2
+E3|المجموعة E – المركز 3
+E4|المجموعة E – المركز 4
+F2|المجموعة F – المركز 2
+F3|المجموعة F – المركز 3
+F4|المجموعة F – المركز 4
+W37|الفائز بالمباراة 37
+W39|الفائز بالمباراة 39
+W45|الفائز بالمباراة 45
+W46|الفائز بالمباراة 46
+W47|الفائز بالمباراة 47
+W48|الفائز بالمباراة 48
+W49|الفائز بالمباراة 49
+W50|الفائز بالمباراة 50
+AEK Larnaca|أيك لارنكا
+AVS Futebol|أفيس
+Aberdeen|أبردين
+Albania|ألبانيا
+Alverca|ألفيركا
+Andorra|أندورا
+Antalyaspor|أنطاليا سبور
+Armenia|أرمينيا
+Austria|النمسا
+Azerbaijan|أذربيجان
+Bulgaria|بلغاريا
+Celje|تسليه
+Czech Republic|التشيك
+Dinamo Zagreb|دينامو زغرب
+Dynamo Kyiv|دينامو كييف
+FC Copenhagen|كوبنهاغن
+FC Drita|دريتا
+FC Heidenheim|هايدنهايم
+Fatih Karagumruk S.K.|فاتح كاراغومروك
+Ferencvarosi|فيرينتسفاروش
+Finland|فنلندا
+Gibraltar|جبل طارق
+Greece|اليونان
+Göztepe|غوزتبه
+Iceland|آيسلندا
+KF Shkëndija|شكنديا
+Kasimpasa|قاسم باشا
+Kayserispor|قيصري سبور
+Kazakhstan|كازاخستان
+Kocaelispor|كوجالي سبور
+Konyaspor|قونيا سبور
+Kosovo|كوسوفو
+KuPS|كوبيون بالوسيورا
+Latvia|لاتفيا
+Lech Poznan|ليخ بوزنان
+Liechtenstein|ليختنشتاين
+Lithuania|ليتوانيا
+Luxembourg|لوكسمبورغ
+Malta|مالطا
+Moldova|مولدوفا
+Montenegro|الجبل الأسود
+NEC Nijmegen|إن إي سي نايميخن
+Northern Ireland|أيرلندا الشمالية
+OFI Crete|أوفي كريت
+Poland|بولندا
+Rizespor|ريزه سبور
+Samsunspor|سامسون سبور
+San Marino|سان مارينو
+Shamrock Rovers|شامروك روفرز
+Sigma Olomouc|سيغما أولوموتس
+Slovakia|سلوفاكيا
+Southampton|ساوثهامبتون
+Sturm Graz|شتورم غراتس
+Sweden|السويد
+Switzerland|سويسرا
+Tondela|تونديلا
+Turkey|تركيا
+Ukraine|أوكرانيا
+Universitatea Craiova|يونيفرسيتاتيا كرايوفا
+Wolverhampton Wanderers|وولفرهامبتون واندررز
+Football Summer Games 2028|كرة القدم في الألعاب الصيفية ٢٠٢٨
+Flag Football Summer Games 2028|كرة القدم العلم في الألعاب الصيفية ٢٠٢٨
+UEFA Euro|كأس أمم أوروبا
+UEFA Euro 2028|كأس أمم أوروبا ٢٠٢٨
+EFL Carabao Cup|كأس الرابطة الإنجليزية
+Test Match DO NOT BUY|مباراة تجريبية — لا تشترِ التذاكر

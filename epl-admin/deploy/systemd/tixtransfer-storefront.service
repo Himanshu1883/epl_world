@@ -1,0 +1,24 @@
+[Unit]
+Description=TixTransfer storefront publishing and cache invalidation worker
+After=network.target
+
+[Service]
+Type=simple
+# Match User / Group to the admin Gunicorn service.
+# Django loads .env from this working directory.
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/var/www/html/tixtransfer-admin
+ExecStart=/var/www/html/tixtransfer-admin/.venv/bin/python manage.py storefront_worker
+Environment="CATALOG_SYNC_AUTOSTART=0"
+Environment="PYTHONUNBUFFERED=1"
+Restart=always
+RestartSec=15
+# Prefer serving web requests when CPU or disk resources are busy.
+Nice=10
+CPUWeight=20
+IOWeight=20
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

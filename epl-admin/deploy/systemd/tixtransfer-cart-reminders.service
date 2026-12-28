@@ -1,0 +1,17 @@
+[Unit]
+Description=TixTransfer abandoned-cart reminder scan
+After=network.target
+
+[Service]
+Type=oneshot
+# User / Group must match the admin's Gunicorn service (ps -o user= -C gunicorn).
+# No EnvironmentFile is needed: config/settings.py loads .env from the admin folder itself.
+# Emails go out only when CART_ABANDONMENT_EMAILS_ENABLED=true (or EMAIL_TEST_RECIPIENT is set);
+# otherwise --send is a dry run.
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/var/www/html/tixtransfer-admin
+ExecStart=/var/www/html/tixtransfer-admin/.venv/bin/python manage.py send_cart_reminders --send
+Environment="CATALOG_SYNC_AUTOSTART=0"
+UMask=0077
+TimeoutStartSec=30min

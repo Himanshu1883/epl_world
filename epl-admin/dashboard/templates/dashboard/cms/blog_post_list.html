@@ -1,0 +1,73 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+{% block main_class %} main--blog{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dashboard/blog-editor.css' %}?v=blog-actions-1">
+<script defer src="{% static 'dashboard/blog-list.js' %}?v=1"></script>
+{% endblock %}
+{% block heading %}Blog &amp; News{% endblock %}
+{% block subtitle %}Create articles, save drafts, and publish updates to the storefront blog.{% endblock %}
+{% block top_actions %}
+  <a class="btn secondary" href="{% url 'dashboard:blog-layout' %}">Blog page layout</a>
+  <a class="btn" href="{% url 'dashboard:blog-post-add' %}">+ Write new post</a>
+{% endblock %}
+{% block content %}
+<nav class="bl-list-tabs" aria-label="Filter posts">
+  {% for key, label, count in status_tabs %}
+    <a href="?status={{ key }}{% if search %}&amp;q={{ search|urlencode }}{% endif %}" class="{% if status == key %}is-active{% endif %}">{{ label }} <small>{{ count }}</small></a>
+  {% endfor %}
+</nav>
+<form method="get" class="table-wrap bl-list-search">
+  <input type="hidden" name="status" value="{{ status }}">
+  <input class="input" type="search" name="q" aria-label="Search blog posts" value="{{ search }}" placeholder="Search title, author, category or excerpt…">
+  <button class="btn" type="submit">Search</button>
+  {% if search %}<a class="btn secondary" href="?status={{ status }}">Clear</a>{% endif %}
+</form>
+
+<form method="post" id="blog-actions">
+  {% csrf_token %}
+  {% if posts %}
+  <div class="bl-bulk">
+    <label hidden><input type="checkbox" data-select-page> Select this page</label>
+    <span role="status" data-count></span>
+    <button type="submit" name="action" value="hide">Hide selected</button>
+    <button type="submit" name="action" value="delete" class="bl-remove">Delete selected</button>
+  </div>
+  {% endif %}
+<div class="bl-list-grid">
+  {% if page_obj.number == 1 and not search %}
+    <a class="bl-new-card" href="{% url 'dashboard:blog-post-add' %}"><span>+</span>Write a new post</a>
+  {% endif %}
+  {% for post in posts %}
+    <article class="bl-list-card">
+      <label class="bl-check"><input type="checkbox" name="selected" value="{{ post.pk }}" data-live="{{ post.is_published|yesno:'1,0' }}" aria-label="Select {{ post.title }}"></label>
+      <a class="bl-edit-link" href="{% url 'dashboard:blog-post-edit' post.pk %}">
+      <div class="bl-list-card__media">
+        {% if post.image_url %}<img src="{{ post.image_url }}" alt="" loading="lazy">{% endif %}
+        <div class="bl-list-card__flags">
+          {% if post.is_published %}<span class="is-live">Published</span>{% else %}<span>Draft</span>{% endif %}
+          {% if post.is_featured %}<span class="is-feat">★ Featured</span>{% endif %}
+        </div>
+      </div>
+      <div class="bl-list-card__body">
+        <strong>{{ post.title }}</strong>
+        <small>{{ post.category_label|default:"No category" }} · {{ post.published_at|date:"d M Y"|default:"No date" }}{% if not post.content_html %} · card only{% endif %}</small>
+      </div>
+      </a>
+      <div class="bl-actions">
+        <a href="{% url 'dashboard:blog-post-edit' post.pk %}">Edit</a>
+        {% if post.is_published %}
+          <button name="action" value="hide:{{ post.pk }}" title="Move to Drafts" aria-label="Hide {{ post.title }}">Hide</button>
+        {% endif %}
+        <button name="action" class="bl-remove" value="delete:{{ post.pk }}" aria-label="Delete {{ post.title }}">Delete</button>
+      </div>
+    </article>
+  {% empty %}
+    <p class="muted">No posts match.</p>
+  {% endfor %}
+</div>
+</form>
+{% if page_obj.paginator.num_pages > 1 %}
+  {% include "dashboard/includes/directory_pagination.html" with result_label="posts" %}
+{% endif %}
+{% endblock %}

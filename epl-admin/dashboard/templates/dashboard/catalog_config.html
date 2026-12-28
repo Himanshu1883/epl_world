@@ -1,0 +1,36 @@
+{% extends 'dashboard/base.html' %}{% load static %}
+{% block title %}API & sync · EPL World{% endblock %}
+{% block main_class %} main--api-settings{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'dashboard/api-settings.css' %}">{% endblock %}
+{% block heading %}API & sync{% endblock %}
+{% block subtitle %}Connect your ticket supplier and bring its catalog into EPL World.{% endblock %}
+{% block content %}
+<div class="api-summary"><div><span class="api-dot {% if connection.pk and connection.enabled %}is-ready{% endif %}"></span>{% if connection.pk and connection.enabled %}Connection saved{% else %}Not connected{% endif %}</div><span>{% if connection.token_encrypted %}API key stored securely{% else %}Add your API credentials to get started{% endif %}</span></div>
+<div class="api-layout">
+<section class="card api-card"><div class="api-section-heading"><span class="api-step">1</span><div><h2>Connect your API</h2><p>Save your supplier URL and API key.</p></div></div>
+<form method="post" autocomplete="off" class="api-connection-form">{% csrf_token %}
+{{ form.non_field_errors }}
+{% for field in form %}<div class="api-field{% if field.field.widget.input_type == 'checkbox' %} api-checkbox{% endif %}">{% if field.field.widget.input_type == 'checkbox' %}{{ field }}{{ field.label_tag }}{% else %}{{ field.label_tag }}{{ field }}{% endif %}{{ field.errors }}{% if field.help_text %}<p class="api-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}</div>{% endfor %}
+<div class="api-actions"><button class="btn" type="submit" name="action" value="save_sync">Save &amp; sync</button><button class="btn secondary" type="submit" name="action" value="save">Save connection</button></div>
+<p class="api-note">Your key is encrypted in the database and never sent to the storefront.</p>
+</form></section>
+<section class="card api-card"><div class="api-section-heading"><span class="api-step">2</span><div><h2>Sync your catalog</h2><p>Import events, competitions, venues and performers.</p></div></div>
+<div class="api-count-grid">{% for name,count in catalog_counts.items %}<div><span>{{ name|capfirst }}</span><strong>{{ count }}</strong></div>{% endfor %}</div>
+<p class="api-note">Sync adds new records and updates existing provider IDs. It keeps your saved records and editorial changes.</p>
+<div class="api-actions"><form method="post">{% csrf_token %}<input type="hidden" name="action" value="sync"><button class="btn" type="submit" {% if not connection.pk or not connection.enabled %}disabled{% endif %}>Sync now</button></form><form method="post">{% csrf_token %}<input type="hidden" name="action" value="stop"><input type="hidden" name="run_id" id="catalog-stop-run" value="{{ runs.0.id }}"><button class="btn secondary" id="catalog-stop-button" type="submit" {% if runs.0.status != 'running' and runs.0.status != 'queued' %}disabled{% endif %}>Stop sync</button></form></div>
+<div class="api-worker"><p id="catalog-worker-state" role="status">Checking sync status…</p><p id="catalog-next-run" class="api-note"></p><p class="api-note">Manual syncs start on demand. Scheduled syncs require a running catalog worker.</p></div>
+</section></div>
+<section class="card api-card api-progress"><div class="api-section-heading"><span class="api-step">3</span><div><h2>Sync activity</h2><p id="catalog-progress" role="status" aria-live="polite">No syncs yet.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Catalog</th><th>Synced</th><th>Added</th><th>Updated</th><th>Action</th></tr></thead><tbody id="catalog-counts"></tbody></table></div>
+<details class="api-details" open><summary>Recent runs</summary><div class="table-wrap"><table><thead><tr><th>Run</th><th>Started / queued (IST)</th><th>Source</th><th>Status</th><th>Details</th></tr></thead><tbody id="catalog-runs"></tbody></table></div></details>
+</section>
+<details class="card api-card api-details"><summary>Advanced maintenance</summary><p class="api-note">Normal sync does not need a reset. A reset backs up and clears supplier catalog records before importing again; the catalog is incomplete until it finishes. CMS, users and orders are retained.</p>
+<form method="post" class="api-maintenance">{% csrf_token %}<input type="hidden" name="action" value="reset"><label for="reset-confirmation">Type RESET CATALOG to confirm</label><input id="reset-confirmation" name="confirmation" required autocomplete="off" pattern="RESET CATALOG"><button class="btn secondary" type="submit">Back up, reset &amp; sync</button></form>
+{% if reset_backup %}<p class="api-note">Backup #{{ reset_backup.pk }} · {{ reset_backup.created_at }}{% if reset_backup.restored %} · Restored{% endif %}</p>{% if not reset_backup.restored %}<form method="post" class="api-maintenance">{% csrf_token %}<input type="hidden" name="action" value="restore"><input type="hidden" name="backup_id" value="{{ reset_backup.pk }}"><label for="restore-confirmation">Type RESTORE CATALOG to confirm</label><input id="restore-confirmation" name="confirmation" required autocomplete="off" pattern="RESTORE CATALOG"><button class="btn secondary" type="submit">Restore backup</button></form>{% if not reset_backup.completed %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="resume-reset"><button class="btn secondary" type="submit">Resume unfinished reset</button></form>{% endif %}{% endif %}{% endif %}
+<details class="api-details"><summary>Scheduled jobs</summary><div class="table-wrap"><table><thead><tr><th>Job</th><th>Schedule</th><th>Scheduler</th><th>Latest result</th><th>Started</th><th>Finished</th></tr></thead><tbody>{% for row in cron_rows %}<tr><td>{{ row.name }}</td><td>{{ row.schedule }}</td><td>{{ row.scheduler }}</td><td>{{ row.outcome }}</td><td>{{ row.start }}</td><td>{{ row.end }}</td></tr>{% endfor %}</tbody></table></div></details>
+</details>
+{{ runs|json_script:'catalog-initial-runs' }}
+<template id="catalog-sync-form"><form method="post">{% csrf_token %}<input type="hidden" name="action" value="sync"><input type="hidden" name="scope"><button class="btn secondary" type="submit" {% if not connection.pk or not connection.enabled %}disabled{% endif %}>Sync</button></form></template>
+<div id="catalog-sync-config" data-status-url="{% url 'dashboard:catalog-sync-status' %}" data-autostart="{{ local_worker_autostart|yesno:'true,false' }}"></div>
+{% endblock %}
+{% block extra_scripts %}<script src="{% static 'dashboard/catalog-sync.js' %}" defer></script>{% endblock %}

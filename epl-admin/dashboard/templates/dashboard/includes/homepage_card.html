@@ -1,0 +1,15 @@
+{% if is_catalog or card.image %}
+  <span class="hp-thumb{% if section_key == 'clubs' %} crest{% endif %}">
+    {% include 'dashboard/includes/sidebar_icon.html' with name='image' %}
+    {% if card.image %}<img src="{{ card.image }}" alt="" loading="lazy">{% endif %}
+  </span>
+{% endif %}
+<span class="hp-copy">
+  <span class="hp-title">{% firstof card.name card.title %}</span>
+  <small>{% if card.date %}{{ card.date|date:"j M Y" }}{% if card.detail %} · {% endif %}{% endif %}{% firstof card.detail card.href card.body|truncatechars:110 '' %}</small>
+</span>
+{% if card.selected %}<span class="hp-badge">Selected</span>{% endif %}
+{% if current.kind == 'events' %}
+  {% if card.price %}<span class="hp-price">From {{ card.price }}</span>
+  {% else %}<span class="hp-price missing">No price</span>{% endif %}
+{% endif %}

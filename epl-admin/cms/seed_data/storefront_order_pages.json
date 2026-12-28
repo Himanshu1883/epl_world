@@ -1,0 +1,56 @@
+{
+  "track-order": {
+    "title": "Track order",
+    "seo_description": "Track Order",
+    "sections": [
+      {
+        "key": "hero",
+        "sort_order": 0,
+        "heading": "Track order",
+        "body": "",
+        "background_image_url": "https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/hero-crowd-tiers-d13a6082.webp"
+      },
+      {
+        "key": "content-1",
+        "sort_order": 1,
+        "heading": "",
+        "body": "<div>\n<div>\n<div>\n<div>\n<h2>Track Order</h2>\n</div>\n</div>\n\n</div>\n<div id=\"tracking_info\">\n</div>\n<div>\n<div>\n<div>\n<div>\n<div>\n<div>\n<h4>When Do My Ticket(s) Arrive? </h4>\n<p>Tickets for football events are generally released by the clubs only in the week leading up to the match. Suppliers try to get all tickets dispatched as soon as possible, and you are advised by email when they are sent.</p>\n<p>Deliveries also depend on the format of the ticket. These can either be regular physical tickets or in most cases, tickets tend to be released by the clubs in an electronic configuration. The most common ticket formats nowadays are either PDF files or Mobile Tickets.</p>\n<p>In both cases, specific instructions are always emailed to the buyer depending on their ticket selection.</p>\n</div>\n</div>\n<div>\n<div>\n<div>\n<div>\n<img src=\"https://www.tixtransfer.com/img/pdf_1.png\" alt=\"\">\n</div>\n<div>\n<h4>PDF Tickets</h4>\n<p>PDF tickets are usually sent out 24/48 hrs prior to the event date for our customers to print at home at their own convenience.</p>\n</div>\n</div>\n<div>\n<div>\n<img src=\"https://www.tixtransfer.com/img/pdf_2.png\" alt=\"\">\n</div>\n<div>\n<h4>Mobile Tickets</h4>\n<p>Mobile Tickets are usually transferred 24/48 hrs before the match and, depending on the club or federation responsible to release them, our customers may be required to download an application in order to receive them and present them at the stadium gates.</p>\n</div>\n</div>\n<div>\n<div>\n<img src=\"https://www.tixtransfer.com/img/pdf_3.png\" alt=\"\">\n</div>\n<div>\n<h4>Paper Tickets</h4>\n<p>Paper Tickets - we try to get all tickets dispatched within 3-5 days prior to the event and you are advised by email when they are sent. Once receiving notification of dispatch, you can expect them the following day for UK deliveries  </p>\n</div>\n</div>\n</div>\n</div>\n\n</div>\n</div>\n</div>\n</div>\n</div>",
+        "background_image_url": ""
+      }
+    ]
+  },
+  "sell-your-tickets": {
+    "title": "Sell tickets",
+    "seo_description": "",
+    "sections": [
+      {
+        "key": "hero",
+        "sort_order": 0,
+        "heading": "Sell tickets",
+        "body": "",
+        "background_image_url": "https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/hero-crowd-tiers-d13a6082.webp"
+      },
+      {
+        "key": "content-1",
+        "sort_order": 1,
+        "heading": "",
+        "body": "<div>\n<div>\n<div>\n<div>\n<div>\n<h2>Become A Seller</h2>\n</div>\n<div>\n<div>\n<div>\n<div>\n<img src=\"https://www.tixtransfer.com/img/icon_1.png\" alt=\"\">\n</div>\n<div>\n<h3>Verified Sellers Only</h3>\n<p>Get the advantage of selling tickets at real market prices. Sell safely in high volume</p>\n</div>\n</div>\n</div>\n<div>\n<div>\n<div>\n<img src=\"https://www.tixtransfer.com/img/icon_2.png\" alt=\"\">\n</div>\n<div>\n<h3>Class leading Technology</h3>\n<p>Sell your tickets quick through any device easily</p>\n</div>\n</div>\n</div>\n<div>\n<div>\n<div>\n<img src=\"https://www.tixtransfer.com/img/icon_4.png\" alt=\"\">\n</div>\n<div>\n<h3>Best Selling  Platforms</h3>\n<p>Make maximum profit with tixtransfer international ticket resell platform</p>\n</div>\n</div>\n</div>\n<div>\n<div>\n<div>\n<img src=\"https://www.tixtransfer.com/img/icon_3.png\" alt=\"\">\n</div>\n<div>\n<h3>Worldwide Secured Payments</h3>\n<p>Get payments safe &amp; secure directly from 1BoxOffice.com</p>\n</div>\n</div>\n</div>\n</div>\n</div>\n</div>\n</div>\n</div>",
+        "background_image_url": ""
+      },
+      {
+        "key": "content-2",
+        "sort_order": 2,
+        "heading": "",
+        "body": "<div>\n\n<div>\n<div>\n<div>\n<h3>Your Details</h3>\n\n</div>\n</div>\n</div>\n</div>",
+        "background_image_url": ""
+      },
+      {
+        "key": "content-3",
+        "sort_order": 3,
+        "heading": "",
+        "body": "<div>\n<div>\n<div>\n<div>\n<div class=\"ticket_accordion\">\n<h3>Selling FAQ</h3>\n<div>\n<div>\n<div>\n<h4>\n<a href=\"#test\">How do I sell tickets on Tixtransfer?<i></i></a>\n</h4>\n</div>\n<div id=\"test\">\n<ul>\n<li>Tixtransfer only allows trusted ticket brokers to list genuine tickets. You will first need to submit a request to become a trusted seller. Our compliance team will contact you shortly after submitting your request. If successful we will grant you access to list your tickets on our platform.</li>\n</ul>\n</div>\n</div>\n</div>\n<div>\n<div>\n<div>\n<h4>\n<a href=\"#test2\">How do I list my tickets?<i></i></a>\n</h4>\n</div>\n<div id=\"test2\">\n<ul>\n<li>Simply search for the event you would like to list the tickets for and fill in all the necessary ticket information such as Ticket Category, Quantity, Ticket Restrictions and most importantly your Selling Price.</li>\n</ul>\n</div>\n</div>\n</div>\n<div>\n<div>\n<div>\n<h4>\n<a href=\"#test3\">Do you charge a seller&#x27;s fee to sell my tickets?<i></i></a>\n</h4>\n</div>\n<div id=\"test3\">\n<ul>\n<li>Unlike many other ticket platforms, the great thing about us is we do not charge Sellers to list their tickets with us.</li>\n</ul>\n</div>\n</div>\n</div>\n<div>\n<div>\n<div>\n<h4>\n<a href=\"#test4\">I have a sale what do I do?<i></i></a>\n</h4>\n</div>\n<div id=\"test4\">\n<ul>\n<li>\n<p>To fulfil your sale and ensure a smooth transaction process, follow these steps:</p>\n<p>1.  Pending Confirmation Email: Upon receiving the &quot;Pending Confirmation&quot; email. This email serves as a notification for you and in addition to undergo security checks with the buyer.</p>\n<p>2.  Confirmation of Sale: Once the security checks are completed satisfactorily, you will receive a confirmation email. This indicates that the sale has been confirmed, and you can proceed with the next steps. Once the sale is confirmed it cannot be cancelled.</p>\n<p>3.  Shipping/Transfer/Upload: After confirmation, it&#x27;s crucial to take immediate action to deliver the tickets to the buyer. If physical tickets are involved, they should be shipped via recorded mail. For domestic shipments in the UK, Royal Mail Special Delivery is recommended. For international deliveries, consider reputable couriers like FedEx, DHL, or UPS.</p>\n<p>4.  Proof of Delivery: To ensure you receive payment for the tickets, it&#x27;s imperative to obtain proof of delivery. This can be achieved by using recorded mail services or courier companies. Without proof of delivery, there&#x27;s a risk that you may not be compensated for the sale.</p>\n<p>5.  Updating the System: Once you dispatch the tickets to the buyer, it&#x27;s essential to update the system with the correct tracking number. This helps in tracking the shipment and provides transparency to both parties involved in the transaction.</p>\n<p> </p>\n<p>By adhering to these steps and maintaining clear communication with the buyer and the platform, you can effectively fulfil your sale and ensure a positive experience for all parties involved.</p>\n</li>\n</ul>\n</div>\n</div>\n</div>\n<div>\n<div>\n<div>\n<h4>\n<a href=\"#test5\">When do I receive payment for my delivered tickets?<i></i></a>\n</h4>\n</div>\n<div id=\"test5\">\n<ul>\n<li>\n<p>You will receive payment for your delivered tickets according to the following schedule:</p>\n<p>Payout Dates: Payments for delivered orders are scheduled for the 2nd and 16th of every month.</p>\n<p>Eligibility: To be eligible for payment on these dates, the orders must have taken place at least 10 working days before the payout date.</p>\n<p>Bank Transfer: Bank transfers to European accounts are free of charge. However, for transfers outside of Europe, there may be a charge depending on the country. Please check with your account manager for more information.</p>\n<p> </p>\n<p>It&#x27;s important to ensure that you fulfil orders promptly and provide all necessary documentation, such as proof of delivery, to facilitate timely payments.</p>\n</li>\n</ul>\n</div>\n</div>\n</div>\n<div>\n<div>\n<div>\n<h4>\n<a href=\"#test6\">I no longer have the tickets for a Confirmed sale<i></i></a>\n</h4>\n</div>\n<div id=\"test6\">\n<ul>\n<li>\n<p>If you find yourself in a situation where you have a confirmed order but no longer possess the tickets, it&#x27;s crucial to take immediate action. We take order fulfilment very seriously to protect our buyers. Our guarantee ensures all sales are protected and fulfilled on time. Failure to supply the tickets sold will result in your account being fined £25 plus the cost to replace the order with equivalent or better tickets. Your account may be suspended and all payments held.</p>\n<p>By promptly addressing the situation and working collaboratively with the Tixtransfer team, we can mitigate the impact of the issue and uphold the integrity of your account within the platform.</p>\n</li>\n</ul>\n</div>\n</div>\n</div>\n\n</div>\n</div>\n</div>\n</div>\n</div>",
+        "background_image_url": ""
+      }
+    ]
+  }
+}

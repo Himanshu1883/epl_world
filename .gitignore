@@ -1,0 +1,15 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sql
+*.dump
+*.sqlite*
+*.log
+.venv/
+__pycache__/
+node_modules/
+.next/
+*.tsbuildinfo

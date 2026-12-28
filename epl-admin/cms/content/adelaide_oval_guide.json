@@ -1,0 +1,148 @@
+{
+  "address": "War Memorial Drive, North Adelaide SA 5006, Australia",
+  "coordinates": [
+    -34.91556,
+    138.59611
+  ],
+  "capacity": 53500,
+  "summary": "Adelaide Oval sits beside the River Torrens, across the footbridge from the city centre. Cricket and Australian rules football share the ground. The northern hill, fig trees and hand-operated scoreboard give that end a distinctly different character from the grandstands.",
+  "source": "https://www.adelaideoval.com.au/wp-content/uploads/2018/10/Explore-Adelaide-Oval.pdf",
+  "sources": {
+    "Getting here and accessibility": "https://gatherround.adelaideoval.com.au/",
+    "Stadium history": "https://www.adelaideoval.com.au/wp-content/uploads/2018/10/Adelaide-Oval-Timeline.pdf",
+    "Hospitality": "https://stadiumclub.adelaideoval.com.au/"
+  },
+  "sections": {
+    "facts": [
+      {
+        "blocks": [
+          {
+            "type": "table",
+            "rows": [
+              [
+                "Detail",
+                "Information"
+              ],
+              [
+                "Main sports",
+                "Cricket and Australian rules football"
+              ],
+              [
+                "Home teams",
+                "Adelaide Crows, Port Adelaide, Adelaide Strikers and South Australia"
+              ],
+              [
+                "Redevelopment completed",
+                "2014"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "seating": [
+      {
+        "title": "Choosing a side of the Oval",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The Western and Eastern stands face each other across the playing surface. The Riverbank Stand is at the southern, city-facing end. At the Cathedral End to the north, the grassy hill sits beside the heritage scoreboard. For concerts, check the event map before choosing a side: stage positions and floor seating change."
+          }
+        ]
+      }
+    ],
+    "hospitality": [
+      {
+        "title": "Eastern Grandstand",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The Stadium Club occupies level three of the Eastern Grandstand. Its members have access to reserved seats, dining and bars. Corporate suite and lounge inclusions depend on the event and package."
+          }
+        ]
+      }
+    ],
+    "facilities": [
+      {
+        "title": "Accessible visits",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Wheelchair seating is available across the levels. Adelaide Oval identifies gates 1, 2 and 4 for step-free access and a quiet sensory space on level one. Check the event entry guide for the gate serving your seats."
+          }
+        ]
+      }
+    ],
+    "travel": [
+      {
+        "title": "Crossing the River Torrens",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "From Adelaide Railway Station, the walk via Riverbank Bridge is about 600 metres. The King William Road tram stops are about 500 metres away. Bike racks are available by the north, south and east gates. Event-day closures can affect parking and drop-off on War Memorial Drive."
+          }
+        ]
+      }
+    ],
+    "history": [
+      {
+        "title": "From cricket ground to shared stadium",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "1871 — The South Australian Cricket Association secured land for a cricket ground.",
+              "1911 — Kenneth Milne’s scoreboard came into use in November.",
+              "2014 — The major redevelopment was completed, retaining the northern hill and scoreboard."
+            ]
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "blocks": [
+          {
+            "type": "heading",
+            "text": "Can I walk to Adelaide Oval from the train station?"
+          },
+          {
+            "type": "paragraph",
+            "text": "Yes. Cross the Riverbank Bridge from Adelaide Railway Station. Allow extra time for the crowd after a match."
+          },
+          {
+            "type": "heading",
+            "text": "Is the seating layout the same for cricket and concerts?"
+          },
+          {
+            "type": "paragraph",
+            "text": "Concert promoters can change the stage position and add floor sections. Use the seating map and listings for your chosen date."
+          }
+        ]
+      }
+    ]
+  },
+  "gallery": [
+    {
+      "url": "https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/venue-guides/adelaide-oval/fcfe92569669866e.webp",
+      "credit": "DXR",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Adelaide_Oval,_Eastern_Stands_20230214_1.jpg",
+      "caption": "Eastern stands seen across the field"
+    },
+    {
+      "url": "https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/venue-guides/adelaide-oval/167bc75a30407d66.webp",
+      "credit": "Travellers travel photobook from Melbourne, Australia, Australia",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Adelaide_Oval_stadium_at_night,_viewed_from_City_Bridge_on_King_William_Road.jpg",
+      "caption": "Night view from King William Road"
+    },
+    {
+      "url": "https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/venue-guides/adelaide-oval/d89860ab6630a153.webp",
+      "credit": "DaHuzyBru",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Adelaide_Oval_2022_08.jpg",
+      "caption": "View from inside the scoreboard"
+    }
+  ]
+}

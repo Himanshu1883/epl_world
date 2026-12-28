@@ -1,0 +1,27 @@
+{% extends "dashboard/base.html" %}
+{% block heading %}Performers{% endblock %}
+{% block content %}
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px">
+  <a class="btn" href="{% url 'dashboard:performer-add' %}">+ Add artist or performer</a>
+  <a class="btn secondary" href="{% url 'dashboard:event-add' %}">+ Create event</a>
+  <span class="muted">Manual records stay independent of supplier sync.</span>
+</div>
+{% include "dashboard/includes/filters.html" %}
+<div class="table-wrap">
+  <table>
+    <thead><tr><th></th><th>Name</th><th></th></tr></thead>
+    <tbody>
+      {% for performer in performers %}
+        <tr>
+          <td>{% if performer.image %}<img class="thumb" src="{{ performer.image }}" alt="" width="28" height="28">{% endif %}</td>
+          <td>{{ performer.name }} {% if performer.pk|slice:":7" == "custom-" %}<small>Manual</small>{% endif %}</td>
+          <td><a href="{% url 'dashboard:performer-edit' performer.pk %}">Edit</a> · <a href="{% url 'dashboard:event-add' %}?performer={{ performer.pk|urlencode }}">Create event</a></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="3" class="muted">No performers match your filters.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "dashboard/includes/pager.html" %}
+{% endblock %}

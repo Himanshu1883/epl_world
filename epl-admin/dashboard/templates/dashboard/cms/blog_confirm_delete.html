@@ -1,0 +1,21 @@
+{% extends "dashboard/base.html" %}
+{% block heading %}Delete {{ posts|length }} post{{ posts|pluralize }}?{% endblock %}
+{% block content %}
+<div class="table-wrap" style="padding:20px;max-width:640px">
+  <p>These posts and their translations will be permanently deleted. This cannot be undone.</p>
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="delete">
+    <ul>
+      {% for post in posts %}
+        <li><input type="hidden" name="selected" value="{{ post.pk }}">{{ post.title }}</li>
+      {% endfor %}
+    </ul>
+    <p>To remove published posts from the storefront while keeping the content, cancel and choose Hide.</p>
+    <div class="toolbar">
+      <a class="btn secondary" href="{{ cancel_url }}">Cancel</a>
+      <button class="btn" style="background:#b42335;color:white" name="confirm" value="delete">Delete {{ posts|length }} post{{ posts|pluralize }} permanently</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

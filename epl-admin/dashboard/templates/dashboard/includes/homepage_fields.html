@@ -1,0 +1,15 @@
+<label>Title<input name="title" maxlength="255" value="{% firstof card.name card.title '' %}" {% if not optional %}required{% else %}placeholder="Use catalogue title"{% endif %}></label>
+{% if current.kind == 'links' %}
+  <label>Destination<input name="href" maxlength="512" value="{{ card.href }}" placeholder="/en/…" required></label>
+{% else %}
+  {% if current.kind == 'guides' %}<label>Subtitle<input name="subtitle" maxlength="255" value="{{ card.detail }}"></label>{% endif %}
+  {% if current.kind == 'text' %}<label class="hp-full">Description<textarea name="body" rows="3">{{ card.body }}</textarea></label>{% endif %}
+  {% if show_image %}
+    <label>Image URL<input name="image" maxlength="1024" value="{% if current.kind != 'events' or card.image_override %}{{ card.image }}{% endif %}" placeholder="Use default image"></label>
+    <label>Upload image<input name="image_upload" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></label>
+  {% endif %}
+  <label class="hp-full">Card URL or slug
+    <input name="href" dir="ltr" maxlength="512" value="{% if card.href_override or current.kind == 'text' %}{{ card.href }}{% endif %}" placeholder="{% firstof card.default_href card.href 'e.g. arsenal-tickets or /en/arsenal-tickets' %}">
+    <small>Enter a new slug to open this card’s page at that address, or link to an existing URL. Clear to restore the default.</small>
+  </label>
+{% endif %}

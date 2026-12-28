@@ -1,0 +1,101 @@
+{
+  "migrated": 656,
+  "unavailable_sources": [
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/https://seatgpt.seatsbrokers.com/m/0d38bb6b-6076-4276-8b4e-5a09f0126701.svg",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/stadium/maps/user-uploads/171e19754996faac2887db3d5ef37657.svg",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/stadium/maps/user-uploads/2cea8033-b8c6-4fe9-b9d6-a2efe72b59ab.svg",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/stadium/maps/user-uploads/4f165bd8-24ec-483f-87c4-440b1d080151.svg",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/stadium/maps/user-uploads/58fd5d15-b9e1-4ac8-aae0-d0f0b46a32c7.svg",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/stadium/maps/user-uploads/8a11dd9b-a309-42e1-b72e-9d4a43f5d3fc.svg",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/stadium/maps/user-uploads/939a0397-45a3-4a2e-b44b-980fd5ac7e16.svg",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/stadium/maps/user-uploads/b72b9701-7e22-4148-8111-f5664f779b54.svg",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/stadium/maps/user-uploads/c6bb523c-1797-4c69-926f-de1238b9ba41.svg",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/stadium/maps/user-uploads/ed-sheran-4-svg-1704984332.svg?v",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/stadium/maps/user-uploads/f1108a049c0ef76a4df0611c76c0d906.svg",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/stadium/maps/user-uploads/the-7s-stadium-svg-1704984176.svg?v",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/teams/",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/teams/england-national-rugby-union-team.jpg",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/teams/https://commons.wikimedia.org/wiki/Special:FilePath/BMX%20racing%20action%20photo.jpg",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/teams/https://commons.wikimedia.org/wiki/Special:FilePath/Rotterdam%20Ahoy%202016.jpg",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/teams/https://upload.wikimedia.org/wikipedia/commons/1/17/Renato_Rezende_em_2021.jpg",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/teams/https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Steph_Curry_%2851915116957%29.jpg/3840px-Steph_Curry_%2851915116957%29.jpg",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/teams/https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Florida%27s_7th_congressional_district_%28since_2023%29.svg/960px-Florida%27s_7th_congressional_district_%28since_2023%29.svg.png",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/teams/https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/SAP_Arena_Handball_ausverkauft.jpg/3840px-SAP_Arena_Handball_ausverkauft.jpg",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/backend-uploads/teams/tonga-national-rugby-union-team.jpg",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/https://seatgpt.seatsbrokers.com/m/071f4a3d-1aa3-444d-91bd-7b841603a900.svg",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/https://seatgpt.seatsbrokers.com/m/1db24116-eeeb-4ca2-a112-84102ba50e25.svg",
+      "error": "RuntimeError"
+    },
+    {
+      "url": "https://media.seatsbrokers.com/https://seatgpt.seatsbrokers.com/m/29aca556-f21b-4960-be30-7ca97fe38e5e.svg",
+      "error": "RuntimeError"
+    }
+  ]
+}

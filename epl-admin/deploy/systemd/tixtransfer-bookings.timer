@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the TixTransfer booking retry job every minute
+
+[Timer]
+RandomizedDelaySec=5s
+OnBootSec=90s
+OnUnitInactiveSec=1min
+AccuracySec=10s
+Unit=tixtransfer-bookings.service
+
+[Install]
+WantedBy=timers.target

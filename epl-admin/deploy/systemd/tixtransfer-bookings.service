@@ -1,0 +1,15 @@
+[Unit]
+Description=TixTransfer: book paid orders, retry SeatsBrokers webhooks and emails (retry job)
+After=network.target
+
+[Service]
+Type=oneshot
+# User / Group must match the admin's Gunicorn service (ps -o user= -C gunicorn).
+# No EnvironmentFile is needed: config/settings.py loads .env from the admin folder itself.
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/var/www/html/tixtransfer-admin
+ExecStart=/var/www/html/tixtransfer-admin/.venv/bin/python manage.py process_bookings
+Environment="CATALOG_SYNC_AUTOSTART=0"
+UMask=0077
+TimeoutStartSec=30min
