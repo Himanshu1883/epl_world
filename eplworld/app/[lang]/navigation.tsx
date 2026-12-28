@@ -1,18 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ChevronRight, ChevronLeft, X } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ArrowRight, CalendarDays, ChevronDown, ChevronRight, ChevronLeft, Shield, Trophy, X } from "lucide-react";
 import { localize, localizedPath, type Locale } from "@/lib/locale";
 
 type Kind = "matches" | "clubs" | "tournaments";
 type Item = {id:string; label:string; href:string; image?:string; date?:string};
 type Panel = {kind:Kind; parent?:Item; tournament?:string};
+const compactMenu = "(max-width:1040px), (hover:none)";
 
 function Column({lang, panel, selected, choose, back, close}: {
   lang:Locale; panel:Panel; selected?:string; choose:(item:Item)=>void; back:()=>void; close:()=>void;
 }) {
   const {kind, parent, tournament} = panel;
+  const Icon = {matches:CalendarDays,clubs:Shield,tournaments:Trophy}[kind];
   const t = (ar:string,en:string) => localize(lang,ar,en);
   const [items,setItems] = useState<Item[]>([]);
   const [page,setPage] = useState(1);
@@ -38,7 +40,13 @@ function Column({lang, panel, selected, choose, back, close}: {
   useEffect(()=>()=>clearTimeout(timer.current),[]);
   return <section className="menu-column">
     <div className="menu-caption">
-      {parent && <button className="menu-back" onClick={back} aria-label={t("رجوع","Back")}><ChevronLeft size={18}/></button>}
+      {parent && <button className="menu-back" onClick={e=>{
+        const previous = e.currentTarget.closest("section")?.previousElementSibling;
+        const item = previous?.querySelector<HTMLButtonElement>("button[aria-expanded=true]");
+        back();
+        requestAnimationFrame(()=>item?.focus());
+      }} aria-label={t("رجوع","Back")}><ChevronLeft size={18}/></button>}
+      <Icon className="menu-icon" size={18} aria-hidden="true"/>
       <strong>{heading[kind]}</strong>
       <button className="menu-close" onClick={close} aria-label={t("إغلاق","Close")}><X size={17}/></button>
     </div>
@@ -49,7 +57,8 @@ function Column({lang, panel, selected, choose, back, close}: {
         </Link> :
         <button key={item.id} aria-expanded={selected===item.id}
           onPointerEnter={e=>{
-            if(e.pointerType==="mouse") timer.current=setTimeout(()=>choose(item),140);
+            if(e.pointerType==="mouse" && !matchMedia(compactMenu).matches)
+              timer.current=setTimeout(()=>choose(item),180);
           }}
           onPointerLeave={()=>clearTimeout(timer.current)}
           onClick={e=>{
@@ -60,7 +69,9 @@ function Column({lang, panel, selected, choose, back, close}: {
               next?.nextElementSibling?.querySelector<HTMLElement>(".menu-scroll")?.focus();
             });
           }}>
-          {item.image && <img loading="lazy" src={item.image} alt="" />}
+          <span className="menu-badge" aria-hidden="true">
+            {item.image ? <img loading="lazy" src={item.image} alt="" /> : <Icon size={18}/>}
+          </span>
           <bdi>{item.label}</bdi><ChevronRight size={15}/>
         </button>)}
       {status==="loading" && <p role="status">{t("جارٍ التحميل…","Loading…")}</p>}
@@ -69,7 +80,7 @@ function Column({lang, panel, selected, choose, back, close}: {
       {status==="more" && <button onClick={()=>{setStatus("loading");setPage(page+1)}}>{t("عرض المزيد","Load more")}</button>}
     </div>
     <Link className="menu-all" href={parent?.href || localizedPath(lang,paths[kind])} onClick={close}>
-      {parent?.label || t("عرض الكل","View all")} <ChevronRight size={16}/>
+      {parent?.label || t("عرض الكل","View all")} <ArrowRight size={17}/>
     </Link>
   </section>;
 }
@@ -82,6 +93,22 @@ export default function Navigation({lang}:{lang:Locale}) {
   const delay = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const active = panels[0]?.kind;
   function close(){clearTimeout(delay.current);setPanels([])}
+  useLayoutEffect(()=>{
+    const bar = nav.current?.parentElement;
+    const trigger = nav.current?.querySelector<HTMLButtonElement>(".menu-trigger[aria-expanded=true]");
+    if (!active || !bar || !trigger) return;
+    const positionMenu = () => {
+      const bounds = bar.getBoundingClientRect();
+      const button = trigger.getBoundingClientRect();
+      const center = (button.left + button.right) / 2;
+      bar.style.setProperty("--menu-center", (lang==="ar" ? bounds.right-center : center-bounds.left)+"px");
+    };
+    positionMenu();
+    const observer = new ResizeObserver(positionMenu);
+    observer.observe(bar);
+    observer.observe(trigger);
+    return ()=>{observer.disconnect();bar.style.removeProperty("--menu-center")};
+  },[active,lang]);
   useEffect(()=>{
     function outside(e:PointerEvent){if(!nav.current?.contains(e.target as Node)) close()}
     document.addEventListener("pointerdown",outside);
@@ -94,12 +121,12 @@ export default function Navigation({lang}:{lang:Locale}) {
     onKeyDown={e=>{if(e.key==="Escape"){nav.current?.querySelector<HTMLButtonElement>(".menu-trigger[aria-expanded=true]")?.focus();close()}}}>
     {(Object.keys(labels) as Kind[]).map(kind=>
       <div className="menu-root" key={kind}>
-        <button className="menu-trigger" aria-expanded={active===kind}
-          onPointerEnter={e=>{if(e.pointerType==="mouse" && active!==kind)setPanels([{kind}])}}
-          onClick={e=>{if(active===kind && (e.detail===0 || !matchMedia("(hover:hover)").matches)) close();else setPanels([{kind}])}}>
+        <button className="menu-trigger" aria-expanded={active===kind} aria-controls={active===kind ? "catalog-"+kind : undefined}
+          onPointerEnter={e=>{if(e.pointerType==="mouse" && !matchMedia(compactMenu).matches && active!==kind)setPanels([{kind}])}}
+          onClick={e=>{if(active===kind && (e.detail===0 || matchMedia(compactMenu).matches)) close();else setPanels([{kind}])}}>
           {labels[kind]}<ChevronDown size={14}/>
         </button>
-        {active===kind && <div className="menu-panel">
+        {active===kind && <div className={"menu-panel menu-"+kind} id={"catalog-"+kind}>
           {panels.map((panel,i)=><Column key={panel.kind+":"+panel.tournament+":"+panel.parent?.id}
             lang={lang} panel={panel} selected={panels[i+1]?.parent?.id} close={close}
             back={()=>setPanels(panels.slice(0,i))}

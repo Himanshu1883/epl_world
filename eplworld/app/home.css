@@ -1,0 +1,516 @@
+/* Keep the home palette and navigation changes local to this route. */
+body:has(.matchday-home) {
+  --gold:#ffca32; --muted:#696274; --line:#e6e2ec;
+  background:#fff; font-size:14px; line-height:28px;
+}
+body:has(.matchday-home) .shell {width:min(1240px,90%)}
+body:has(.matchday-home) .site-header {
+  line-height:1.5; margin:0; border-bottom:1px solid #ffffff21;
+}
+body:has(.matchday-home) .topbar .sell-link {border-color:#ffffff80;border-radius:30px}
+body:has(.matchday-home) .site-footer {background:#190a29;min-height:auto;line-height:1.5}
+.matchday-home :is(.ticket-board,.venue-browser,.city-count,.destination-links) {line-height:1.5}
+.matchday-home {padding-bottom:clamp(48px,6vw,96px)}
+.matchday-home > :is(section,aside) {margin-top:clamp(54px,5vw,80px)}
+/* Supporters and ticket search */
+.matchday-stage {
+  position:relative;isolation:isolate;overflow:hidden;background:#180826;color:white;
+  --shade:270deg;
+}
+.stage-photo,.matchday-stage::before {position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.stage-photo {object-fit:cover;object-position:70% 22%;transform:scaleX(-1)}
+.matchday-stage::before {
+  content:"";z-index:-1;
+  background:linear-gradient(var(--shade),#170720ef 0%,#1f092bb8 28%,#240c3038 52%,transparent 68%),
+             linear-gradient(0deg,#140421a8,transparent 32%);
+}
+.stage-content {
+  display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:right;
+  min-height:clamp(432px,34vw,540px);padding-block:clamp(38px,3.4vw,60px) clamp(80px,6.3vw,108px);
+}
+.stage-content h1 {
+  font-size:clamp(54px,5.9vw,96px);font-weight:680;line-height:1.02;
+  text-transform:uppercase;letter-spacing:-.045em;
+}
+.stage-content h1 span {display:block;position:relative;width:fit-content;margin-left:auto;color:var(--gold);font-weight:790}
+[dir=ltr] .stage-content h1 span {transform:skewX(-7deg);transform-origin:bottom right}
+.stage-content h1 svg {position:absolute;right:calc(100% + .14em);top:.16em;width:.48em;transform:scaleX(-1)}
+.stage-content p {margin:18px 0 24px;max-width:min(42vw,430px);font-size:clamp(16px,1.35vw,19px);line-height:1.5;font-weight:450;text-wrap:balance;color:#fbf6ff}
+.matchday-home .gold-button {background:var(--gold);border:none;border-radius:10px;font-size:16px;font-weight:700;padding:15px 23px;gap:11px;box-shadow:none;min-height:52px}
+.matchday-home .gold-button:hover {background:#ffdb69}
+.matchday-home .stage-content .gold-button {font-weight:700;gap:20px}
+[dir=rtl] .stage-content {align-items:flex-start}
+[dir=rtl] .matchday-home :is(.lucide-arrow-right,.lucide-arrow-up-right) {transform:scaleX(-1)}
+[dir=rtl] .stage-content h1 {font-size:clamp(46px,5.1vw,82px);letter-spacing:0;line-height:1.32}
+[dir=rtl] .stage-content p {line-height:1.75}
+@media(min-width:2000px) {
+  .stage-photo {max-width:2320px;margin-inline:auto;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+}
+@media(max-width:1000px) {
+  .stage-photo {object-position:65% 25%}
+  .stage-content {min-height:410px}
+  .stage-content p {max-width:45vw}
+}
+@media(max-width:740px) {
+  .stage-content {min-height:360px;padding-block:38px 58px}
+  .stage-content h1 {font-size:7.1vw}
+  [dir=rtl] .stage-content h1 {font-size:6.6vw}
+  .stage-content p {max-width:49vw;font-size:15px;margin:16px 0 20px}
+  .matchday-stage::before {
+    background:linear-gradient(var(--shade),#180826f5,#180826ad 40%,transparent 70%),
+               linear-gradient(0deg,#180826a8,transparent 45%);
+  }
+}
+@media(max-width:520px) {
+  .stage-photo {height:74vw;object-position:64% top;mask-image:linear-gradient(#000 50%,transparent 96%)}
+  .stage-content {padding-block:36vw 51px;min-height:0}
+  .stage-content h1 {font-size:9vw}
+  [dir=rtl] .stage-content h1 {font-size:8.4vw}
+  .stage-content p {max-width:100%;font-size:15px;margin:15px 0 18px}
+  .matchday-stage::before {background:linear-gradient(var(--shade),#180826e6,#1808269c 46%,transparent 70%)}
+}
+
+/* Match finder */
+.match-finder {
+  position:relative;z-index:5;display:grid;align-items:center;gap:6px;
+  grid-template-columns:1.45fr 1fr 1fr auto;margin-top:-46px;padding:11px;
+  border-radius:20px;border:1px solid #efe9f2;background:white;line-height:1.4;
+  box-shadow:0 12px 36px #2a093514,0 2px 6px #2907360a;
+}
+.finder-field {position:relative;min-width:0}
+.finder-field+.finder-field:before {
+  content:"";position:absolute;inset-inline-start:-4px;top:18%;height:64%;width:1px;background:var(--line)
+}
+.finder-field[data-open=true]:before,.finder-field[data-open=true]+.finder-field:before {opacity:0}
+.finder-control {
+  position:relative;display:flex;align-items:center;gap:14px;width:100%;height:68px;
+  padding:0 clamp(13px,1.6vw,24px);text-align:start;border-radius:13px;cursor:pointer;
+}
+.finder-control>svg {flex:none;color:var(--purple)}
+.finder-control:hover {background:#faf8fc}
+.finder-field[data-open=true] .finder-control {background:#f8f3fb;box-shadow:inset 0 0 0 1px #dabee5}
+.finder-copy {display:grid;gap:3px;min-width:0;flex:1}
+.finder-copy strong {font-size:14px;font-weight:800;color:var(--plum)}
+.finder-copy input,.finder-copy>span {
+  min-width:0;width:100%;padding:0;border:none;background:none;font:inherit;font-size:15px;
+  text-overflow:ellipsis;overflow:hidden;white-space:nowrap
+}
+.finder-copy input:focus {outline:none}
+.finder-copy input::placeholder,.finder-copy>span {color:var(--muted);opacity:1}
+.finder-copy input:not(:placeholder-shown) {padding-inline-end:24px}
+.finder-control .finder-chevron {color:var(--muted)}
+.finder-field[data-open=true] .finder-chevron {transform:rotate(180deg)}
+.finder-clear {
+  position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);
+  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--purple)
+}
+.finder-clear:hover {background:#eadff0}
+.finder-submit {
+  height:62px;border-radius:13px;background:var(--purple);color:white;display:flex;align-items:center;
+  justify-content:center;gap:10px;font-weight:750;font-size:16px;padding-inline:clamp(22px,3vw,46px);
+}
+.finder-submit:hover {background:#49145d}
+.finder-panel {
+  position:absolute;z-index:3;inset-inline-start:0;
+  width:max(100%,285px);max-height:min(340px,50dvh);overflow:auto;overscroll-behavior:contain;
+  padding:8px;scrollbar-width:thin;scrollbar-color:#d9c7e1 transparent;
+  border:1px solid var(--line);background:white;border-radius:16px;
+  box-shadow:0 12px 38px #240d2c22,0 2px 6px #240d2c0d;scroll-margin:10px;
+}
+.finder-panel-title {padding:7px 12px;font-size:13px;font-weight:750;color:var(--muted)}
+.finder-panel [role=option],.finder-panel p {
+  display:flex;gap:13px;align-items:center;padding:10px 12px;font-size:15px;line-height:1.4;
+  border-radius:10px;cursor:pointer;font-weight:700;overflow-wrap:anywhere;min-height:46px
+}
+.finder-panel [role=option] svg {color:var(--purple);flex:none}
+.finder-panel [role=option] span {flex:1}
+.finder-panel [role=option] img {width:26px;height:26px;object-fit:contain}
+.finder-panel [role=option] small {display:block;font-weight:500;color:var(--muted);font-size:12px}
+.finder-panel [role=option]:is(:hover,[aria-selected=true]),.calendar button:enabled:hover {background:#f4edf8;color:var(--purple)}
+.finder-panel p {display:block;cursor:default;font-size:14px;font-weight:500}
+.finder-panel.calendar {width:322px;inset-inline: auto 0;padding:14px;max-height:68dvh}
+.calendar-head,.calendar-actions {display:flex;align-items:center;justify-content:space-between}
+.calendar button {font-weight:650;min-height:35px;display:grid;place-items:center;border-radius:9px;padding-inline:8px}
+.calendar button:disabled {cursor:default;color:#b9b2be}
+.calendar-head strong {font-size:16px}
+[dir=rtl] .calendar-head svg {transform:scaleX(-1)}
+.calendar-grid {display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:10px 0}
+.calendar-grid small {text-align:center;color:var(--muted);font-weight:700;padding-bottom:5px}
+.calendar-grid button[aria-current=date] {box-shadow:inset 0 0 0 1px var(--purple);color:var(--purple)}
+.calendar-grid button[aria-pressed=true] {background:var(--purple);color:white}
+.calendar-actions {border-top:1px solid var(--line);padding-top:8px;color:var(--purple)}
+@media(prefers-reduced-motion:no-preference) {
+  .match-finder {transition:grid-template-columns .24s ease,box-shadow .2s}
+  .finder-control,.finder-chevron,.finder-submit {transition:background-color .2s,box-shadow .2s,transform .2s}
+  .finder-panel {animation:finder-open .18s ease-out}
+  @keyframes finder-open {from {opacity:0;translate:0 5px}}
+}
+@media(min-width:821px) {
+  .match-finder[data-field=q] {grid-template-columns:1.75fr 1fr 1fr auto}
+  .match-finder[data-field=city] {grid-template-columns:1.35fr 1.25fr 1fr auto}
+  .match-finder[data-field=date] {grid-template-columns:1.35fr 1fr 1.25fr auto}
+}
+@media(max-width:1060px) {
+  .finder-control {gap:9px;padding-inline:12px}
+  .finder-copy input,.finder-copy>span {font-size:14px}
+  .finder-submit {font-size:15px;padding-inline:18px}
+}
+@media(max-width:820px) {
+  .match-finder {grid-template-columns:1fr 1fr;gap:5px;padding:9px;margin-top:-24px;border-radius:16px}
+  .finder-field {position:static}
+  .finder-field+.finder-field:before {display:none}
+  .finder-q,.finder-submit {grid-column:1/-1}
+  .finder-control {height:60px}
+  .finder-copy input:focus {font-size:16px}
+  .finder-copy strong {font-size:13px}
+  .finder-q .finder-control {border-bottom:1px solid var(--line);border-radius:10px 10px 0 0}
+  .finder-q[data-open=true] .finder-control {border-radius:10px;border-color:transparent}
+  .finder-clear {top:39px;inset-inline-end:18px}
+  .finder-city .finder-clear {top:104px;inset-inline-end:calc(50% + 5px)}
+  .finder-control>svg {width:18px}
+  .finder-submit {height:48px;border-radius:10px}
+  .match-finder .finder-panel {width:calc(100% - 18px);max-width:400px;inset-inline-start:9px}
+  .match-finder .finder-date .finder-panel {inset-inline:auto 9px;max-width:340px}
+}
+@media(max-width:460px) {
+  .finder-control {gap:7px;padding-inline:7px}
+  .finder-control .finder-chevron {width:13px}
+  .finder-date .finder-chevron {display:none}
+  .finder-copy input,.finder-copy>span {font-size:13px}
+}
+@media(max-width:360px) {
+  .finder-control .finder-chevron,.finder-date .finder-control>svg {display:none}
+}
+
+/* Directory */
+.matchday-home .section-heading {align-items:center;gap:12px;margin-bottom:24px}
+.matchday-home :is(.section-heading,.seller-banner) h2 {font-weight:700;letter-spacing:normal;font-size:34px;line-height:1.1;margin:0}
+[dir=rtl] .matchday-home :is(.section-heading,.seller-banner) h2 {letter-spacing:0;line-height:1.45}
+.matchday-home .section-heading h2 {color:var(--purple)}
+.matchday-home .section-heading p {margin-top:6px;font-size:14px;line-height:28px;color:#303030}
+.matchday-home .outline-button {font-size:14px;font-weight:700;gap:6px;padding:0;color:var(--purple);border:0;background:none}
+.matchday-home .outline-button:hover {text-decoration:underline;text-underline-offset:4px}
+.matchday-home .home-clubs {margin-top:38px}
+.matchday-home .home-clubs .section-heading {margin-bottom:6px}
+.home-clubs .belt {margin:0;gap:14px}
+.home-clubs .belt button {margin-top:27px;box-shadow:none;color:var(--plum)}
+.home-clubs .belt .club {font-size:16px;line-height:1.4;padding-block:6px;font-weight:700}
+.home-clubs .belt .club-mark {background:none;border:none;width:60px;height:60px}
+.home-clubs .belt .club-mark img {height:54px;width:54px;max-height:100%;max-width:100%}
+.home-clubs .belt .club:hover {color:var(--purple)}
+.matchday-home #fixtures {position:relative;isolation:isolate;margin-top:28px;padding-block:clamp(36px,4vw,62px)}
+.matchday-home #fixtures:before {content:"";position:absolute;inset:0;background:#f7f6fa;box-shadow:0 0 0 100vmax #f7f6fa;clip-path:inset(0 -100vmax);z-index:-1}
+.journal-links {display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.journal-links a {position:relative;padding:28px;border-radius:16px;background:#f5f1fa;border:1px solid transparent}
+.journal-links a:hover {border-color:var(--purple)}
+.journal-links svg:first-child {color:var(--purple);width:32px;height:32px}
+.journal-links svg:last-child {position:absolute;top:28px;inset-inline-end:24px}
+.journal-links h3 {margin:28px 0 8px;font-weight:600;line-height:22px;font-size:18px}
+.journal-links p,.home-help details p {color:var(--muted);line-height:1.7;font-size:15px}
+.home-help {display:grid;grid-template-columns:1fr 2fr;gap:24px}
+.home-help .section-heading {flex-direction:column;align-items:flex-start;justify-content:flex-start}
+.home-help details {border-bottom:1px solid var(--line)}
+.home-help summary {display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer;font-size:18px;font-weight:700;padding-block:18px}
+.home-help summary::-webkit-details-marker {display:none}
+.home-help summary svg {color:var(--purple);flex:none}
+.home-help details[open] svg {transform:rotate(45deg)}
+.home-help details p {padding-bottom:20px;max-width:70ch}
+
+@media(max-width:900px) {
+  .journal-links {gap:12px}
+  .journal-links a {padding:18px}
+  .journal-links h3 {font-size:18px}
+  .journal-links svg:last-child {top:20px;inset-inline-end:16px}
+}
+@media(max-width:740px) {
+  body:has(.matchday-home) .shell {width:92%}
+  .matchday-home .gold-button {font-size:14px;padding:12px 17px;min-height:46px;gap:8px}
+  .matchday-home .home-clubs {margin-top:26px}
+  .matchday-home .section-heading {margin-bottom:16px;gap:6px}
+  .matchday-home :is(.section-heading,.seller-banner) h2 {font-size:clamp(22px,6.3vw,30px)}
+  .matchday-home .outline-button {font-size:13px}
+  .matchday-home .section-heading p {font-size:14px}
+  .home-clubs .belt {gap:3px}
+  .home-clubs .belt button {width:33px;height:33px;margin-top:24px}
+  .home-clubs .belt .club-mark {width:46px;height:46px}
+  .home-clubs .belt .club-mark img {width:42px;height:42px}
+  .home-clubs .belt .club {font-size:12px}
+  .home-clubs .belt .club-grid {--visible:4;padding:8px 0}
+  .matchday-home #fixtures {margin-top:16px}
+  .journal-links,.home-help {grid-template-columns:1fr}
+  .home-help {gap:0}
+  .home-help .section-heading {margin:0;flex-direction:row;align-items:center;justify-content:space-between}
+  .home-help summary {font-size:16px}
+  .journal-links h3 {margin-top:16px}
+  .matchday-home > :is(section:not(.home-clubs),aside) {margin-top:42px}
+}
+@media(max-width:415px) {
+  .home-clubs .belt .club-grid {--visible:3}
+}
+
+/* Match programme */
+.board-label,.board-label span,.board-cta,.board-cta strong,.lineup,.lineup-team {display:flex;align-items:center}
+.board-label {justify-content:space-between;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.board-label span:first-child {gap:7px;font-weight:700;color:var(--purple)}
+.ticket-board ul {border:1px solid var(--line);background:white;border-radius:18px;box-shadow:0 5px 16px #1d092806}
+.ticket-board li+li {border-top:1px solid var(--line)}
+.board-row {display:grid;grid-template-columns:96px minmax(0,1fr) 16% 245px;align-items:center;gap:18px;padding:20px 24px;border-radius:16px}
+.board-row:hover {background:#faf7fe}
+.board-date {
+  display:grid;justify-items:center;align-content:center;gap:4px;
+  min-height:48px;padding-inline-end:16px;border-inline-end:1px solid var(--line);
+  font-variant-numeric:tabular-nums;line-height:1.25;text-align:center;
+}
+.board-date strong {color:var(--plum);font-size:17px;font-weight:800}
+.board-date small,.board-location small,.board-cta small {display:block;color:var(--muted);font-weight:600;font-size:13px}
+.board-date small {font-size:14px;font-weight:600;white-space:nowrap}
+[dir=rtl] .board-date strong {font-size:15px}
+.lineup {gap:14px;justify-content:center;font-size:16px;font-weight:600}
+.lineup-team {gap:12px;flex:1;min-width:0;line-height:1.3;overflow-wrap:anywhere}
+.lineup-team:first-child {flex-direction:row-reverse;text-align:end}
+.lineup-team img,.lineup-team svg {width:40px;height:40px;object-fit:contain;flex:none}
+.lineup em {font-weight:700;font-style:normal;font-size:12px;color:#83758c;text-transform:uppercase}
+.board-location {font-size:14px;font-weight:700}
+.board-cta {gap:12px;justify-content:flex-end;font-weight:700}
+.board-cta span {white-space:nowrap}
+.board-cta strong {gap:8px;border-radius:9px;background:#f3ecfa;color:var(--purple);padding:12px 15px;font-size:14px;white-space:nowrap;font-weight:700}
+.board-cta strong svg:last-child {display:none}
+.board-row:hover .board-cta strong {background:var(--purple);color:#fff}
+
+/* Tournament cards and city rankings */
+.matchday-home #tournaments .club-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#tournaments .club {height:100%;min-height:86px;padding:14px 18px;gap:14px;border-radius:14px;background:white;font-size:16px;line-height:1.35;font-weight:700;box-shadow:0 3px 9px #270b4005}
+#tournaments .club-mark {width:50px;height:50px;background:#f7f5fa;border-radius:12px}
+#tournaments .club-mark img {width:42px;height:42px;mix-blend-mode:multiply}
+#tournaments .club-arrow {color:#785d89}
+#tournaments .club:is(:hover,:focus-visible) {border-color:#aa8abb;box-shadow:0 5px 16px #37114e10;color:var(--purple)}
+.matchday-home .cities .place-grid {gap:14px 22px}
+.matchday-home .cities .place {
+  isolation:isolate;overflow:hidden;min-height:98px;gap:16px;padding:14px 18px;
+  background:#faf9fc;border:1px solid var(--line);border-radius:14px
+}
+.city-scene {
+  position:absolute;inset-block:0;inset-inline-end:0;width:55%;z-index:-1;
+  mask-image:linear-gradient(90deg,transparent,#0002 20%,#000e 58%,#000 90%);
+}
+[dir=rtl] .city-scene {mask-image:linear-gradient(270deg,transparent,#0002 20%,#000e 58%,#000 90%)}
+.city-scene span {
+  position:absolute;top:50%;left:50%;width:100%;min-width:212px;aspect-ratio:2;
+  transform:translate(-50%,-50%);background-image:url(/city-landmarks.webp);background-size:300% 400%;
+}
+.matchday-home .cities .rank {min-width:1.4em;font-size:22px;font-weight:700;line-height:1;color:#876d98}
+.matchday-home .cities .place-info h3 {font-size:19px;font-weight:750}
+.matchday-home .cities .place-info p {font-size:13px;gap:8px;margin-top:4px;line-height:1.5;flex-wrap:wrap}
+.matchday-home .cities .city-count {font-weight:700;color:var(--purple)}
+.city-count:before {content:"·";margin-inline-end:8px}
+.matchday-home .cities .place>svg {width:32px;height:32px;padding:7px;border-radius:50%;background:#fffffff2;box-shadow:0 2px 10px #1203221f}
+.matchday-home .cities .place:is(:hover,:focus-visible) {border-color:var(--purple);color:var(--purple)}
+.matchday-home .cities .place:hover>svg {color:white;background:var(--purple)}
+@media(prefers-reduced-motion:no-preference) {
+  .city-scene span {transition:scale .35s;transform-origin:0 0}
+  .place:hover .city-scene span {scale:1.05}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #tournaments .club {transition:color .18s,box-shadow .18s,border-color .18s}
+}
+@media(max-width:1120px) {
+  #tournaments .club {gap:10px;padding:12px;font-size:15px}
+  #tournaments .club-mark {width:42px;height:42px}
+}
+@media(max-width:960px) {
+  .matchday-home #tournaments .club-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .matchday-home .cities .place {gap:9px;padding-inline:12px;min-height:90px}
+  .matchday-home .cities .place-info p {font-size:12px;gap:5px}
+  .matchday-home .cities .rank {font-size:18px}
+  .city-scene {width:47%}
+  .city-count:before {margin-inline-end:5px}
+}
+@media(max-width:740px) {
+  .matchday-home .cities .place-grid {grid-template-columns:1fr;gap:10px}
+  .matchday-home .cities .place {padding-block:11px;min-height:85px}
+  .matchday-home #tournaments .club-grid {gap:10px}
+  #tournaments .club {min-height:72px;gap:9px;padding:10px;font-size:14px}
+  #tournaments .club-mark {width:38px;height:38px;border-radius:9px}
+}
+@media(max-width:540px) {
+  .city-scene {width:43%}
+  .matchday-home .cities .place>svg {display:none}
+  .matchday-home .cities .place-info {flex:0 1 56%}
+  .matchday-home .cities .place-info p {text-shadow:0 0 5px #fff,0 0 2px #fff}
+  #tournaments .club-arrow {display:none}
+  #tournaments .club {font-size:13px;overflow-wrap:anywhere}
+}
+@media(max-width:350px) {
+  .matchday-home #tournaments .club-grid {grid-template-columns:1fr}
+  #tournaments .club-arrow {display:block}
+}
+
+/* Country index */
+.destination-links {display:grid}
+.destination-links a {display:flex;align-items:center;gap:16px}
+.destination-links svg {margin-inline-start:auto;flex:none}
+.destination-links h3 {font-size:19px;font-weight:700;line-height:1.3}
+.destination-links p {font-size:14px;margin-top:3px}
+.country-directory .destination-links {grid-template-columns:repeat(3,1fr);gap:0 5%}
+.country-directory a {padding:20px 4px;border-bottom:1px solid var(--line)}
+.country-directory p {color:var(--muted)}
+.country-directory a:hover {color:var(--purple);border-color:var(--purple)}
+.country-flag {width:44px;height:33px;border-radius:5px;background-size:cover;flex:none;box-shadow:0 0 0 1px #19042b0d}
+[data-flag="gb"] {background-image:url("../node_modules/flag-icons/flags/4x3/gb.svg")}
+[data-flag="it"] {background-image:url("../node_modules/flag-icons/flags/4x3/it.svg")}
+[data-flag="fr"] {background-image:url("../node_modules/flag-icons/flags/4x3/fr.svg")}
+[data-flag="es"] {background-image:url("../node_modules/flag-icons/flags/4x3/es.svg")}
+[data-flag="de"] {background-image:url("../node_modules/flag-icons/flags/4x3/de.svg")}
+[data-flag="us"] {background-image:url("../node_modules/flag-icons/flags/4x3/us.svg")}
+
+@media(max-width:1150px) {
+  .board-row {grid-template-columns:78px minmax(0,1fr) 210px;gap:12px;padding:18px;grid-template-areas:"date teams action" "date venue action"}
+  .board-date {grid-area:date;padding-inline-end:12px}
+  .board-date strong {font-size:16px}
+  .board-date small {font-size:13px}
+  .lineup {grid-area:teams;gap:9px;font-size:16px}
+  .board-location {grid-area:venue;text-align:center;font-size:13px;color:var(--muted)}
+  .board-location small {display:inline;margin-inline-start:6px}
+  .board-cta {grid-area:action;gap:8px}
+  .board-cta strong {padding:12px 10px}
+  .board-cta strong svg:first-child {display:none}
+  .lineup-team {gap:8px}
+  .lineup-team img {width:34px;height:34px}
+}
+@media(max-width:920px) {
+  .country-directory .destination-links {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lineup-team {flex-direction:column;text-align:center}
+  .lineup-team:first-child {flex-direction:column;text-align:center}
+  .board-row {grid-template-columns:75px minmax(0,1fr) 144px}
+  .board-cta {flex-direction:column}
+}
+@media(max-width:740px) {
+  .board-row {grid-template-columns:72px minmax(0,1fr);gap:10px 12px;grid-template-areas:"date teams" "venue venue" "action action";padding:18px 16px}
+  .board-date {padding-inline-end:9px}
+  .board-date strong,[dir=rtl] .board-date strong {font-size:14px}
+  .board-date small {font-size:12px}
+  .lineup {flex-direction:column;align-items:start;gap:7px}
+  .lineup-team,.lineup-team:first-child {flex-direction:row;text-align:start;font-size:15px;gap:10px}
+  .lineup-team img,.lineup-team svg {width:28px;height:28px}
+  .lineup em {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  .board-location {text-align:start}
+  .board-cta {flex-direction:row;padding-top:12px;border-top:1px dashed #d8d2df;flex-wrap:wrap}
+  .board-cta>span {margin-inline-end:auto}
+  .board-cta strong {padding:11px 12px;gap:5px;font-size:13px}
+  .board-cta strong svg:last-child {display:block}
+  [dir=rtl] .board-cta strong svg:last-child {transform:scaleX(-1)}
+  .ticket-board li+li {border-top-width:3px}
+  .country-directory .destination-links {grid-template-columns:1fr}
+  .country-directory .section-heading>svg {display:none}
+  .country-directory a {padding:15px 0;gap:12px}
+  .country-directory a>div {flex:1;display:flex;align-items:center;justify-content:space-between;gap:5px}
+  .country-directory h3 {font-size:16px}
+  .country-directory p {font-size:13px;flex:none}
+  .country-flag {width:32px;height:24px}
+}
+
+/* Seller ticket */
+.matchday-home .seller-banner {
+  position:relative;isolation:isolate;overflow:hidden;align-items:center;
+  background:radial-gradient(circle at left center,white 15px,transparent 16px),
+    radial-gradient(circle at right center,white 15px,transparent 16px),#ffce42;
+  color:var(--plum);padding:40px 58px;border-radius:18px;
+}
+.matchday-home .seller-banner:before {
+  content:"";position:absolute;z-index:-1;inset-block:0;inset-inline-end:310px;
+  border-inline-start:2px dashed #451a6047;
+}
+.matchday-home .seller-banner:after {
+  content:"";position:absolute;z-index:-1;inset-block:16px;inset-inline-start:44%;width:95px;
+  transform:rotate(12deg);opacity:.08;
+  background:repeating-linear-gradient(90deg,#1f112d 0 1px,transparent 1px 3px,#1f112d 3px 7px,transparent 7px 12px,#1f112d 12px 14px,transparent 14px 16px);
+}
+.matchday-home .seller-banner>div {max-width:calc(100% - 270px)}
+.matchday-home .seller-banner p {color:var(--plum);margin-top:8px;font-weight:600}
+.matchday-home .seller-banner>div>svg {color:var(--plum);margin-bottom:12px;transform:rotate(-12deg)}
+.matchday-home .seller-banner .gold-button {background:var(--purple);color:white}
+.matchday-home .seller-banner .gold-button:hover {background:var(--plum)}
+@media(max-width:800px) {
+  .matchday-home .seller-banner {padding:28px 34px;flex-direction:column;align-items:flex-start;gap:38px}
+  .matchday-home .seller-banner:before {inset-inline:0;inset-block:auto 92px;border-top:2px dashed #451a6047}
+  .matchday-home .seller-banner:after {inset-inline-start:auto;inset-inline-end:0;transform:rotate(12deg)}
+  .matchday-home .seller-banner>div {max-width:none}
+}
+@media(max-width:740px) {
+  .board-row:not(:has(.board-cta span)) {grid-template-columns:72px minmax(0,1fr) auto;grid-template-areas:"date teams action" "venue venue venue"}
+  .board-row:not(:has(.board-cta span)) .board-cta {padding:0;border:none}
+  .board-row:not(:has(.board-cta span)) .board-cta strong {font-size:0;gap:0;padding:11px}
+  .board-row:not(:has(.board-cta span)) .board-cta svg:last-child {height:18px;width:18px}
+  .board-location small:before {content:"·";margin-inline-end:6px}
+}
+
+/* Stadium gallery */
+.venue-browser .section-heading {align-items:flex-start;flex-wrap:nowrap}
+.venue-credit-link,.venue-total,.venue-map-trigger,.venue-caption p,.venue-details,
+.venue-details span,.venue-details strong,.venue-dialog-head {display:flex;align-items:center;gap:7px}
+.venue-credit-link {flex:none;min-height:40px;font-size:13px;color:var(--muted);font-weight:600}
+.venue-credit-link:hover {color:var(--purple);text-decoration:underline}
+.venue-gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.venue-card {position:relative;background:white;border-radius:17px;box-shadow:0 3px 12px #2809340b}
+.venue-link {display:block;border-radius:inherit;overflow:hidden}
+.venue-scene {
+  position:relative;isolation:isolate;display:flex;align-items:flex-end;
+  min-height:clamp(168px,13.5vw,205px);padding:57px 17px 14px;color:white;
+  background:var(--plum) url(/matchnight.webp) 70% center/cover;overflow:hidden;
+}
+.venue-scene img,.venue-scene:after {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.venue-scene img {object-fit:cover}
+.venue-scene:after {content:"";background:linear-gradient(180deg,#10051c57,transparent 33%,#1407271f 46%,#13051ce6 100%)}
+.venue-caption {text-shadow:0 1px 5px #10032278}
+.venue-caption h3 {font-size:clamp(17px,1.45vw,21px);line-height:1.25;font-weight:800;overflow-wrap:anywhere}
+.venue-caption p {font-size:13px;margin-top:4px;font-weight:600}
+.venue-total,.venue-map-trigger {
+  position:absolute;top:12px;font-weight:700;font-size:12px;min-height:33px;
+  padding:7px 12px;border-radius:9px;box-shadow:0 1px 5px #1405261a;
+}
+.venue-total {inset-inline-start:16px;color:white;background:#1a0d29d9}
+.venue-map-trigger {inset-inline-end:16px;background:#fffffff5;color:var(--plum)}
+.venue-map-trigger:hover,.venue-map-trigger:focus-visible {color:white;background:var(--purple)}
+.venue-details {justify-content:space-between;flex-wrap:wrap;gap:9px;min-height:50px;padding:10px 16px;border:1px solid var(--line);border-top:none;border-radius:0 0 17px 17px}
+.venue-details span {font-size:13px;color:var(--muted);font-weight:600}
+.venue-details strong {font-size:14px;color:var(--purple);font-weight:800;margin-inline-start:auto}
+.venue-link:hover strong {text-decoration:underline;text-underline-offset:3px}
+.venue-dialog {margin:auto;width:min(92vw,720px);max-height:90dvh;overflow:auto;background:white;color:var(--plum);border:0;border-radius:18px;padding:22px}
+.venue-dialog::backdrop {background:#15051ebd}
+.venue-dialog-head {justify-content:space-between;margin-bottom:16px}
+.venue-dialog h3 {font-size:22px;line-height:1.3;font-weight:700}
+.venue-dialog-head button {display:grid;place-items:center;background:#f4eef7;width:40px;height:40px;flex:none;border-radius:50%}
+.venue-dialog img {width:100%;max-height:55dvh;object-fit:contain;margin-block:10px 20px}
+.venue-dialog p {font-size:14px;line-height:1.65;padding-block:14px;border-top:1px solid var(--line)}
+.venue-dialog p a {color:var(--purple);text-decoration:underline}
+body:has(.venue-dialog[open]) {overflow:hidden}
+@media(prefers-reduced-motion:no-preference) {
+  .venue-scene img {transition:transform .3s ease}
+  .venue-link:is(:hover,:focus-visible) img {transform:scale(1.045)}
+}
+@media(max-width:1150px) {
+  .venue-gallery {gap:14px}
+  .venue-scene {padding-inline:16px}
+  .venue-details {padding:10px 12px}
+  .venue-details span,.venue-details strong {font-size:12px;gap:5px}
+  .venue-total,.venue-map-trigger {font-size:12px;padding:7px 9px}
+}
+@media(min-width:741px) and (max-width:1000px) {
+  .venue-details {flex-direction:column;align-items:flex-start}
+  .venue-details strong {margin-inline-start:0}
+  .venue-total,.venue-map-trigger {top:10px;gap:5px}
+  .venue-total {inset-inline-start:9px}
+  .venue-map-trigger {inset-inline-end:9px}
+  .venue-total svg {display:none}
+}
+@media(max-width:740px) {
+  .venue-gallery {grid-template-columns:1fr;gap:14px}
+  .venue-credit-link {justify-content:center;width:42px;border-radius:50%;background:#f6f3f8}
+  .venue-credit-link span {display:none}
+  .venue-scene {min-height:clamp(152px,41vw,202px);padding:58px 15px 13px}
+  .venue-caption h3 {font-size:19px}
+  .venue-total,.venue-map-trigger {min-height:36px;padding:7px 10px;font-size:12px}
+  .venue-details {min-height:48px;padding:9px 13px}
+  .venue-details span,.venue-details strong {font-size:13px}
+}
+

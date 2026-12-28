@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, Ticket, House, CalendarDays, Shield, Trophy, CircleHelp, UserRound, ScanLine, Search } from "lucide-react";
+import { UserRound } from "lucide-react";
+import HeaderSearch from "./header-search";
 import { isLocale, locales, localize, localizedPath, type Locale } from "@/lib/locale";
 import Footer from "./footer";
 import Navigation from "./navigation";
@@ -47,19 +48,13 @@ export default async function LocaleLayout({ children, params }: Readonly<{ chil
         <Wordmark locale={lang} />
         <Navigation lang={lang} />
         <div className="header-actions">
-          <button className="nav-icon" popoverTarget="site-search" aria-label={t("بحث","Search")}><Search size={19}/></button>
+          <HeaderSearch lang={lang}/>
           <Link className="nav-icon" href={path("/my-account")} aria-label={t("حسابي","My account")}><UserRound size={19}/></Link>
           <Suspense fallback={<Link className="language-switch" href={lang === "ar" ? "/en" : "/ar"}>{t("English", "العربية")}</Link>}>
             <LanguageSwitch locale={lang} />
           </Suspense>
           <Link className="sell-link" href={path("/sell")}>{t("بيع التذاكر", "Sell tickets")} </Link>
         </div>
-      </div>
-      <div id="site-search" popover="auto">
-        <form role="search" action={path("/advance-search#matches")}>
-          <Search size={20}/><input autoFocus type="search" name="q" maxLength={100} aria-label={t("بحث","Search")} placeholder={t("ابحث عن نادٍ أو مباراة أو ملعب","Search clubs, matches or stadiums")} />
-          <button>{t("بحث","Search")}</button>
-        </form>
       </div>
     </header>
     <main id="main">{children}</main>

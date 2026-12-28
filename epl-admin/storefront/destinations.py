@@ -8,7 +8,27 @@ from rest_framework.response import Response
 from api.models import Event
 from cms.event_lifecycle import upcoming_events
 from cms.i18n import fetch_catalog_name_map, resolve_catalog_name
+from cms.venue_references import gallery_packs
 from storefront.taxonomy import football_events_q
+from storefront.venue_guides import venue_menu_backgrounds
+
+
+def _attach_venue_photos(venues):
+    """Keep the existing seating plan in image and resolve photos by venue ID."""
+    ids = [place['filters']['venue'] for place in venues]
+    backgrounds = venue_menu_backgrounds(ids)
+    for place, venue_id in zip(venues, ids):
+        url = backgrounds.get(venue_id)
+        if not url:
+            continue
+        photo = {'url': url}
+        for pack in gallery_packs():
+            gallery = pack.get(venue_id, {}).get('gallery', [])
+            match = next((item for item in gallery if item.get('url') == url), None)
+            if match:
+                photo.update({key: match[key] for key in ('credit', 'license', 'source') if match.get(key)})
+                break
+        place['photo'] = photo
 
 
 @api_view(['GET'])
@@ -49,4 +69,5 @@ def destinations(request, lang):
             ) if field in fields},
             'count': row['count'], 'image':row.get('image'), 'next':row['next'],
         } for row in rows]
+    _attach_venue_photos(result['venues'])
     return Response(result)

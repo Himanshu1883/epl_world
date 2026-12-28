@@ -1,38 +1,23 @@
-"use client";
+import { ArrowRight } from "lucide-react";
+import type { Locale } from "@/lib/locale";
 
-import { useState } from "react";
-import Link from "next/link";
-import { ChevronLeft, ChevronRight, MapPin, Ticket, CalendarDays, Shield } from "lucide-react";
-import { fixtureName, fixturePath, matchDate, venueLine, type Fixture } from "@/lib/catalog";
-import { localize, type Locale } from "@/lib/locale";
-
-export default function Spotlight({matches, lang, copy}: {matches: Fixture[]; lang: Locale;copy:{heading:string;body:string;cta:string}}) {
-  const [index, setIndex] = useState(0);
-  const current = index % matches.length;
-  const match = matches[current];
-  const t = (ar:string,en:string) => localize(lang,ar,en);
-  const change = (step:number) => setIndex((current + step + matches.length) % matches.length);
-  return <section className="spot" aria-label={copy.heading}>
-    <div className="poster" aria-live="polite">
-      <div className="eyebrow"><span/>{match.tournament_name}</div>
-      <h1>{match.team_name_a && match.team_name_b ? <>
-        <bdi>{match.team_name_a}</bdi>
-        <small>{t("ضد","vs")}</small>
-        <bdi>{match.team_name_b}</bdi>
-      </> : fixtureName(match,lang)}</h1>
-      <p><MapPin size={17}/>{venueLine(match,lang)}</p>
-      {matches.length > 1 && <div className="stepper">
-        <button onClick={()=>change(-1)} aria-label={t("المباراة السابقة","Previous match")}><ChevronLeft/></button>
-        <button onClick={()=>change(1)} aria-label={t("المباراة التالية","Next match")}><ChevronRight/></button>
-        {matches.map((item,i)=><i key={item.event_id} className={i===current?"on":""}/>)}
-      </div>}
-    </div>
-    <div className="stub">
-      <div className="badges">{[match.team_image_a,match.team_image_b].map((src,i)=>
-        <span key={i}>{src ? <img src={src} alt=""/> : <Shield size={48}/>}</span>)}</div>
-      <p><CalendarDays size={16}/>{matchDate(match,lang).full}</p>
-      <small>{copy.body}</small>
-      <Link className="gold-button" href={fixturePath(match,lang)}><Ticket size={19}/>{copy.cta}</Link>
+export default function Spotlight({lang, href}: {lang: Locale; href: string}) {
+  const ar = lang === "ar";
+  return <section className="matchday-stage" aria-labelledby="matchday-title">
+    <img className="stage-photo" src="/stand-roar.webp" width={2172} height={724} fetchPriority="high" alt="" />
+    <div className="shell stage-content">
+      <h1 id="matchday-title">
+        {ar ? "ارفع صوتك" : "Be part of"}{" "}
+        <span>{ar ? "من المدرّجات" : "the roar."}
+          <svg aria-hidden="true" viewBox="0 0 66 76" fill="currentColor">
+            <path d="M2 32 19 0l9 5L6 36zM14 43 57 17l6 11-47 20zM18 57l48 5-3 12-46-12z"/>
+          </svg>
+        </span>
+      </h1>
+      <p>{ar
+        ? "من حماس الديربي إلى سحر الليالي الأوروبية، احجز تذكرتك وشجّع فريقك من قلب الملعب."
+        : "From derby days to European nights, find tickets to see your club live."}</p>
+      <a href={href} className="gold-button">{ar ? "تصفّح المباريات" : "Browse matches"}<ArrowRight size={19}/></a>
     </div>
   </section>;
 }

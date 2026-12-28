@@ -32,7 +32,8 @@ export async function GET(request: Request) {
       })), Boolean(list?.links?.next));
     }
     if (kind === "matches") {
-      const {result} = await fixturesFor(lang, {footballOnly:true, tournamentId, clubId}, {page:String(page)}, 12);
+      const search = q.get("q")?.trim().slice(0,100);
+      const {result} = await fixturesFor(lang, {footballOnly:true, tournamentId, clubId}, {page:String(page), q:search}, search ? 5 : 12);
       return send((result?.data || []).map(f => ({
         id:f.event_id, label:fixtureName(f, lang), date:matchDate(f, lang).full,
         href:fixturePath(f, lang),

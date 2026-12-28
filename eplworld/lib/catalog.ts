@@ -30,7 +30,7 @@ export function matchDate(fixture: Fixture, locale: Locale) {
   const value = fixture.event_date_utc || fixture.match_date;
   const date = value ? new Date(value) : null;
   if (!date || Number.isNaN(date.valueOf())) return {
-    day: "–", month: localize(locale, "لاحقاً", "TBD"),
+    day: "–", month: localize(locale, "لاحقاً", "TBD"), kickoff: "",
     full: localize(locale, "سيُعلن موعد انطلاق المباراة لاحقاً", "Kick-off to be confirmed"),
   };
   const options = { timeZone: localize(locale, "Asia/Dubai", "Europe/London") };
@@ -38,6 +38,7 @@ export function matchDate(fixture: Fixture, locale: Locale) {
   return {
     day: new Intl.DateTimeFormat(region, { ...options, day: "2-digit" }).format(date),
     month: new Intl.DateTimeFormat(region, { ...options, month: "short" }).format(date),
+    kickoff: new Intl.DateTimeFormat(region, { ...options, hour:"2-digit", minute:"2-digit" }).format(date),
     full: new Intl.DateTimeFormat(region, {
       ...options, weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit",
     }).format(date),
