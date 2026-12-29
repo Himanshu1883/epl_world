@@ -4,8 +4,10 @@ import { django } from "@/lib/django";
 import { readCatalogItem, type CatalogQuery } from "@/lib/catalog-server";
 import { fixtureName, eventSlug, type Club, type Competition, type Fixture } from "@/lib/catalog";
 import { localize, localizedPath, type Locale } from "@/lib/locale";
-import { CatalogHeading, FixtureExplorer } from "../catalog-components";
+import { CatalogHeading } from "../catalog-components";
+import TournamentPage from "../tournament-page";
 import MatchDetails from "../match-details";
+import ClubPage from "../club-page";
 
 type Query = CatalogQuery & { event?: string };
 type PageProps = { params: Promise<{ lang: Locale; slug: string }>; searchParams: Promise<Query> };
@@ -60,13 +62,7 @@ export default async function CatalogPage({ params, searchParams }: PageProps) {
     title={t("يتعذّر تحميل الصفحة", "Page temporarily unavailable")}
     description={t("حاول مرة أخرى بعد قليل.", "Try again in a moment.")} /></div>;
   if (entry.kind === "event") return <MatchDetails fixture={entry.fixture} lang={lang} />;
+  if (entry.kind === "club") return <ClubPage club={entry.club} lang={lang} query={query} />;
 
-  const title = entry.kind === "competition" ? entry.competition.tournament_name : entry.club.name;
-  const scope = entry.kind === "competition" ? { tournamentId: entry.competition.tournament_id }
-    : { clubId: entry.club.performer_id, footballOnly: true };
-  return <div className="shell inner-page">
-    <CatalogHeading lang={lang} title={t(`تذاكر ${title}`, `${title} tickets`)}
-      description={t("تصفّح المباريات القادمة بحسب الموعد والملعب.", "Browse upcoming fixtures by kick-off and venue.")} />
-    <FixtureExplorer lang={lang} path={localizedPath(lang, `/${slug}`)} scope={scope} query={query} filters />
-  </div>;
+  return <TournamentPage competition={entry.competition} lang={lang} query={query} />;
 }

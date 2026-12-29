@@ -1,14 +1,14 @@
-/* Keep the home palette and navigation changes local to this route. */
-body:has(.matchday-home) {
+/* Shared storefront shell for home and club pages. */
+body:has(.matchday-home,.club-page) {
   --gold:#ffca32; --muted:#696274; --line:#e6e2ec;
   background:#fff; font-size:14px; line-height:28px;
 }
-body:has(.matchday-home) .shell {width:min(1240px,90%)}
-body:has(.matchday-home) .site-header {
+body:has(.matchday-home,.club-page) .shell {width:min(1240px,90%)}
+body:has(.matchday-home,.club-page) .site-header {
   line-height:1.5; margin:0; border-bottom:1px solid #ffffff21;
 }
-body:has(.matchday-home) .topbar .sell-link {border-color:#ffffff80;border-radius:30px}
-body:has(.matchday-home) .site-footer {background:#190a29;min-height:auto;line-height:1.5}
+body:has(.matchday-home,.club-page) .topbar .sell-link {border-color:#ffffff80;border-radius:30px}
+body:has(.matchday-home,.club-page) .site-footer {background:#190a29;min-height:auto;line-height:1.5}
 .matchday-home :is(.ticket-board,.venue-browser,.city-count,.destination-links) {line-height:1.5}
 .matchday-home {padding-bottom:clamp(48px,6vw,96px)}
 .matchday-home > :is(section,aside) {margin-top:clamp(54px,5vw,80px)}
@@ -223,7 +223,7 @@ body:has(.matchday-home) .site-footer {background:#190a29;min-height:auto;line-h
   .journal-links svg:last-child {top:20px;inset-inline-end:16px}
 }
 @media(max-width:740px) {
-  body:has(.matchday-home) .shell {width:92%}
+  body:has(.matchday-home,.club-page) .shell {width:92%}
   .matchday-home .gold-button {font-size:14px;padding:12px 17px;min-height:46px;gap:8px}
   .matchday-home .home-clubs {margin-top:26px}
   .matchday-home .section-heading {margin-bottom:16px;gap:6px}

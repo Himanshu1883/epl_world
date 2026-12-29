@@ -1,0 +1,135 @@
+.tournament-banner {background:#10041e}
+.tournament-banner:before {
+  background:linear-gradient(var(--angle),#180726 0%,#180726ba 33%,#18072647 55%,transparent 70%);
+}
+.cup-photo {
+  position:absolute;z-index:-2;top:50%;inset-inline-end:0;transform:translateY(-50%);
+  height:118%;width:auto;max-width:none;mask-image:linear-gradient(90deg,transparent,#000 26%);
+}
+[dir=rtl] .cup-photo {transform:translateY(-50%) scaleX(-1)}
+.tournament-banner .club-identity {max-width:73%}
+.tournament-banner h1 {font-size:clamp(38px,3.8vw,60px);text-wrap:balance}
+.tournament-banner .club-identity p {margin-top:14px;font-size:18px;color:#eee4f4}
+.tournament-banner .club-meta a:last-child {display:flex}
+.cup-mark {
+  display:grid;place-items:center;flex:none;width:clamp(100px,8vw,126px);aspect-ratio:1;
+  padding:13px;background:#fff;border-radius:24%;color:var(--purple);box-shadow:0 6px 28px #08021735;
+}
+.cup-mark img {width:100%;height:100%;min-height:0;object-fit:contain}
+.tournament-page .club-schedule {grid-area:1/1;min-width:0}
+.tournament-page .club-schedule:only-child {grid-column:1/-1}
+.tournament-page .club-filters {grid-template-columns:repeat(3,minmax(0,1fr))}
+.tournament-page .club-results span {font-weight:600}
+.cup-search {
+  display:flex;align-items:center;gap:10px;flex:1;min-width:0;height:44px;padding-inline:15px;
+  border:1px solid var(--line);border-radius:10px;color:var(--purple);cursor:text;
+}
+.cup-search svg {flex:none}
+.cup-search input {width:100%;min-width:0;font-weight:500;font-size:15px;background:none;color:var(--plum);outline:none}
+.cup-search input::placeholder {color:var(--muted)}
+.cup-search:focus-within {border-color:var(--purple);box-shadow:0 0 0 3px #5f1f7412}
+.cup-picker {
+  grid-area:1/2;scroll-margin-top:24px;min-width:0;overflow:hidden;padding:20px;
+  border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 24px #210c3307;
+}
+.cup-picker header {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.cup-picker h2 {font-size:21px;font-weight:800;line-height:1.35}
+.cup-picker header>span,.cup-grounds strong {
+  color:var(--purple);background:#f5eff8;min-width:30px;text-align:center;
+  padding:3px 9px;border-radius:16px;font-weight:800;font-size:13px;
+}
+.cup-picker header button {display:flex;align-items:center;gap:5px;color:var(--purple);font-weight:700}
+.cup-teams {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cup-teams button {
+  display:flex;flex-direction:column;align-items:center;gap:9px;padding:13px 3px 9px;
+  font-size:13px;line-height:1.25;font-weight:700;overflow-wrap:anywhere;border-radius:12px;
+  min-height:100px;border:1px solid #eee9f1;transition:background .18s,border-color .18s;
+}
+.cup-teams img,.cup-teams svg {width:38px;height:38px;object-fit:contain;flex:none;transition:transform .2s}
+.cup-teams button:hover img {transform:translateY(-2px)}
+.cup-teams button>span {display:grid;align-items:center;flex:1}
+.cup-grounds {display:grid;gap:4px}
+.cup-grounds button {display:flex;align-items:center;gap:10px;padding:12px 6px;text-align:start;border:1px solid transparent;border-radius:10px;font-weight:700}
+.cup-grounds button svg {color:var(--purple);flex:none}
+.cup-grounds small {display:block;color:var(--muted);font-weight:500;font-size:13px}
+.cup-grounds strong {margin-inline-start:auto}
+.cup-picker div button:hover {background:var(--tint);color:var(--purple);border-color:#d8bfde}
+.cup-picker div button[aria-pressed=true] {border-color:var(--purple);background:#f6eff9;color:var(--purple);box-shadow:inset 0 0 0 1px var(--purple)}
+.cup-picker div button:focus-visible {outline-offset:-3px}
+.cup-links {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cup-links a {
+  display:flex;align-items:center;gap:14px;border-radius:15px;padding:16px;
+  border:1px solid var(--line);font-weight:700;font-size:17px;line-height:1.3;height:100%;
+  transition:box-shadow .2s,border-color .2s;
+}
+.cup-links a:hover {box-shadow:0 6px 22px #31063f12;border-color:#decce4;color:var(--purple)}
+.cup-links span {width:55px;height:55px;flex:none;display:grid;place-items:center}
+.cup-links img {width:100%;height:100%;min-height:0;object-fit:contain}
+.cup-links a>svg {margin-inline-start:auto;color:var(--purple);flex:none}
+[dir=rtl] .cup-links a>svg {transform:scaleX(-1)}
+.cup-directory {margin-top:42px}
+.cup-directory section {margin-bottom:20px}
+.cup-directory h2 {font-size:24px;font-weight:700;color:var(--purple)}
+.cup-directory .cup-links {grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cup-directory .cup-links a {font-size:20px;padding:24px;gap:20px;background:linear-gradient(115deg,#fff 64%,var(--tint))}
+.cup-directory .cup-links span {width:76px;height:76px}
+.cup-directory .cup-links a>svg {box-sizing:content-box;background:#f2eaf6;border-radius:50%;padding:9px}
+.cup-directory .cup-links a:hover>svg {color:white;background:var(--purple)}
+@media(min-width:1650px) {
+  .cup-photo {inset-inline-end:calc(50% - 825px);mask-image:linear-gradient(90deg,transparent,#000 26%,#000 91%,transparent)}
+}
+@media(max-width:1160px) {
+  .cup-picker {padding:15px}
+  .cup-teams {gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cup-teams button {font-size:12px}
+  .cup-links,.cup-directory .cup-links {grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .cup-directory .cup-links a {font-size:18px;padding:18px;gap:14px}
+  .cup-directory .cup-links span {width:56px;height:56px}
+}
+@media(max-width:980px) {
+  .tournament-banner .club-identity {max-width:71%}
+  .tournament-banner h1 {font-size:clamp(30px,4vw,38px)}
+  .cup-mark {width:86px;padding:10px}
+  .cup-photo {height:108%;inset-inline-end:-4%}
+  .tournament-banner:before {background:linear-gradient(var(--angle),#180726eb,#180726b5 53%,transparent 83%)}
+  .tournament-page .club-content {margin-top:26px;gap:26px}
+  .tournament-page .club-schedule,.cup-picker {grid-area:auto}
+  .cup-picker {border:0;box-shadow:none;border-radius:0;padding:0}
+  .cup-picker header {margin-bottom:12px;justify-content:flex-start}
+  .cup-picker header button {margin-inline-start:auto}
+  .cup-picker h2 {font-size:18px}
+  .cup-teams,.cup-grounds {display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:#decee4 transparent;gap:9px}
+  .cup-teams button,.cup-grounds button {scroll-snap-align:start;flex:none}
+  .cup-teams button {width:98px;min-height:92px;padding-block:10px 7px;gap:6px}
+  .cup-grounds button {border-color:var(--line);padding-inline:14px}
+  .cup-links,.cup-directory .cup-links {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px) {
+  .cup-photo {height:95%;top:auto;bottom:0;transform:none;inset-inline-end:-12%;mask-image:linear-gradient(transparent,#000 13%)}
+  [dir=rtl] .cup-photo {transform:scaleX(-1)}
+  .tournament-banner:before {background:linear-gradient(var(--angle),#180726f5,#180726c9 48%,#18072615 98%),linear-gradient(0deg,#1404218c,transparent 65%)}
+  .tournament-banner .club-identity {max-width:100%;padding-block:22px 12px;align-items:start;gap:12px}
+  .tournament-banner .club-identity>div {max-width:70%}
+  .tournament-banner h1 {font-size:clamp(25px,6.5vw,34px);max-width:85%;min-height:60px;display:grid;align-items:center}
+  .tournament-banner .club-identity>div:has(p) h1 {min-height:0}
+  .tournament-banner .club-identity p {font-size:14px;margin-top:8px}
+  .cup-mark {width:60px;padding:7px}
+  .tournament-banner .club-meta {margin-inline-start:-72px;margin-top:18px;font-size:13px}
+  .tournament-page .club-controls {gap:8px}
+  .cup-search {flex:1 0 100%}
+  .cup-search input {font-size:16px}
+  .tournament-page .club-filters {grid-template-columns:1fr 1fr}
+  .tournament-page .club-filters label:nth-child(3) {grid-column:1/-1}
+  .cup-teams button {width:100px;min-height:86px}
+  .cup-teams img,.cup-teams svg {width:32px;height:32px}
+  .cup-teams,.cup-grounds {gap:7px}
+  .tournament-page .club-content {margin-top:20px;gap:20px}
+  .cup-directory {margin-top:22px}
+  .cup-links,.cup-directory .cup-links {gap:10px}
+  .cup-links a,.cup-directory .cup-links a {flex-direction:column;text-align:center;font-size:15px;gap:12px;padding:16px 8px}
+  .cup-links a>svg {display:none}
+  .cup-links span,.cup-directory .cup-links span {width:52px;height:52px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .cup-teams button:hover img {transform:none}
+}

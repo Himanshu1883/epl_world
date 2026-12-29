@@ -5,6 +5,11 @@ export type Fixture = {
   match_name: string;
   team_name_a: string;
   team_name_b: string;
+  team_id_a?: string;
+  team_id_b?: string;
+  tournament_id?: string;
+  venue_id?: string;
+  country_name?: string;
   team_image_a?: string;
   team_image_b?: string;
   tournament_name: string;
