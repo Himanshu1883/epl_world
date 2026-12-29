@@ -12,10 +12,15 @@ import { django } from "@/lib/django";
 import { ClubGrid, CompetitionGrid, FixtureExplorer } from "./catalog-components";
 import ClubCarousel from "./club-carousel";
 import { CountryFlag, TicketBoard } from "./home-catalog";
-import VenueBrowser, { type VenuePhoto } from "./venue-browser";
+import VenueBrowser from "./venue-browser";
 import Spotlight from "./spotlight";
 
-type Destination = {name:string;city:string;country:string;filters:Record<string,string>;count:number;image?:string;photo?:VenuePhoto;next:string};
+type Destination = {name:string;city:string;country:string;filters:Record<string,string>;count:number;image?:string;next:string};
+const venueArt: Record<string, string> = {
+  "31839b036f63806cba3f47b93af8ccb5": "/venue-olimpico.webp",
+  "959a557f5f6beb411fd954f3f34b21c3": "/venue-san-siro.webp",
+  "6aab1270668d8cac7cef2566a1c5f569": "/venue-sinigaglia.webp",
+};
 type Places = Record<string,Destination[]>;
 type Props = {params:Promise<{lang:Locale}>};
 
@@ -49,7 +54,7 @@ function Destinations({lang,section,places}:{lang:Locale;section:PageCopy["secti
   });
   if (!entries.length) return null;
   if (kind==="venues") return <VenueBrowser lang={lang} heading={section.heading} body={section.body} cta={section.cta} venues={entries.map(place=>({
-    name:place.name,href:place.href,total:place.total,plan:catalogImage(place.image),photo:place.photo,
+    name:place.name,href:place.href,total:place.total,plan:catalogImage(place.image),art:venueArt[place.filters.venue],
     location:[place.city,place.country].filter(Boolean).join(ar?"، ":", "),
     date:displayDate.format(new Date(place.next)),
   }))}/>;
@@ -120,8 +125,18 @@ export default async function Home({params}:Props) {
 
           </section>;
         }
-        case "seller":return <aside key={key} className="shell seller-banner"><div><Ticket size={27}/><h2>{s.heading}</h2><p>{s.body}</p></div>
-          <Link href={path("/sell")} className="gold-button">{s.cta}<ArrowUpRight size={18}/></Link></aside>;
+        case "seller":return <aside key={key} className="shell seller-ticket" id="seller">
+          <div className="seller-banner">
+            <div className="seller-face">
+              <span className="seller-print" aria-hidden="true"><Ticket size={21}/> EPL WORLD</span>
+              <h2>{s.heading}</h2>
+              <p>{s.body}</p>
+            </div>
+            <div className="seller-stub">
+              <Link href={path("/sell")} className="gold-button">{s.cta}<ArrowUpRight size={18}/></Link>
+            </div>
+          </div>
+        </aside>;
         default:return places?.[key]?.length?<Destinations key={key} lang={lang} section={s} places={places[key]}/>:null;
       }
     })}
