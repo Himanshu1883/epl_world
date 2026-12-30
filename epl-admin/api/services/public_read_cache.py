@@ -39,7 +39,10 @@ def cached_public_response(key, build, *, fresh=120, stale=300, wait_seconds=8):
     entry = cache.get(key)
     if entry is not None and entry['fresh_until'] > time.time():
         return Response(entry['data'])
-    leader = cache.add(key + ':lease', 1, timeout=30)
+    # Short-lived entries must outlast their refresh lease. Otherwise the
+    # next cold reader waits for a worker which already finished.
+    lease_seconds = min(30, max(1, int(fresh * .8)))
+    leader = cache.add(key + ':lease', 1, timeout=lease_seconds)
     if not leader:
         if entry is not None:
             return Response(entry['data'])

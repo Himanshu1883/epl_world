@@ -24,6 +24,7 @@ export async function competitionsFor(lang: Locale) {
 }
 
 export async function readCatalogItem<T>(resource: "performers" | "tournaments" | "events", id: string, lang: Locale, query = "") {
+  if(resource==="events") query+="&flat=1";
   const response = await django(`/api/${resource}/${encodeURIComponent(id)}/?lang=${lang}${query}`);
   if (response.status === 404) return null;
   if (!response.ok) throw new Error("Catalog request failed");
@@ -48,7 +49,9 @@ export type CatalogScope = { tournamentId?: string; clubId?: string; footballOnl
 
 export async function fixturesFor(lang: Locale, scope: CatalogScope, query: CatalogQuery = {}, perPage = 12) {
   const page = Math.max(1, Number.parseInt(query.page || "1", 10) || 1);
-  const date = new Date();
+  // Share the public schedule cache across requests in a ten-second window.
+  // Price, availability and lifecycle are hydrated separately by Django.
+  const date = new Date(Math.floor(Date.now() / 10_000) * 10_000);
   const day = typeof query.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(query.date) ? query.date : "";
   const requestedStart = day ? new Date(`${day}T00:00:00${lang === "ar" ? "+04:00" : "Z"}`) : null;
   const filters = new URLSearchParams({
@@ -65,5 +68,6 @@ export async function fixturesFor(lang: Locale, scope: CatalogScope, query: Cata
   for (const [field, value] of [["search", query.q], [query.exact==="1"?"destination_city":"city_name", query.city], [query.exact==="1"?"destination_country":"country_name", query.country]] as const) {
     if (typeof value === "string" && value.trim()) filters.set(field, value.trim().slice(0, 100));
   }
+  filters.set("flat","1");
   return { page, result: await catalogPage<Fixture>("/api/events/", filters) };
 }

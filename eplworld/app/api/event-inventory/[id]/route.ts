@@ -13,8 +13,14 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     const { data } = await upstream.json();
     const tickets = (data.tickets || []).map((row: Record<string, unknown>) => ({
       id: String(row.ticket_id || ""),
+      together: Number(row.maxSeatsTogether || 0),
+      color: String(row.block_color || ""),
+      notes: Array.isArray(row.ticket_details) ? row.ticket_details.map(x=>String(x.ticket_name || "")).filter(Boolean) : [],
       category: String(row.seat_category || ""),
-      block: String(row.block_name || ""),
+      blockId: String(row.block_id || ""),
+      categoryId: String(row.category || row.stadium_seat_id || ""),
+      section: String(row.full_block_name || ""),
+      block: String(row.block_name || row.seat_block_id || ""),
       row: String(row.row || ""),
       type: String(row.ticket_type_name || ""),
       quantity: Number(row.quantity || 0),

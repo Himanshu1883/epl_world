@@ -65,6 +65,14 @@ class EventListSerializer(EventCatalogSerializer):
         return event_page_slug(obj)
 
     def get_href(self, obj: Event) -> str:
+        request = self.context.get('request')
+        if request and request.query_params.get('flat') == '1':
+            from storefront.routing import route_index
+            if not hasattr(request, '_epl_routes'):
+                request._epl_routes = route_index()
+            alias = request._epl_routes.get('events/' + str(obj.pk), {})
+            if alias.get('flat_slug'):
+                return '/' + alias['flat_slug']
         from cms.pages.event_slug import event_public_href
 
         return event_public_href(obj, self.get_slug(obj))
@@ -138,6 +146,14 @@ class EventDetailSerializer(EventCatalogSerializer):
         return event_page_slug(obj)
 
     def get_href(self, obj: Event) -> str:
+        request = self.context.get('request')
+        if request and request.query_params.get('flat') == '1':
+            from storefront.routing import route_index
+            if not hasattr(request, '_epl_routes'):
+                request._epl_routes = route_index()
+            alias = request._epl_routes.get('events/' + str(obj.pk), {})
+            if alias.get('flat_slug'):
+                return '/' + alias['flat_slug']
         from cms.pages.event_slug import event_public_href
 
         return event_public_href(obj, self.get_slug(obj))

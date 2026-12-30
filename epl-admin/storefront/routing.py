@@ -30,7 +30,7 @@ def local_path(value):
 
 def route_index(*, cached_only=False):
     revisions=list(PageSnapshot.objects.order_by('key').values_list('key','requested_revision','built_revision'))
-    key='public-routes:v22:'+hashlib.sha256(repr(revisions).encode()).hexdigest()
+    key='public-routes:v23:'+hashlib.sha256(repr(revisions).encode()).hexdigest()
     cache=caches['storefront']
     index = read_projection(cache, key, cached_only=cached_only)
     if index is None and cached_only:
@@ -60,7 +60,7 @@ def build_route_index():
         add(path,target,'directory',path);add(target,target,'directory',path)
     rows['concert-tickets'] = {'target': 'events', 'kind': 'directory',
                               'canonical': '/en/concert-tickets', 'category': 'concerts'}
-    performers=Performer.objects.in_bulk()
+    performers=Performer.objects.only('pk', 'name', 'storefront_href').in_bulk()
     tournaments=Tournament.objects.select_related('category').in_bulk()
     categories=Category.objects.in_bulk()
     # Reserve performer aliases before assigning event slugs. Do not classify
@@ -82,7 +82,7 @@ def build_route_index():
             path=local_path(resolve_tournament_storefront_href(item)) if item else stem
             path=path.rsplit('/',1)[-1]
         elif guide.kind=='clubs':
-            path=local_path(resolve_team_storefront_href(team_id=guide.source_id,team_name=guide.name)).rsplit('/',1)[-1]
+            path=local_path(resolve_team_storefront_href(team_id=guide.source_id,team_name=guide.name,performers=performers)).rsplit('/',1)[-1]
         elif guide.kind=='artists':
             item=performers.get(guide.source_id)
             custom=local_path(item.storefront_href) if item else ''
@@ -105,10 +105,15 @@ def build_route_index():
                 add('comedy/' + path, guide.path, 'guide', path)
             artist_paths[guide.source_id] = re.sub(r'-(?:19|20)\d{2}(?=-tickets$)', '', path.rsplit('/', 1)[-1])
         if guide.kind=='venues':add(path+'-tickets',guide.path,'guide',path)
-    all_events=Event.objects.select_related('performer_a').order_by('match_date','event_id')
-    upcoming=list(upcoming_events(all_events))
-    upcoming_ids={event.pk for event in upcoming}
-    events=upcoming+[event for event in all_events if event.pk not in upcoming_ids]
+    # Fetch routing fields once. Keep upcoming fixtures first for slug collisions.
+    upcoming_ids = set(upcoming_events().order_by().values_list('pk', flat=True))
+    events = list(Event.objects.select_related('performer_a').only(
+        'event_id', 'external_numeric_id', 'match_date', 'match_name', 'tournament_name',
+        'tournament_id', 'performer_a__name', 'performer_b_id', 'team_id_a', 'team_id_b',
+        'category_id', 'category_name', 'parent_category_name', 'subcategory_name',
+        'timezone', 'timezone_name', 'stadium_name',
+    ).order_by('match_date', 'event_id'))
+    events.sort(key=lambda event: event.pk not in upcoming_ids)
     bases={event.pk:event_storefront_slug(event) for event in events}
     from .taxonomy import music_events_q
     music_ids = set(Event.objects.filter(music_events_q()).values_list('pk', flat=True))
@@ -166,7 +171,20 @@ def build_route_index():
     }
     from .search_routes import publish
     nest_tournament_events(rows, events, tournaments, tournament_paths, music_ids)
-    return publish(rows, events, music_ids, upcoming_ids, categories, artist_paths)
+    publish(rows, events, music_ids, upcoming_ids, categories, artist_paths)
+    for event in events:
+        if event.pk in music_ids:
+            continue
+        flat = bases[event.pk]
+        target = str(event.pk)
+        if rows.get(flat, {}).get('target') != target:
+            suffix = public_ids.get(target) or target
+            flat = f"{flat.removesuffix('-tickets')}-{suffix}-tickets"
+            add(flat, target, 'event', flat)
+        alias = rows.get('events/' + target)
+        if alias and alias.get('target') == target:
+            alias['flat_slug'] = flat
+    return rows
 
 
 def nest_tournament_events(rows, events, tournaments, tournament_paths, music_ids):

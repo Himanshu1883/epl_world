@@ -36,6 +36,12 @@ def _attach_venue_photos(venues):
 def destinations(request, lang):
     if lang not in ('ar', 'en'):
         raise Http404
+    from api.services.public_read_cache import cached_public_response, public_read_key
+    return cached_public_response(public_read_key(request, 'destinations'),
+                                  lambda: _build_destinations(lang), fresh=30, stale=0, wait_seconds=1)
+
+
+def _build_destinations(lang):
     names = fetch_catalog_name_map(lang) if lang == 'ar' else {}
 
     def label(value):

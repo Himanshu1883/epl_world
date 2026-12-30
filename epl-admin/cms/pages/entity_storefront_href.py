@@ -172,10 +172,11 @@ def resolve_team_storefront_href(
     team_id: str = '',
     team_name: str = '',
     slug: str | None = None,
+    performers: dict[str, Performer] | None = None,
 ) -> str:
     tid = (team_id or '').strip()
     if tid:
-        performer = navigation_performer(tid)
+        performer = performers.get(tid) if performers is not None else navigation_performer(tid)
         if performer is not None:
             custom = normalize_storefront_href(performer.storefront_href or '')
             if custom:

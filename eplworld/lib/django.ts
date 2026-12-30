@@ -5,6 +5,6 @@ export async function django(path: string, init?: RequestInit) {
   const headers = new Headers(init?.headers);
   if (process.env.DJANGO_API_KEY) headers.set("x-api-key", process.env.DJANGO_API_KEY);
   return fetch(new URL(path, base), {
-    ...init, headers, cache: "no-store", signal: AbortSignal.timeout(6000),
+    ...init, headers, cache: "no-store", signal: init?.signal ?? AbortSignal.timeout(6000),
   });
 }

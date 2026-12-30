@@ -130,6 +130,12 @@ def company_content(request, slug):
 def epl_pages(request, lang):
     if lang not in ('ar', 'en'):
         raise Http404
+    from api.services.public_read_cache import cached_public_response, public_read_key
+    return cached_public_response(public_read_key(request, 'epl_pages'),
+                                  lambda: _build_epl_pages(lang), fresh=30, stale=0, wait_seconds=1)
+
+
+def _build_epl_pages(lang):
     prefix = f'epl-{lang}-'
     pages = SitePage.objects.filter(slug__startswith=prefix, is_published=True,
                                     page_type=SitePage.TYPE_CONTENT).prefetch_related('sections')

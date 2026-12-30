@@ -55,12 +55,20 @@ function Column({lang, panel, selected, choose, back, close}: {
         <Link key={item.id} href={item.href} prefetch={false} onClick={close}>
           <bdi>{item.label}</bdi><small>{item.date}</small>
         </Link> :
-        <button key={item.id} aria-expanded={selected===item.id}
+        <div className="menu-choice" key={item.id}
           onPointerEnter={e=>{
             if(e.pointerType==="mouse" && !matchMedia(compactMenu).matches)
               timer.current=setTimeout(()=>choose(item),180);
           }}
           onPointerLeave={()=>clearTimeout(timer.current)}
+        >
+          <Link href={item.href} prefetch={false} onClick={close}>
+            <span className="menu-badge" aria-hidden="true">
+              {item.image ? <img loading="lazy" src={item.image} alt="" /> : <Icon size={18}/>}
+            </span>
+            <bdi>{item.label}</bdi>
+          </Link>
+          <button aria-expanded={selected===item.id} aria-label={item.label+" · "+(kind==="clubs"?heading.matches:heading.clubs)}
           onClick={e=>{
             clearTimeout(timer.current);
             const next = e.currentTarget.closest("section");
@@ -69,11 +77,9 @@ function Column({lang, panel, selected, choose, back, close}: {
               next?.nextElementSibling?.querySelector<HTMLElement>(".menu-scroll")?.focus();
             });
           }}>
-          <span className="menu-badge" aria-hidden="true">
-            {item.image ? <img loading="lazy" src={item.image} alt="" /> : <Icon size={18}/>}
-          </span>
-          <bdi>{item.label}</bdi><ChevronRight size={15}/>
-        </button>)}
+          <ChevronRight size={15}/>
+          </button>
+        </div>)}
       {status==="loading" && <p role="status">{t("جارٍ التحميل…","Loading…")}</p>}
       {status==="done" && !items.length && <p>{t("لا توجد نتائج حالياً","No results available")}</p>}
       {status==="error" && <button onClick={()=>{setStatus("loading");setRetry(retry+1)}}>{t("إعادة المحاولة","Retry")}</button>}

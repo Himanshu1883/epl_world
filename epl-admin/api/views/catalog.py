@@ -56,6 +56,15 @@ class PerformerViewSet(
     permission_classes = [AllowAny]
     pagination_class = StandardPagination
 
+    def list(self, request, *args, **kwargs):
+        build = super().list
+        if request.query_params.get('kind') != 'football-clubs':
+            return build(request, *args, **kwargs)
+        from api.services.public_read_cache import cached_public_response, public_read_key
+        return cached_public_response(public_read_key(request, 'football-clubs'),
+                                      lambda: build(request, *args, **kwargs),
+                                      fresh=30, stale=0, wait_seconds=1)
+
     def get_queryset(self):
         queryset = super().get_queryset()
         if self.request.query_params.get('kind') != 'football-clubs':

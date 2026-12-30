@@ -68,8 +68,7 @@ export function eventSlug(fixture: Fixture) {
 export function fixturePath(fixture: Fixture, locale: Locale) {
   const slug = eventSlug(fixture);
   if (!slug) return localizedPath(locale, `/matches/${encodeURIComponent(fixture.event_id)}`);
-  const params = new URLSearchParams({ event: fixture.event_id });
-  return localizedPath(locale, `/${slug}?${params}`);
+  return localizedPath(locale, `/${slug}`);
 }
 
 export function competitionSlug(competition: Competition) {

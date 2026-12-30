@@ -143,7 +143,7 @@ class EventViewSet(
         calls SeatsBrokers for it. Blocks without a seating category can't be matched to listings
         and are left out."""
         event = Event.objects.select_related('venue').only(
-            'event_id', 'stadium_image', 'stadium_name', 'venue__venue_id', 'venue__name', 'venue__blocks',
+            'event_id', 'stadium_image', 'stadium_name', 'venue__venue_id', 'venue__name', 'venue__blocks', 'venue__image',
         ).filter(pk=event_id).first()
         if event is None:
             event = self.get_object()
@@ -161,7 +161,7 @@ class EventViewSet(
         data = {
             'venue_id': venue.venue_id if venue else '',
             'name': (venue.name if venue else '') or event.stadium_name,
-            'venue_image': event.stadium_image or '',
+            'venue_image': event.stadium_image or (venue.image if venue else ''),
             'blocks': blocks,
         }
         return Response({'data': data}, headers={'Cache-Control': 'public, max-age=300'})
