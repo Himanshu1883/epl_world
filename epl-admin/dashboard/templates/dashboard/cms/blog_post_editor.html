@@ -1,7 +1,7 @@
 {% extends "dashboard/base.html" %}
 {% load static %}
 {% block main_class %} main--blog{% endblock %}
-{% block title %}{% if post %}Edit · {{ post.title }}{% else %}New blog post{% endif %} · TixTransfer{% endblock %}
+{% block title %}{% if post %}Edit · {{ post.title }}{% else %}New blog post{% endif %} · EPL World{% endblock %}
 {% block extra_head %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css">
 <link rel="stylesheet" href="{% static 'dashboard/blog-editor.css' %}?v=20261214-journal">
@@ -145,7 +145,7 @@
         <div class="be-inline2">
           <div>
             <label class="be-label" for="id_author_name">Author</label>
-            <input type="text" name="author_name" id="id_author_name" class="input" value="{{ form.author_name.value|default:'' }}" maxlength="128" placeholder="TixTransfer Team">
+            <input type="text" name="author_name" id="id_author_name" class="input" value="{{ form.author_name.value|default:'' }}" maxlength="128" placeholder="EPL World Team">
           </div>
           <div>
             <label class="be-label" for="id_published_at">Display date</label>
@@ -265,7 +265,7 @@
 
         <div class="be-frame" id="be-frame">
           <div class="be-pane" data-pv-pane="card">
-            <div class="be-site-crumb">tixtransfer.com/en/blog</div>
+            <div class="be-site-crumb">eplworld.com/en/blog</div>
             <div class="bf-grid">
               <article class="bf-card bf-card--live">
                 <span class="bf-you">Your post</span>
@@ -290,7 +290,7 @@
           </div>
 
           <div class="be-pane" data-pv-pane="featured" hidden>
-            <div class="be-site-crumb">tixtransfer.com/en/blog · top of page 1</div>
+            <div class="be-site-crumb">eplworld.com/en/blog · top of page 1</div>
             <article class="bf-feature">
               <div class="bf-feature__media">
                 <img data-pv="image" alt="" hidden>

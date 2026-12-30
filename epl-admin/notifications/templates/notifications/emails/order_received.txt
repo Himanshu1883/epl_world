@@ -34,5 +34,5 @@ Total Paid: {{ booking.total|money:booking.currency }}
 
 All services are being provided from outside of the GCC region and are not subject to local VAT as per the law.
 
-Thank you for using TixTransfer!
+Thank you for using EPL World!
 {{ site_url }}

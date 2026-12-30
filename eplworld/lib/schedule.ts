@@ -8,16 +8,22 @@ export async function getSchedule(lang: Locale, scope: CatalogScope) {
   const { result } = await fixturesFor(lang, scope, {}, 100);
   if (!result) return null;
   const fixtures = [...result.data];
-  let page = 1;
-  while (fixtures.length && fixtures.length < result.meta.total) {
-    const next = await fixturesFor(lang, scope, { page: String(++page) }, 100);
-    if (!next.result?.data.length) break;
-    fixtures.push(...next.result.data);
+  // Preserve page order and bound concurrent database work for large competitions.
+  if(fixtures.length){
+    const last=Math.ceil(result.meta.total/fixtures.length);
+    for(let page=2;page<=last;page+=2){
+      const batch=await Promise.all([page,page+1].filter(n=>n<=last)
+        .map(n=>fixturesFor(lang,scope,{page:String(n)},100)));
+      for(const next of batch){
+        if(!next.result?.data.length)return fixtures;
+        fixtures.push(...next.result.data);
+      }
+    }
   }
   return fixtures;
 }
 
-export function scheduleRows(fixtures: Fixture[], lang: Locale, home?: (fixture: Fixture) => boolean) {
+export function scheduleRows(fixtures: Fixture[], lang: Locale, ui:(text:string)=>string, home?: (fixture: Fixture) => boolean) {
   const ar = lang === "ar";
   const timeZone = ar ? "Asia/Dubai" : "Europe/London";
   const dayKey = new Intl.DateTimeFormat("sv-SE", { timeZone });
@@ -28,13 +34,13 @@ export function scheduleRows(fixtures: Fixture[], lang: Locale, home?: (fixture:
     const date = new Date(iso);
     const valid = Number.isFinite(date.valueOf());
     return {
-      id: f.event_id, name: fixtureName(f, lang), path: fixturePath(f, lang),
+      id: f.event_id, name: fixtureName(f, lang,ui), path: fixturePath(f, lang),
       side: home ? (home(f) ? "home" : "away") : undefined,
       teams: home ? undefined : [f.team_id_a, f.team_id_b],
       caption: !home && valid ? weekday.format(date) : f.tournament_name,
       league: f.tournament_name, crests: [catalogImage(f.team_image_a), catalogImage(f.team_image_b)],
       city: f.city_name, country: f.country_name, venue: f.venue_id, location: venueLine(f, lang),
-      iso, date: matchDate(f, lang), day: valid ? dayKey.format(date) : "",
+      iso, date: matchDate(f, lang,ui), day: valid ? dayKey.format(date) : "",
       month: valid ? monthLabel.format(date) : "",
       price: f.availability === "available" ? f.price_with_symbol : undefined,
     };

@@ -1,13 +1,17 @@
 "use client";
+import {ticketTerm} from "@/lib/interface-copy";
 
+
+import { useCopy } from "@/lib/copy-client";
+import {eventRead} from "./event-link";
 import TicketDropdown from "./ticket-dropdown";
 import { startCheckout } from "./checkout/cart";
-import { useTransition, useEffect, useState, useRef } from "react";
+import { useMemo, useTransition, useEffect, useState, useRef } from "react";
 import {matchSeat} from "@/lib/seat-match";
 import SeatMap, {usePlan} from "./seat-map";
 import Link from "next/link";
 import {fixtureName,matchDate,venueLine,type Fixture} from "@/lib/catalog";
-import { Ticket, X, Trophy, CalendarDays, MapPin, Minus, Plus, ChevronDown, ChevronLeft, RotateCcw, ChevronRight, Info } from "lucide-react";
+import { ArrowDownWideNarrow, ArrowUpNarrowWide, Ticket, X, ArrowRight, Armchair, Trophy, CalendarDays, MapPin, Minus, Plus, ChevronDown, ChevronLeft, RotateCcw, ChevronRight, Info } from "lucide-react";
 import { localize, type Locale } from "@/lib/locale";
 
 type Listing = {
@@ -15,9 +19,14 @@ type Listing = {
   quantity: number; split: number[]; label: string; currency: string; amount: number;
 };
 
+const sizes=(x:Listing)=>x.split.length?x.split:Array.from({length:Math.min(x.quantity,50)},(_,i)=>i+1);
+const maximum=(x:Listing)=>x.notes.some(n=>/not seated together/i.test(n))?1:
+    x.together || (x.notes.some(n=>/all tickets seated together/i.test(n))?x.quantity:0);
+
 export default function TicketOptions({fixture,lang,logos}:{fixture:Fixture;lang:Locale;logos:(string|null)[]}){
-  const id=fixture.event_id, venue=fixture.stadium_name, name=fixtureName(fixture,lang);
-  const date=matchDate(fixture,lang);
+  const ui = useCopy("ticket-options");
+  const id=fixture.event_id, venue=fixture.stadium_name, name=fixtureName(fixture,lang,ui);
+  const date=matchDate(fixture,lang,ui);
   const [moreFilters,setMoreFilters]=useState(false);
   const [raised,setRaised]=useState(false);
   const [details,setDetails]=useState(false);
@@ -33,7 +42,7 @@ export default function TicketOptions({fixture,lang,logos}:{fixture:Fixture;lang
   const [failed,fail]=useState(false);
   const [counts,setCounts]=useState<Record<string,number>>({});
   useEffect(()=>{const d=dialog.current!;d.showModal();return ()=>d.close()},[]);
-  const t = (ar: string, en: string) => localize(lang, ar, en);
+  const t = (ar: string, en: string) => ui(localize(lang, ar, en));
   const [listings, setListings] = useState<Listing[]>([]);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
   const [seats,setSeats]=useState(0);
@@ -50,14 +59,21 @@ export default function TicketOptions({fixture,lang,logos}:{fixture:Fixture;lang
     let timer: ReturnType<typeof setTimeout> | undefined;
     async function load(attempt = 0) {
       try {
-        const response = await fetch(`/api/event-inventory/${encodeURIComponent(id)}?lang=${lang}`, { signal: controller.signal });
+        const response = await eventRead(`/api/event-inventory/${encodeURIComponent(id)}?lang=${lang}`);
         const payload = await response.json();
         if (controller.signal.aborted) return;
         if (response.ok) {
-          setListings(payload.tickets);
+          if(!Array.isArray(payload.tickets))throw new Error("Invalid event inventory");
+          setListings(payload.tickets.filter((row:Listing)=>row?.id).map((row:Listing)=>({
+            ...row,
+            blockId:row.blockId??"", categoryId:row.categoryId??"", section:row.section??"",
+            block:row.block??"", category:row.category??"", currency:row.currency??"",
+            notes:Array.isArray(row.notes)?row.notes.filter(n=>typeof n==="string"):[],
+            split:Array.isArray(row.split)?row.split:[],
+          })));
           setStatus("ready");
-        } else if (payload.refreshing && attempt < 4) {
-          timer = setTimeout(() => load(attempt + 1), 3000);
+        } else if (payload.refreshing && attempt < 5) {
+          timer = setTimeout(() => load(attempt + 1), [750,1250,2000,3500,5000][attempt]);
         } else {
           setStatus("failed");
         }
@@ -69,60 +85,93 @@ export default function TicketOptions({fixture,lang,logos}:{fixture:Fixture;lang
     return () => { controller.abort(); clearTimeout(timer); };
   }, [id, lang, refresh]);
 
-  const ticketLabel=(value:string)=>{
-    if(lang!=="ar")return value;
-    const labels:Record<string,string>={
-      "e-ticket":"تذكرة إلكترونية","mobile ticket":"تذكرة جوّال","external transfer":"تحويل عبر منصة خارجية",
-      "paper ticket":"تذكرة ورقية","mobile transfer":"تحويل إلى الجوّال",
-      "all tickets seated together":"جميع المقاعد متجاورة","not seated together":"مقاعد متفرقة"
-    };
-    return labels[value.trim().toLowerCase()] || value;
-  };
-  const categories = [...new Set(listings.map(x=>x.category).filter(Boolean))];
-  const types=[...new Set(listings.map(x=>x.type).filter(Boolean))];
-  const prices=[...new Set(listings.map(x=>x.amount).filter(Boolean))].sort((a,b)=>a-b);
-  const sizes=(x:Listing)=>x.split.length?x.split:Array.from({length:Math.min(x.quantity,50)},(_,i)=>i+1);
-  const maximum=(x:Listing)=>x.notes.some(n=>/not seated together/i.test(n))?1:
-    x.together || (x.notes.some(n=>/all tickets seated together/i.test(n))?x.quantity:0);
-  const filtered=listings.filter(x=>(!category||category===x.category)&&(!kind||x.type===kind)&&
-    (!cap||x.amount<=cap)&&(!seats||sizes(x).includes(seats))&&(!together||maximum(x)>=Math.max(2,seats)));
-  const offers=filtered.map(x=>({...x,...matchSeat(x,plan)}));
+  const ticketLabel=(value:string)=>ticketTerm(value,lang,ui);
+  const {groups,types,priceRows}=useMemo(()=>{
+    const groups=new Map<string,{first:Listing;count:number}>();
+    const types=new Set<string>();
+    const byPrice=new Map<number,Listing>();
+    for(const row of listings){
+      if(row.category){
+        const group=groups.get(row.category);
+        if(group)group.count++;
+        else groups.set(row.category,{first:row,count:1});
+      }
+      if(row.type)types.add(row.type);
+      if(row.amount>0 && !byPrice.has(row.amount))byPrice.set(row.amount,row);
+    }
+    return {groups,types:[...types],priceRows:[...byPrice.values()].sort((a,b)=>a.amount-b.amount)};
+  },[listings]);
+  const categories=[...groups.keys()];
+  const mapped=useMemo(()=>listings.map(x=>({...x,...matchSeat(x,plan)})),[listings,plan]);
+  const offers=useMemo(()=>mapped.filter(x=>(!category||category===x.category)&&(!kind||x.type===kind)&&
+    (!cap||x.amount<=cap)&&(!seats||sizes(x).includes(seats))&&(!together||maximum(x)>=Math.max(2,seats))),[mapped,category,kind,cap,seats,together]);
   const available=new Set(offers.map(x=>x.key).filter(Boolean));
-  const visible=offers.filter(x=>!section||section===x.key).sort((a,b)=>
-    a.currency.localeCompare(b.currency) || (sort==="low"?1:-1)*(a.amount-b.amount));
+  const visible=useMemo(()=>offers.filter(x=>!section||section===x.key).sort((a,b)=>
+    a.currency.localeCompare(b.currency) || (sort==="low"?1:-1)*(a.amount-b.amount)),[offers,section,sort]);
+  const money=useMemo(()=>new Map([...new Set(listings.map(x=>x.currency))].filter(c=>/^[A-Z]{3}$/.test(c))
+    .map(currency=>[currency,new Intl.NumberFormat(lang==="ar"?"ar-AE":"en-GB",{style:"currency",currency})])),[lang,listings]);
   const currency=(x:Listing,n=1)=>x.amount>0 && /^[A-Z]{3}$/.test(x.currency)?
-    new Intl.NumberFormat(lang==="ar"?"ar-AE":"en-GB",{style:"currency",currency:x.currency}).format(x.amount*n):x.label;
+    money.get(x.currency)!.format(x.amount*n):x.label;
   function reset(){setMoreFilters(false);setTogether(false);setKind("");setCap(0);setCounts({});setCategory("");setSeats(0);setSection("");select("");preview(null)}
   function choose(key:string){setSection(section===key?"":key);select("");preview(null)}
   const active=hover ?? (section||visible.find(x=>x.id===selected)?.key);
-  const cheap=listings.filter(x=>x.amount>0).sort((a,b)=>a.amount-b.amount)[0];
   const dot=(x:Listing)=>/^rgba?\([\d., ]+\)$|^#[a-f0-9]{6}$/i.test(x.color)?x.color:
     `hsl(${(categories.indexOf(x.category)*137+197)%360} 76% 72%)`;
   function changeCategory(value:string){setCategory(value);setSection("");select("")}
-  const quantity=(n:number)=>n?String(n):t("أي عدد","Any");
+  function applyQuantity(){
+    setSeats(draft);
+    setTogether(paired && draft!==1);
+    setSection("");
+    setCounts({});
+    select("");
+    dialog.current?.close();
+  }
   function picker(){setDraft(seats);setPaired(together);dialog.current?.showModal()}
   const item=listings.find(x=>counts[x.id]>0);
-  const offerCount=(n:number)=>t(`العروض المتاحة (${n})`,`${n} ${n===1?"listing":"listings"}`);
+  const offerCount=(n:number)=>t("العروض المتاحة ({count})",n===1?"{count} listing":"{count} listings").replace("{count}",String(n));
   const ticketCount=seats===0?t("أي عدد","Any quantity"):t(
-    seats===1?"تذكرة واحدة":seats===2?"تذكرتان":seats<=10?`${seats} تذاكر`:`${seats} تذكرة`,
-    `${seats} ${seats===1?"ticket":"tickets"}`
-  );
+    seats===1?"تذكرة واحدة":seats===2?"تذكرتان":seats<=10?"{count} تذاكر":"{count} تذكرة",
+    seats===1?"{count} ticket":"{count} tickets"
+  ).replace("{count}",String(seats));
   const qty=item?counts[item.id]:0;
   return <>
-    <dialog ref={dialog} className="quantity-dialog" aria-labelledby="qty-title">
-      <header><div><h2 id="qty-title">{t("اختر تذاكرك","Choose your tickets")}</h2>
-        <p>{name}</p></div>
+    <dialog ref={dialog} className="quantity-dialog" aria-labelledby="qty-title" aria-describedby="picker-match">
+      <div className="picker-banner">
         <button type="button" className="dismiss-picker" aria-label={t("إغلاق","Close")} onClick={()=>dialog.current?.close()}><X/></button>
-      </header>
-      <div className="qty-body">
-        <div className="qty-box"><strong>{t("كم تذكرة تريد؟","How many tickets?")}</strong>
-          <div dir="ltr"><button aria-label={t("إنقاص","Decrease")} disabled={!draft} onClick={()=>setDraft(draft-1)}><Minus/></button>
-            <b>{quantity(draft)}</b><button aria-label={t("زيادة","Increase")} disabled={draft>=50} onClick={()=>setDraft(draft+1)}><Plus/></button></div>
+        <div className="picker-teams">
+          {logos.map((src,i)=>src && <img key={i} src={src} alt="" width="42" height="42"/>)}
+          <span>{fixture.tournament_name}</span>
         </div>
-        <small>{t("أو اختر مباشرةً","Or choose quickly")}</small>
-        <div className="qty-presets" dir="ltr">{[0,1,2,3,4,5].map(i=><button key={i} aria-pressed={draft===i} onClick={()=>setDraft(i)}>{quantity(i)}</button>)}</div>
-        <label><input type="checkbox" checked={paired} onChange={e=>setPaired(e.target.checked)}/>{t("مقاعد متجاورة","Seated together")}</label>
-        <button className="qty-continue" onClick={()=>{setSeats(draft);setTogether(paired);setSection("");setCounts({});select("");dialog.current?.close()}}>{t("متابعة","Continue")}</button>
+        <p id="picker-match">{name}</p>
+        <div className="picker-meta"><span>{date.full}</span>{fixture.stadium_name && <span>{fixture.stadium_name}</span>}</div>
+      </div>
+      <div className="picker-content">
+        <h2 id="qty-title">{t("كم تذكرة تريد؟","How many tickets?")}</h2>
+        <div className="picker-options" role="group" aria-labelledby="qty-title">
+          {[1,2,3,4,5,0].map(n=><button key={n} type="button"
+            aria-pressed={n===5?draft>=5:draft===n}
+            aria-label={n===5?t("خمس تذاكر أو أكثر","Five or more tickets"):undefined}
+            onClick={()=>setDraft(n===5?Math.max(5,draft):n)}>
+            {n===0?t("أي عدد","Any"):n===5?<bdi dir="ltr">5+</bdi>:n}
+          </button>)}
+        </div>
+        {draft>=5 && <div className="picker-extra">
+          <span>{t("عدد التذاكر","Ticket quantity")}</span>
+          <div dir="ltr">
+            <button aria-label={t("إنقاص","Decrease")} onClick={()=>setDraft(draft-1)}><Minus/></button>
+            <output>{draft}</output>
+            <button aria-label={t("زيادة","Increase")} disabled={draft>=50} onClick={()=>setDraft(draft+1)}><Plus/></button>
+          </div>
+        </div>}
+        <label className="picker-seating">
+          <Armchair aria-hidden="true"/>
+          <span>{t("مقاعد متجاورة","Sit together")}
+            <small>{draft===1?t("متاح عند اختيار تذكرتين أو أكثر","Available for two or more tickets"):t("اعرض فقط التذاكر التي تضمن مقاعد متجاورة","Only show listings with adjacent seats")}</small>
+          </span>
+          <input type="checkbox" role="switch" checked={paired && draft!==1} disabled={draft===1}
+            onChange={e=>setPaired(e.target.checked)}/>
+        </label>
+        <button className="qty-continue" onClick={applyQuantity}>{t("عرض التذاكر","Show tickets")}<ArrowRight/></button>
       </div>
     </dialog>
     <header className="fixture-strip">
@@ -133,11 +182,10 @@ export default function TicketOptions({fixture,lang,logos}:{fixture:Fixture;lang
         <ChevronDown/>
       </button>
       <div className="fixture-summary">
-        <span><Trophy/>{fixture.tournament_name}</span>
+        <span className="match-competition"><Trophy/>{fixture.tournament_name}</span>
         <h1>{name}</h1>
-        <p><CalendarDays/>{date.full}<MapPin/>{venueLine(fixture,lang)}</p>
+        <p><bdi><CalendarDays/>{date.full}</bdi><bdi><MapPin/>{venueLine(fixture,lang)}</bdi></p>
       </div>
-      {cheap && <div className="minimum"><small>{t("التذاكر من","Tickets from")}</small><b>{currency(cheap)}</b><small>{t("للتذكرة","per ticket")}</small></div>}
       <Link href={`/${lang}/request-ticket?event=${id}&quantity=${seats||2}`} className="event-help" aria-label={t("مساعدة الحجز","Ticket assistance")}><Info/><span>{t("مساعدة الحجز","Ticket assistance")}</span></Link>
     </header>
     <div className="ticket-market" data-raised={raised}>
@@ -145,7 +193,7 @@ export default function TicketOptions({fixture,lang,logos}:{fixture:Fixture;lang
         <div className="category-bar">
           <button aria-label={t("السابق","Previous")} onClick={()=>rail.current?.scrollBy({left:lang==="ar"?230:-230,behavior:"smooth"})}><ChevronLeft/></button>
           <div ref={rail}>{categories.map(c=><button key={c} aria-pressed={c===category} onClick={()=>changeCategory(c===category?"":c)}>
-            <i style={{background:dot(listings.find(x=>x.category===c)!)}}/>{c} ({listings.filter(x=>x.category===c).length})</button>)}</div>
+            <i style={{background:dot(groups.get(c)!.first)}}/>{c} ({groups.get(c)!.count})</button>)}</div>
           <button aria-label={t("التالي","Next")} onClick={()=>rail.current?.scrollBy({left:lang==="ar"?-230:230,behavior:"smooth"})}><ChevronRight/></button>
           <button aria-label={t("إعادة ضبط","Reset")} onClick={reset}><RotateCcw/></button>
         </div>
@@ -160,14 +208,14 @@ export default function TicketOptions({fixture,lang,logos}:{fixture:Fixture;lang
               setMoreFilters(false);setRaised(Math.abs(delta)<10?!raised:delta<0);
             }}
             onClick={e=>{if(e.detail===0){setMoreFilters(false);setRaised(!raised)}}}/>
-          <h2><span className="desktop-title">{t("اختر تذاكرك","Select your tickets")}</span>
+          <h2><span className="desktop-title" aria-live="polite">{status==="loading"?t("التذاكر","Tickets"):offerCount(visible.length)}</span>
           <span className="mobile-count">{offerCount(visible.length)}</span>
           <label><input type="checkbox" checked={together} onChange={e=>{setTogether(e.target.checked);setSection("");if(e.target.checked && item && maximum(item)<Math.max(2,qty))setCounts({})}}/>{t("مقاعد متجاورة","Sit together")}</label></h2>
           <div className="offer-filters" data-open={moreFilters}>
-            <button onClick={picker}>{ticketCount} <ChevronDown/></button>
+            <button data-active={seats>0} onClick={picker}>{ticketCount} <ChevronDown/></button>
             <TicketDropdown label={t("السعر","Price")} value={String(cap)}
-              options={[{value:"0",label:t("السعر","Price")},...prices.map(n=>({
-                value:String(n),label:t("حتى ","Up to ")+currency(listings.find(x=>x.amount===n)!)
+              options={[{value:"0",label:t("السعر","Price")},...priceRows.map(row=>({
+                value:String(row.amount),label:t("حتى ","Up to ")+currency(row)
               }))]} onChange={next=>{setCap(Number(next));setSection("")}}/>
             <button className="more-filters" aria-expanded={moreFilters} onClick={()=>{
               if(!moreFilters)setRaised(true);
@@ -179,9 +227,12 @@ export default function TicketOptions({fixture,lang,logos}:{fixture:Fixture;lang
             <TicketDropdown label={t("الأقسام","Sections")} value={category}
               options={[{value:"",label:t("الأقسام","Sections")},...categories.map(value=>({value,label:value}))]}
               onChange={changeCategory}/>
-            <button onClick={()=>setSort(sort==="low"?"high":"low")}>{sort==="low"?"↑":"↓"} {t("السعر","Price")}</button>
+            <button className="price-order" onClick={()=>setSort(sort==="low"?"high":"low")}>
+              {sort==="low"?<ArrowUpNarrowWide/>:<ArrowDownWideNarrow/>}
+              {sort==="low"?t("الأقل سعراً","Lowest first"):t("الأعلى سعراً","Highest first")}
+            </button>
           </div>
-          <small aria-live="polite"><span>{offerCount(visible.length)}</span> <button onClick={reset}>{t("مسح الفلاتر","Reset filters")}</button></small>
+          <small className="reset-offers"><button onClick={reset}>{t("مسح الفلاتر","Reset filters")}</button></small>
         </header>
         <div className="offer-scroll">
           {status==="loading"?<div className="loading-offers" role="status" aria-label={t("جارٍ التحميل","Loading")}>{[1,2,3,4].map(n=><div className="shimmer" key={n}/>)}</div>:
@@ -197,7 +248,7 @@ export default function TicketOptions({fixture,lang,logos}:{fixture:Fixture;lang
             };
             const seating=maximum(x)===1?t("مقاعد متفرقة","Seats not together"):
               maximum(x)>=x.quantity && maximum(x)>0?t("جميع المقاعد متجاورة","All tickets seated together"):
-              maximum(x)>1?t(`حتى ${maximum(x)} مقاعد متجاورة`,`Up to ${maximum(x)} seats together`):"";
+              maximum(x)>1?t("حتى {count} مقاعد متجاورة","Up to {count} seats together").replace("{count}",String(maximum(x))):"";
             const fields=[
               [t("القسم","Section"),[x.category,x.block && t("المدرج ","Block ")+x.block].filter(Boolean).join(" – ")||x.section],
               [t("المقاعد","Seating"),seating],

@@ -518,7 +518,7 @@ class SiteConfiguration(TimeStampedModel):
         """Generate a new random key, persist it in plain text, and return the full secret."""
         label = secrets.token_urlsafe(6)[:8]
         secret = secrets.token_urlsafe(32)
-        full_key = f'tix_{label}_{secret}'
+        full_key = f'epl_{label}_{secret}'
         config = cls.load()
         config.api_key = full_key
         config.api_key_prefix = full_key[:12]

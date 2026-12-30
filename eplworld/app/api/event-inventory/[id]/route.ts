@@ -11,11 +11,11 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
       return Response.json({ refreshing: Boolean(payload.refreshing) }, { status: upstream.status });
     }
     const { data } = await upstream.json();
-    const tickets = (data.tickets || []).map((row: Record<string, unknown>) => ({
+    const tickets = (Array.isArray(data.tickets)?data.tickets:[]).filter(Boolean).map((row: Record<string, unknown>) => ({
       id: String(row.ticket_id || ""),
       together: Number(row.maxSeatsTogether || 0),
       color: String(row.block_color || ""),
-      notes: Array.isArray(row.ticket_details) ? row.ticket_details.map(x=>String(x.ticket_name || "")).filter(Boolean) : [],
+      notes: Array.isArray(row.ticket_details) ? row.ticket_details.map(x=>String(x?.ticket_name || "")).filter(Boolean) : [],
       category: String(row.seat_category || ""),
       blockId: String(row.block_id || ""),
       categoryId: String(row.category || row.stadium_seat_id || ""),

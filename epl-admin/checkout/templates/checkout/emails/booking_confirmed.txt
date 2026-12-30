@@ -15,6 +15,6 @@ Ticket holders:{% for a in attendees %}
 {% endif %}
 We'll email you again as soon as your tickets are ready to be delivered.
 
-Team TixTransfer
+Team EPL World
 {{ site_url }}
 {% endautoescape %}

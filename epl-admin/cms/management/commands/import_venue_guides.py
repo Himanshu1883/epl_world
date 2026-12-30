@@ -69,7 +69,7 @@ class Command(BaseCommand):
         session = requests.Session()
         session.mount('https://', HTTPAdapter(max_retries=Retry(total=3, backoff_factor=1,
                       status_forcelist=(429,502,503,504), respect_retry_after_header=True)))
-        session.headers['User-Agent'] = 'TixTransferVenueGuide/1.0 (https://www.tixtransfer.com/en/contact-us)'
+        session.headers['User-Agent'] = 'EPL WorldVenueGuide/1.0 (https://tickets.eplworld.com/en/contact-us)'
         pack = json.loads(PACK.read_text(encoding='utf8')) if PACK.exists() else {}
         venues = list(Venue.objects.exclude(name='').values_list('pk', 'name', 'city_name'))
         venues.sort(key=lambda row: row[1] != 'Adelaide Oval')

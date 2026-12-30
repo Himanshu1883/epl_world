@@ -31,7 +31,7 @@ DOMESTIC_LEAGUES = {
 
 @lru_cache(maxsize=1)
 def reference_rosters():
-    source = Path(__file__).resolve().parents[1] / 'cms/content/tixtransfer_tournaments.json'
+    source = Path(__file__).resolve().parents[1] / 'cms/content/eplworld_tournaments.json'
     rows = json.loads(source.read_text(encoding='utf-8'))['tournaments']
     return {row['slug']: row['locales'] for row in rows if row['locales'].get('en', {}).get('teams')}
 

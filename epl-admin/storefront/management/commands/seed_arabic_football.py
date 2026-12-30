@@ -19,7 +19,7 @@ def football_articles():
     articles = {}
     for slug in ('serie-a-tickets', 'ligue1-tickets'):
         articles[slug] = (ROOT / 'locale_data/ar' / f'{slug}.html').read_text(encoding='utf-8')
-    source = json.loads((ROOT / 'content/tixtransfer_tournaments.json').read_text(encoding='utf-8'))
+    source = json.loads((ROOT / 'content/eplworld_tournaments.json').read_text(encoding='utf-8'))
     for tournament in source['tournaments']:
         slug = tournament['slug']
         if slug in ('champions-league-tickets', 'premier-league-tickets'):

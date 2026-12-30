@@ -7,7 +7,7 @@
         {% if section.key == 'brand-strip' %}
           <div class="ft-preview__brand-logo">
             {% if footer_logo_url %}
-              <img src="{{ footer_logo_url }}" alt="1BoxOffice" class="ft-preview__logo-img" data-logo-fallback>
+              <img src="{{ footer_logo_url }}" alt="EPL World" class="ft-preview__logo-img" data-logo-fallback>
               <span class="ft-preview__logo-svg" hidden>{% include "dashboard/includes/logo.svg" %}</span>
             {% else %}
               <span class="ft-preview__logo-svg">{% include "dashboard/includes/logo.svg" %}</span>
@@ -87,7 +87,7 @@
         <span>·</span>
         <span>{{ page.extra.currency_label|default:"GBP £" }}</span>
         <span>·</span>
-        <span>© {{ page.extra.copyright_name|default:"1BoxOffice" }}</span>
+        <span>© {{ page.extra.copyright_name|default:"EPL World" }}</span>
       </div>
     </div>
 

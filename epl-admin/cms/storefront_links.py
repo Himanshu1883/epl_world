@@ -6,7 +6,7 @@ from urllib.parse import urlsplit, urlunsplit
 from cms.public_cache import memoize_catalog_rows
 
 FIXTURE_PATH = re.compile(r'^/[a-z0-9-]+-vs-[a-z0-9-]+-tickets/?$')
-OWN_HOSTS = {'www.tixtransfer.com', 'tixtransfer.com', '1boxoffice.com', 'www.1boxoffice.com', 'uat.1boxoffice.com', 'sandbox.1boxoffice.com'}
+OWN_HOSTS = {'tickets.eplworld.com', 'eplworld.com', '1boxoffice.com', 'www.1boxoffice.com', 'uat.1boxoffice.com', 'sandbox.1boxoffice.com'}
 
 
 @memoize_catalog_rows

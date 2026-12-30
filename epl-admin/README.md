@@ -71,7 +71,7 @@ a checkout-local Git post-merge hook. After its one-time setup, subsequent
 `git pull --ff-only origin himanshu` updates run those release steps automatically.
 An already-up-to-date pull does not redeploy. Custom hooks are preserved; setup
 stops rather than replacing them. A failed release does not roll back the Git
-update; fix the error and rerun the script. `TIXTRANSFER_SKIP_RELEASE=1` skips the
+update; fix the error and rerun the script. `EPLWORLD_SKIP_RELEASE=1` skips the
 hook for an emergency code-only pull. Reload the existing web process separately.
 
 The optional `storefront_worker` remains available for timed catalogue refreshes
@@ -159,7 +159,7 @@ The frontend's `app/tournament-template.tsx` renders `/en/<tournament-slug>` and
 team rosters and CMS editorial sections. Arabic pages use RTL layout. The next event
 batch is prefetched, but is displayed only after a click. Live events remain catalog-backed.
 
-`cms/content/tixtransfer_tournaments.json` contains the public English/Arabic source
+`cms/content/eplworld_tournaments.json` contains the public English/Arabic source
 export, source URLs, article hashes and missing-content report. It covers 105 of 106
 discovered tournament URLs (the boxing Summer Games URL returns 404). Both locales'
 titles, metadata and team rosters are captured where supplied. Only 7 English and 4

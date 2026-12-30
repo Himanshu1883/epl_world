@@ -104,7 +104,7 @@ def _seed_entity_detail_sections(
             f'Browse resale listings for {name} concerts and live dates. When shows are on sale, '
             'seat area and price are shown on each listing before you checkout.'
         )
-        how_heading = f'How to Buy {name} Tickets on TixTransfer'
+        how_heading = f'How to Buy {name} Tickets on EPL World'
         faq_heading = f'Tips for Finding {name} Tickets'
     elif kind == ENTITY_TEAM:
         upcoming_heading = f'Upcoming {name} Fixtures'
@@ -113,7 +113,7 @@ def _seed_entity_detail_sections(
             f'Buy verified tickets for {name} home and away fixtures. Listings show seat area, '
             'delivery method and price before you checkout — every order includes the 150% guarantee.'
         )
-        how_heading = f'How to Buy {name} Tickets on TixTransfer'
+        how_heading = f'How to Buy {name} Tickets on EPL World'
         faq_heading = f'{name} Ticket FAQs'
     else:
         upcoming_heading = f'Upcoming {name} Fixtures'
@@ -122,7 +122,7 @@ def _seed_entity_detail_sections(
             f'Browse verified resale tickets for {name}. Knockout rounds and marquee fixtures '
             'tend to sell fastest — compare listings by date and venue below.'
         )
-        how_heading = f'How to Buy {name} Tickets on TixTransfer'
+        how_heading = f'How to Buy {name} Tickets on EPL World'
         faq_heading = f'{name} Ticket FAQs'
 
     _section(
@@ -131,7 +131,7 @@ def _seed_entity_detail_sections(
         10,
         heading=f'{name} Tickets',
         body=(
-            f'Find verified {name} tickets on TixTransfer. Listings update as new dates go on sale — '
+            f'Find verified {name} tickets on EPL World. Listings update as new dates go on sale — '
             'every order is covered by our 150% money-back guarantee.'
         ),
         extra={'heading_tag': 'h1'},
@@ -241,7 +241,7 @@ def _ensure_entity_page(
         'title': display_name,
         'page_type': SitePage.TYPE_ENTITY_DETAIL,
         'is_published': True,
-        'seo_title': f'{display_name} Tickets | TixTransfer',
+        'seo_title': f'{display_name} Tickets | EPL World',
         'seo_description': (
             f'{display_name} tickets — verified resale listings with 150% money-back guarantee.'
         ),
@@ -270,7 +270,7 @@ def _ensure_entity_page(
         )
         page.extra = extra
         page.title = display_name
-        page.seo_title = f'{display_name} Tickets | TixTransfer'
+        page.seo_title = f'{display_name} Tickets | EPL World'
         page.save(update_fields=['extra', 'title', 'seo_title', 'updated_at'])
     return page
 
@@ -527,7 +527,7 @@ def ensure_event_entity_page(event: Event, *, slug: str | None = None) -> SitePa
         'tournament_id': event.tournament_id_external or '',
         'tournament_name': event.tournament_name or '',
     }
-    seo_title = f'{name} Tickets | TixTransfer'
+    seo_title = f'{name} Tickets | EPL World'
     seo_description = (
         f'Buy verified tickets for {name}. '
         f'{event.stadium_name + ", " if event.stadium_name else ""}'

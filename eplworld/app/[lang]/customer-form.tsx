@@ -1,12 +1,14 @@
 "use client";
 
+import { useCopy } from "@/lib/copy-client";
 import { useActionState } from "react";
 import Link from "next/link";
 import { localize, localizedPath, type Locale } from "@/lib/locale";
 import { authenticateCustomer } from "./customer-actions";
 
 export default function CustomerForm({ lang, register, labels }: { labels:Record<string,string>; lang: Locale; register?: boolean }) {
-  const t = (ar: string, en: string) => labels[en] || localize(lang, ar, en);
+  const ui = useCopy("customer-form");
+  const t = (ar: string, en: string) => ui(localize(lang, ar, en), labels[en]);
   const [signup, submitSignup, signingUp] = useActionState(authenticateCustomer.bind(null, register ? "register" : "login", lang), { message: "" });
   const [verification, verifyCode, verifying] = useActionState(authenticateCustomer.bind(null, "verify", lang), { message: "" });
   const email = signup.verificationEmail;

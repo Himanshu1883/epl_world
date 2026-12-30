@@ -288,10 +288,18 @@ def create_cart(
         )
 
     supplied = _supplied_snapshot(payload, event_id, ticket_id)
+    storefront = not partner and payload.get("storefront_inventory") is True
+    if not supplied and storefront:
+        supplied = _recent_selection(event_id, ticket_id, quantity)
     if supplied:
         event, ticket = supplied
     else:
-        event, tickets = _fetch_event_data(event_id, locale, partner.api_key if partner else None)
+        if storefront:
+            from api.services.event_inventory import checkout_inventory
+            event = _catalog_event_snapshot(event_id)
+            tickets = checkout_inventory(event_id)['tickets']
+        else:
+            event, tickets = _fetch_event_data(event_id, locale, partner.api_key if partner else None)
         # SeatsBrokers' event lookup can come back empty (on 2026-10-05 the sandbox ignored the
         # event_id filter); our synced catalog has the same names / date / venue.
         event = event or _catalog_event_snapshot(event_id)
@@ -301,6 +309,8 @@ def create_cart(
         if ticket is None:
             raise CartUnavailable('These tickets are no longer available.')
 
+    if storefront and int(ticket.get('quantity') or 0) < quantity:
+        raise CartUnavailable('These tickets are no longer available.')
     split_list = ticket_snapshot(ticket)['split_list']
     if split_list and quantity not in split_list:
         options = ', '.join(str(n) for n in split_list)
@@ -395,6 +405,16 @@ def _create_listing_cart(payload: dict, listing, quantity: int, *, user, ip_addr
         **attribution,
     )
     return cart, token
+
+
+def _recent_selection(event_id, ticket_id, quantity):
+    """Reuse a recent estimate for a pending cart. The hold still verifies it."""
+    from api.services.event_inventory import recent_ticket
+    ticket = recent_ticket(event_id, ticket_id)
+    if not ticket or int(ticket.get("quantity") or 0) < quantity:
+        return None
+    event = _catalog_event_snapshot(event_id)
+    return (event, ticket) if event else None
 
 
 def _supplied_snapshot(payload: dict, event_id: str, ticket_id: str) -> tuple[dict, dict] | None:
@@ -737,7 +757,7 @@ def _price_branch(cart: Cart, booking_protect_price: Decimal) -> dict:
     }
 
 
-def cart_payload(cart: Cart) -> dict:
+def cart_payload(cart: Cart, *, request_only=False) -> dict:
     """GET /api/cart/<id>/ — the checkout page's data (names follow the old get-cart-data)."""
     event_data = dict(cart.event_snapshot or {})
     # Resolve artwork separately so existing carts gain the current catalogue image.
@@ -754,7 +774,7 @@ def cart_payload(cart: Cart) -> dict:
     from checkout import refund_protection  # avoid an import cycle
 
     offer = (refund_protection.ensure_quote(cart)
-             if status in (Cart.STATUS_PENDING, Cart.STATUS_ACTIVE) else None)
+             if not request_only and status in (Cart.STATUS_PENDING, Cart.STATUS_ACTIVE) else None)
     premium = _money(offer['premium']) if offer else Decimal('0.00')
     return {
         'cart_id': str(cart.id),

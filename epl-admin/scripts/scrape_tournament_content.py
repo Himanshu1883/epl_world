@@ -1,4 +1,4 @@
-"""Download public TixTransfer tournament editorial content; never connects to a database.
+"""Download public EPL World tournament editorial content; never connects to a database.
 
 Run: python scripts/scrape_tournament_content.py [--slugs serie-a-tickets ...]
 """
@@ -20,8 +20,8 @@ from bs4 import BeautifulSoup
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from cms.rich_text import sanitize_blog_html
 
-BASE = 'https://www.tixtransfer.com'
-OUTPUT = Path(__file__).resolve().parents[1] / 'cms/content/tixtransfer_tournaments.json'
+BASE = 'https://tickets.eplworld.com'
+OUTPUT = Path(__file__).resolve().parents[1] / 'cms/content/eplworld_tournaments.json'
 
 
 def extract(html: str, url: str, locale: str) -> dict:
@@ -37,7 +37,7 @@ def extract(html: str, url: str, locale: str) -> dict:
         node.decompose()
     for a in article.select('a[href]'):
         target = urlsplit(urljoin(url, a['href']))
-        if target.hostname in ('www.tixtransfer.com', 'tixtransfer.com'):
+        if target.hostname in ('tickets.eplworld.com', 'eplworld.com'):
             path = re.sub(r'^/(en|ar)(?=/|$)', '', target.path)
             a['href'] = '/' + locale + path + (('?' + target.query) if target.query else '')
         else:
@@ -71,7 +71,7 @@ def main():
     parser.add_argument('--output', type=Path, default=OUTPUT)
     args = parser.parse_args()
     session = requests.Session()
-    session.headers['User-Agent'] = 'TixTransfer-content-migration/1.0'
+    session.headers['User-Agent'] = 'EPL World-content-migration/1.0'
     seed = {'version': 1, 'scraped_at': datetime.now(timezone.utc).isoformat(), 'tournaments': [], 'failures': []}
     slugs = set(args.slugs or [])
     if not slugs:
@@ -87,7 +87,7 @@ def main():
             for link in links:
                 parts = urlsplit(urljoin(BASE, link['href']))
                 path = parts.path.strip('/').split('/')
-                if parts.hostname in ('www.tixtransfer.com', 'tixtransfer.com') and len(path) == 2 and path[0] in ('en', 'ar'):
+                if parts.hostname in ('tickets.eplworld.com', 'eplworld.com') and len(path) == 2 and path[0] in ('en', 'ar'):
                     slugs.add(path[1])
     if not slugs:
         raise SystemExit('No tournament URLs discovered; refusing an empty export')

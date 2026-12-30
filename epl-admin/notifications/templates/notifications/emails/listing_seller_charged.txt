@@ -2,6 +2,6 @@ We have charged {{ amount|money:currency }} to your card ending {{ listing.card_
 
 {% if reason %}Reason: {{ reason }}
 
-{% endif %}As agreed when you listed, the card guarantees delivery of the tickets you sold. If you think this is a mistake, reply to this email or contact TixTransfer support.
+{% endif %}As agreed when you listed, the card guarantees delivery of the tickets you sold. If you think this is a mistake, reply to this email or contact EPL World support.
 
-TixTransfer
+EPL World

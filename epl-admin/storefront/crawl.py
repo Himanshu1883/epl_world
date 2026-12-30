@@ -71,8 +71,8 @@ def build_manifest():
     guides = list(GuideEntry.objects.values_list('kind','source_id','path'))
     live = sale_paths(routes,sale,(g for g in guides if g[1] in groups.get(g[0],())))
     empty = {p for kind,name,p in guides if kind=='cities' and name.casefold() not in cities}
-    pages = {slug[4:]:modified for slug,modified in SitePage.objects.filter(
-        slug__startswith='tix-',is_published=True).values_list('slug','updated_at')}
+    pages = {slug.removeprefix('epl-company-'):modified for slug,modified in SitePage.objects.filter(
+        slug__startswith='epl-company-',is_published=True).values_list('slug','updated_at')}
     aliases, urls, noindex = {}, {'':None,'blog':None}, []
     for slug in ('about-us','contact-us','faq','sell-your-tickets'):
         urls[slug] = pages.get(slug)

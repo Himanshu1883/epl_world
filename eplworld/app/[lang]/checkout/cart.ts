@@ -10,7 +10,7 @@ export async function startCheckout(lang:Locale,event_id:string,ticket_id:string
   try {
     const response=await django("/api/cart/",{
       method:"POST",signal:AbortSignal.timeout(25000),headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({event_id,ticket_id,quantity,locale:lang})
+      body:JSON.stringify({event_id,ticket_id,quantity,locale:lang,storefront_inventory:true})
     });
     if(!response.ok)return false;
     const {data}=await response.json();

@@ -8,5 +8,5 @@ We're sorry — the seller couldn't complete your booking for {{ event_name }} (
 
 Find other tickets: {{ site_url }}
 
-Team TixTransfer
+Team EPL World
 {% endautoescape %}

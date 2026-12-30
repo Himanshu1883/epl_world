@@ -22,7 +22,7 @@ PAGE_DETAILS = {
 
 
 def storefront_page_url(slug):
-    slug = slug.removeprefix('tix-')
+    slug = slug.removeprefix('epl-company-')
     base = str(getattr(settings, 'FRONTEND_URL', '') or '').rstrip('/') + '/'
     return urljoin(base, 'en/' + slug)
 

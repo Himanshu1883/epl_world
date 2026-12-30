@@ -1,8 +1,8 @@
 {
   "slug": "about-us",
   "title": "About Us",
-  "seo_title": "About TixTransfer | Trusted Ticket Marketplace Since 2006",
-  "seo_description": "TixTransfer connects fans with verified tickets for football, F1, concerts and live events worldwide. 150% money-back guarantee. Est. 2006.",
+  "seo_title": "About EPL World | Trusted Ticket Marketplace Since 2006",
+  "seo_description": "EPL World connects fans with verified tickets for football, F1, concerts and live events worldwide. 150% money-back guarantee. Est. 2006.",
   "extra": {
     "source_url": "https://www.1boxoffice.com/en/about-us",
     "scraped_at": "2026-10-07",
@@ -24,19 +24,19 @@
       "key": "hero",
       "heading": "About us",
       "subheading": "A Premier Ticketing Platform with a Global Presence",
-      "body": "TixTransfer was established in 2006, and it stands tall as a leading player in the online ticketing industry. Over the years, we’ve earned a reputation for being a reliable and customer-centric platform, offering a wide range of event tickets, including sports such as football, rugby, tennis, cricket, UFC, music concerts, firework nights, and more.\n\nOur journey has been marked by a commitment to excellence, innovation, and a global outlook.",
+      "body": "EPL World was established in 2006, and it stands tall as a leading player in the online ticketing industry. Over the years, we’ve earned a reputation for being a reliable and customer-centric platform, offering a wide range of event tickets, including sports such as football, rugby, tennis, cricket, UFC, music concerts, firework nights, and more.\n\nOur journey has been marked by a commitment to excellence, innovation, and a global outlook.",
       "extra": {
         "source": "cms"
       },
       "items": [],
       "sort_order": 10,
-      "background_image_url": "https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/tixtransfer-about-fans-ff7453a6.webp"
+      "background_image_url": "/stand-roar.webp"
     },
     {
       "key": "foundation-and-evolution",
       "heading": "Foundation and Evolution",
       "subheading": "Our story",
-      "body": "TixTransfer was conceived with a clear vision: provide a comprehensive and user-friendly platform for people seeking tickets to events around the world.\n\nFrom day one, our goal has been not only to facilitate secure transactions but to create an experience that resonates with fans globally.\n\nAs a privately owned entity, TixTransfer adapts quickly to the evolving dynamics of the ticketing industry. We continually embrace technological advancements to ensure a seamless, transparent, and secure online ticketing experience. This drive to stay ahead of the curve has contributed significantly to our sustained success.\n\nThis strategic base reflects our global ambition and enables us to coordinate distributed operations, partner networks, and multi-language support that serve customers across continents.",
+      "body": "EPL World was conceived with a clear vision: provide a comprehensive and user-friendly platform for people seeking tickets to events around the world.\n\nFrom day one, our goal has been not only to facilitate secure transactions but to create an experience that resonates with fans globally.\n\nAs a privately owned entity, EPL World adapts quickly to the evolving dynamics of the ticketing industry. We continually embrace technological advancements to ensure a seamless, transparent, and secure online ticketing experience. This drive to stay ahead of the curve has contributed significantly to our sustained success.\n\nThis strategic base reflects our global ambition and enables us to coordinate distributed operations, partner networks, and multi-language support that serve customers across continents.",
       "extra": {
         "source": "cms",
         "layout": "text"
@@ -169,7 +169,7 @@
       "key": "global-presence-and-strategic-connections",
       "heading": "Global Presence and Strategic Connections",
       "subheading": "Strategic connections",
-      "body": "What sets TixTransfer apart is the breadth of our global operations. With customer service coverage across time zones, users receive prompt, efficient assistance wherever they are. Our strength lies in strategic connections: partnerships with event organizers, verified ticket suppliers, and travel and tourism companies. These relationships allow us to source diverse inventory and present fans with options that suit their preferences, budgets, and locations.",
+      "body": "What sets EPL World apart is the breadth of our global operations. With customer service coverage across time zones, users receive prompt, efficient assistance wherever they are. Our strength lies in strategic connections: partnerships with event organizers, verified ticket suppliers, and travel and tourism companies. These relationships allow us to source diverse inventory and present fans with options that suit their preferences, budgets, and locations.",
       "extra": {
         "source": "cms",
         "layout": "text"
@@ -181,7 +181,7 @@
       "key": "seamless-services-across-borders",
       "heading": "Seamless Services Across Borders",
       "subheading": "Services",
-      "body": "Whether you’re in North America, Europe, Asia, or beyond, TixTransfer makes it simple to access and purchase tickets for events worldwide. Our platform is built for inclusivity and ease, helping both seasoned event goers and first-time buyers find the right tickets with confidence. But we are most relevant to people who are looking for last-minute ticket purchases.",
+      "body": "Whether you’re in North America, Europe, Asia, or beyond, EPL World makes it simple to access and purchase tickets for events worldwide. Our platform is built for inclusivity and ease, helping both seasoned event goers and first-time buyers find the right tickets with confidence. But we are most relevant to people who are looking for last-minute ticket purchases.",
       "extra": {
         "source": "cms",
         "layout": "services"
@@ -275,7 +275,7 @@
       "key": "partnerships",
       "heading": "Partnerships",
       "subheading": "Working together",
-      "body": "We collaborate with event organizers, hospitality providers, travel platforms, and verified ticket suppliers. Partners choose TixTransfer for our global reach, reliable fulfillment, and dedicated support, all built to enhance availability and customer satisfaction.\n\nIn a competitive ticketing market, TixTransfer has carved a niche by combining a global outlook with a customer-first approach. We continue to evolve with the industry, leveraging technology and strategic connections to offer seamless, secure services to a diverse international audience. TixTransfer remains a trusted destination for fans seeking tickets around the world, delivering not just access but an experience that reflects our commitment to excellence.",
+      "body": "We collaborate with event organizers, hospitality providers, travel platforms, and verified ticket suppliers. Partners choose EPL World for our global reach, reliable fulfillment, and dedicated support, all built to enhance availability and customer satisfaction.\n\nIn a competitive ticketing market, EPL World has carved a niche by combining a global outlook with a customer-first approach. We continue to evolve with the industry, leveraging technology and strategic connections to offer seamless, secure services to a diverse international audience. EPL World remains a trusted destination for fans seeking tickets around the world, delivering not just access but an experience that reflects our commitment to excellence.",
       "extra": {
         "source": "cms",
         "layout": "text"
@@ -285,7 +285,7 @@
     },
     {
       "key": "trust-safety",
-      "heading": "Why Fans Trust TixTransfer",
+      "heading": "Why Fans Trust EPL World",
       "subheading": "Trust & safety",
       "body": "",
       "extra": {
@@ -469,7 +469,7 @@
     },
     {
       "key": "why-us",
-      "heading": "Why Fans Choose TixTransfer for Football Tickets",
+      "heading": "Why Fans Choose EPL World for Football Tickets",
       "subheading": "Our benefits",
       "body": "We provide our customers with top-tier resources, infrastructure and support.",
       "background_image_url": "https://images.pexels.com/photos/362110/pexels-photo-362110.jpeg?auto=compress&cs=tinysrgb&w=2400",
@@ -529,7 +529,7 @@
     {
       "key": "reviews",
       "heading": "We're rated as \"Great\" by our customers!",
-      "subheading": "Thousands trust TixTransfer",
+      "subheading": "Thousands trust EPL World",
       "body": "",
       "cta_label": "Read on Trustpilot",
       "cta_href": "https://www.trustpilot.com/review/www.1boxoffice.com",

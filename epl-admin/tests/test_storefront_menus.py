@@ -97,9 +97,9 @@ class MenuEditorTests(TestCase):
         published = {}
         published['site'] = site_content(layout=published)
         ar = localized_layout(published,'ar')['menu_layout']
-        self.assertEqual(ar['header'][0]['title'],'تذاكر أخرى')
+        self.assertEqual(ar['header'][0]['title'],'البطولات')
         self.assertEqual(ar['header'][-1]['items'][0]['title'],'مساعدة')
-        self.assertNotIn('الرياضات',[i['title'] for i in ar['header']])
+        self.assertNotIn('الأندية',[i['title'] for i in ar['header']])
         self.assertEqual(ar['footer'][0]['kind'],'strip')
         self.assertEqual(ar['footer'][1]['items'][0]['title'],'السياسات')
         self.assertEqual(ar['groups']['concerts']['position'],0)
@@ -153,12 +153,12 @@ class MenuEditorTests(TestCase):
         data={'site':self.site,'navigation_groups':{'clubs':[{'name':'Arsenal','path':'clubs/arsenal'}]}}
         PageSnapshot.objects.update_or_create(key='en/layout', defaults={
             'built_revision':1,'digest':'test','body':json.dumps({'data':data}).encode()})
-        for locale,label in [('ar','تذاكر كرة القدم'), ('en','Football tickets'), ('ar','تذاكر كرة القدم')]:
+        for locale,label in [('ar','المباريات'), ('en','Matches'), ('ar','المباريات')]:
             response=snapshot(self.factory.get('/',{'locale':locale}), 'layout')
             result=json.loads(response.content)['data']
             self.assertEqual(result['menu_layout']['header'][0]['title'],label)
             self.assertEqual(result['navigation_groups']['clubs'][0]['name'],'أرسنال' if locale=='ar' else 'Arsenal')
-            self.assertEqual(result['menu_layout']['header'][0]['href'],'/en/football-tickets')
+            self.assertEqual(result['menu_layout']['header'][0]['href'],'/en/advance-search')
 
     @patch('storefront.navigation.decorate')
     @patch('storefront.navigation.venue_menu_backgrounds',return_value={})

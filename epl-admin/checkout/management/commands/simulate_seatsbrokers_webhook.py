@@ -1,10 +1,10 @@
 """Post a sample SeatsBrokers webhook for one of OUR orders to OUR endpoint — to test the receiver on
 staging without SeatsBrokers (nothing is sent to SeatsBrokers, nothing is booked).
 
-    python manage.py simulate_seatsbrokers_webhook TT-9BLE3H fulfilment
-    python manage.py simulate_seatsbrokers_webhook TT-9BLE3H fulfilment --courier
-    python manage.py simulate_seatsbrokers_webhook TT-9BLE3H status --status Confirmed
-    python manage.py simulate_seatsbrokers_webhook TT-9BLE3H fulfilment --url https://sandbox-api.example.com
+    python manage.py simulate_seatsbrokers_webhook EPL-9BLE3H fulfilment
+    python manage.py simulate_seatsbrokers_webhook EPL-9BLE3H fulfilment --courier
+    python manage.py simulate_seatsbrokers_webhook EPL-9BLE3H status --status Confirmed
+    python manage.py simulate_seatsbrokers_webhook EPL-9BLE3H fulfilment --url https://sandbox-api.example.com
 
 A status webhook is always verified with SeatsBrokers' order-history, so the order ends up with
 SeatsBrokers' real status whatever --status says (that's the point of the check).
@@ -32,7 +32,7 @@ class Command(BaseCommand):
     help = 'Post a sample SeatsBrokers webhook (fulfilment / status) for one of our orders to our own endpoint.'
 
     def add_arguments(self, parser):
-        parser.add_argument('booking_no', help='Our order reference, e.g. TT-9BLE3H')
+        parser.add_argument('booking_no', help='Our order reference, e.g. EPL-9BLE3H')
         parser.add_argument('kind', choices=('fulfilment', 'status'))
         parser.add_argument('--status', default='Confirmed', help='booking_status_label for a status webhook')
         parser.add_argument('--courier', action='store_true', help='Fulfilment by courier (tracking, no PDFs)')

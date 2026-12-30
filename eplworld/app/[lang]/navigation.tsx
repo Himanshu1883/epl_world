@@ -1,6 +1,8 @@
 "use client";
 
+import { useCopy } from "@/lib/copy-client";
 import Link from "next/link";
+import EventLink from "./event-link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, CalendarDays, ChevronDown, ChevronRight, ChevronLeft, Shield, Trophy, X } from "lucide-react";
 import { localize, localizedPath, type Locale } from "@/lib/locale";
@@ -13,9 +15,10 @@ const compactMenu = "(max-width:1040px), (hover:none)";
 function Column({lang, panel, selected, choose, back, close}: {
   lang:Locale; panel:Panel; selected?:string; choose:(item:Item)=>void; back:()=>void; close:()=>void;
 }) {
+  const ui = useCopy("navigation");
   const {kind, parent, tournament} = panel;
   const Icon = {matches:CalendarDays,clubs:Shield,tournaments:Trophy}[kind];
-  const t = (ar:string,en:string) => localize(lang,ar,en);
+  const t = (ar:string,en:string) => ui(localize(lang,ar,en));
   const [items,setItems] = useState<Item[]>([]);
   const [page,setPage] = useState(1);
   const [status,setStatus] = useState<"loading"|"error"|"more"|"done">("loading");
@@ -52,9 +55,9 @@ function Column({lang, panel, selected, choose, back, close}: {
     </div>
     <div className="menu-scroll" tabIndex={-1}>
       {items.map(item=> kind==="matches" ?
-        <Link key={item.id} href={item.href} prefetch={false} onClick={close}>
+        <EventLink eventId={item.id} lang={lang} key={item.id} href={item.href} onClick={close}>
           <bdi>{item.label}</bdi><small>{item.date}</small>
-        </Link> :
+        </EventLink> :
         <div className="menu-choice" key={item.id}
           onPointerEnter={e=>{
             if(e.pointerType==="mouse" && !matchMedia(compactMenu).matches)
@@ -92,7 +95,8 @@ function Column({lang, panel, selected, choose, back, close}: {
 }
 
 export default function Navigation({lang}:{lang:Locale}) {
-  const t = (ar:string,en:string) => localize(lang,ar,en);
+  const ui = useCopy("navigation");
+  const t = (ar:string,en:string) => ui(localize(lang,ar,en));
   const labels = {matches:t("المباريات","Matches"),clubs:t("الأندية","Clubs"),tournaments:t("البطولات","Tournaments")};
   const [panels,setPanels] = useState<Panel[]>([]);
   const nav = useRef<HTMLElement>(null);

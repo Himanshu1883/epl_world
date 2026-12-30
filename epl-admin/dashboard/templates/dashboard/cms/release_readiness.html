@@ -1,4 +1,4 @@
-{% extends 'dashboard/base.html' %}{% load static %}{% block title %}Release readiness · TixTransfer{% endblock %}
+{% extends 'dashboard/base.html' %}{% load static %}{% block title %}Release readiness · EPL World{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'dashboard/workspace.css' %}"><link rel="stylesheet" href="{% static 'dashboard/editorial-workspace.css' %}">{% endblock %}
 {% block workspace_topbar %}{% url 'dashboard:seo-manager' as page_search_url %}{% include 'dashboard/includes/workspace_topbar.html' with search_action=page_search_url search_placeholder='Find a website page…' %}{% endblock %}
 {% block content %}<div class="ep-workspace">{% include 'dashboard/includes/breadcrumbs.html' %}<header class="ws-heading"><div><h1>Release readiness</h1><p>Check content and data freshness. External checks remain pending until real evidence is available.</p></div></header>

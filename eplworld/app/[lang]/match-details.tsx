@@ -1,3 +1,4 @@
+import { useServerCopy } from "@/lib/copy-server";
 import { catalogImage } from "@/lib/catalog-server";
 import "../event.css";
 import Link from "next/link";
@@ -7,7 +8,8 @@ import { localize, type Locale } from "@/lib/locale";
 import TicketOptions from "./ticket-options";
 
 export default function MatchDetails({ fixture, lang }: { fixture: Fixture; lang: Locale }) {
-  const t = (ar: string, en: string) => localize(lang, ar, en);
+  const ui = useServerCopy("match-details");
+  const t = (ar: string, en: string) => ui(localize(lang, ar, en));
   const benefits = [
     [Headset,t("دعم المشجّعين","Fan support")],
     [MapPinned,t("مخططات الملاعب","Stadium maps")],

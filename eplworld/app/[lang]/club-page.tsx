@@ -1,3 +1,4 @@
+import { getCopy } from "@/lib/copy-server";
 import Link from "next/link";
 import { ArrowUpRight, CalendarDays, ChevronDown, ChevronRight, MapPin, Shield, Trophy } from "lucide-react";
 import { type Club, type Fixture } from "@/lib/catalog";
@@ -49,16 +50,17 @@ async function venueInfo(id: string, lang: Locale) {
 }
 
 async function Stadium({ game, lang }: { game: Fixture; lang: Locale }) {
+  const ui = await getCopy("club-page");
   const ar = lang === "ar";
   const info = await venueInfo(game.venue_id!, lang).catch(() => null);
   const topics = [
-    ["travel", ar ? "الوصول إلى الملعب" : "Getting there"],
-    ["seating", ar ? "المدرجات والمقاعد" : "Where to sit"],
-    ["facilities", ar ? "مرافق الملعب" : "Stadium facilities"],
+    ["travel", ui(ar ? "الوصول إلى الملعب" : "Getting there")],
+    ["seating", ui(ar ? "المدرجات والمقاعد" : "Where to sit")],
+    ["facilities", ui(ar ? "مرافق الملعب" : "Stadium facilities")],
   ];
   return <aside className="club-ground" id="stadium">
     <div className="ground-heading">
-      <span>{ar ? "ملعب الفريق" : "Home ground"}</span>
+      <span>{ui(ar ? "ملعب الفريق" : "Home ground")}</span>
       <h2>{game.stadium_name}</h2>
       {game.city_name && <p><MapPin size={15} />{[game.city_name, game.country_name].filter(Boolean).join(ar ? "، " : ", ")}</p>}
     </div>
@@ -78,14 +80,15 @@ async function Stadium({ game, lang }: { game: Fixture; lang: Locale }) {
 }
 
 async function MoreClubs({ lang, club, tournament }: { lang: Locale; club: Club; tournament?: string }) {
+  const ui = await getCopy("club-page");
   const result = await clubsFor(lang, 18, tournament).catch(() => null);
   const clubs = result?.data.filter(c => c.performer_id !== club.performer_id);
   if (!clubs?.length) return null;
-  const heading = lang === "ar" ? "اكتشف أندية أخرى" : "Explore more clubs";
+  const heading = ui(lang === "ar" ? "اكتشف أندية أخرى" : "Explore more clubs");
   return <section className="shell home-clubs club-others">
     <div className="section-heading"><h2>{heading}</h2>
       <Link className="outline-button" href={localizedPath(lang, "/top-teams-tickets")}>
-        {lang === "ar" ? "كل الأندية" : "All clubs"}<ArrowUpRight size={16}/>
+        {ui(lang === "ar" ? "كل الأندية" : "All clubs")}<ArrowUpRight size={16}/>
       </Link>
     </div>
     <ClubCarousel lang={lang} heading={heading}><ClubGrid lang={lang} clubs={clubs}/></ClubCarousel>
@@ -93,6 +96,7 @@ async function MoreClubs({ lang, club, tournament }: { lang: Locale; club: Club;
 }
 
 export default async function ClubPage({ club, lang, query }: { club: Club; lang: Locale; query: CatalogQuery }) {
+  const ui = await getCopy("club-page");
   const ar = lang === "ar";
   const crest = catalogImage(club.image);
   const schedule = await getSchedule(lang, { clubId: club.performer_id, footballOnly: true }).catch(() => null);
@@ -100,24 +104,24 @@ export default async function ClubPage({ club, lang, query }: { club: Club; lang
   const home = (f: Fixture) => f.team_id_a ? f.team_id_a === club.performer_id : f.team_name_a === club.name;
   const ground = mostFrequent(fixtures.filter(home), "venue_id");
   const league = mostFrequent(fixtures, "tournament_id");
-  const games = scheduleRows(fixtures, lang, home);
+  const games = scheduleRows(fixtures,lang,ui, home);
   return <div className="club-page">
     <header className="club-banner">
       <img className="club-stand" src="/club-stand.webp" alt="" fetchPriority="high" style={{ filter: flagFilter(club.slug) }}/>
       <div className="shell">
-        <nav aria-label={ar ? "مسار الصفحة" : "Breadcrumb"}>
-          <Link href={localizedPath(lang)}>{ar ? "الرئيسية" : "Home"}</Link><ChevronRight/>
-          <Link href={localizedPath(lang, "/top-teams-tickets")}>{ar ? "الأندية" : "Clubs"}</Link><ChevronRight/>
+        <nav aria-label={ui(ar ? "مسار الصفحة" : "Breadcrumb")}>
+          <Link href={localizedPath(lang)}>{ui(ar ? "الرئيسية" : "Home")}</Link><ChevronRight/>
+          <Link href={localizedPath(lang, "/top-teams-tickets")}>{ui(ar ? "الأندية" : "Clubs")}</Link><ChevronRight/>
           <bdi aria-current="page">{club.name}</bdi>
         </nav>
         <div className="club-identity">
           {crest ? <img src={crest} className="club-emblem" alt=""/> : <Shield className="club-emblem"/>}
           <div>
-            <h1>{ar ? "تذاكر " : ""}<bdi>{club.name}</bdi>{ar ? "" : " tickets"}</h1>
+            <h1>{ui(ar?"تذاكر {name}":"{name} tickets").split("{name}").map((part,i)=><span key={i}>{i>0 && <bdi>{club.name}</bdi>}{part}</span>)}</h1>
             <div className="club-meta">
               {league && <span><Trophy/>{league.tournament_name}</span>}
               {ground && <a href="#stadium"><MapPin/>{ground.stadium_name}</a>}
-              {!!games.length && <a href="#matches"><CalendarDays/>{games.length} {ar ? "مباراة" : games.length === 1 ? "match" : "matches"}</a>}
+              {!!games.length && <a href="#matches"><CalendarDays/>{games.length} {ui(ar ? "مباراة" : games.length === 1 ? "match" : "matches")}</a>}
             </div>
           </div>
         </div>

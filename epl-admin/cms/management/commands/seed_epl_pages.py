@@ -19,11 +19,13 @@ class Command(BaseCommand):
                     slug=f'epl-{lang}-{slug}', defaults=dict(
                         title=values[i], seo_description=values[2+i],
                         page_type=SitePage.TYPE_CONTENT, is_published=True))
-                if not created:
+                if not created and slug != 'about-us':
                     continue
-                count += 1
+                count += int(created)
                 for n, row in enumerate(rows, 1):
                     fields = row.split('|')
+                    if not created and (n <= 3 or page.sections.filter(key=f'section-{n}').exists()):
+                        continue
                     PageSection.objects.create(
                         page=page, key=f'section-{n}', heading=fields[i],
                         body=fields[i+2], sort_order=n*10, is_visible=True)

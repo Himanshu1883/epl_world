@@ -1,0 +1,1778 @@
+{
+  "catalog-components": [
+    {
+      "en": "Ticket details",
+      "ar": "تفاصيل التذاكر"
+    },
+    {
+      "en": "Venue to be confirmed",
+      "ar": "سيُعلن اسم الملعب لاحقاً"
+    },
+    {
+      "en": "From",
+      "ar": "ابتداءً من"
+    },
+    {
+      "en": "Club or fixture",
+      "ar": "النادي أو المباراة"
+    },
+    {
+      "en": "City",
+      "ar": "المدينة"
+    },
+    {
+      "en": "Country",
+      "ar": "الدولة"
+    },
+    {
+      "en": "Date",
+      "ar": "التاريخ"
+    },
+    {
+      "en": "Sort by date",
+      "ar": "ترتيب المواعيد"
+    },
+    {
+      "en": "Soonest first",
+      "ar": "الأقرب أولاً"
+    },
+    {
+      "en": "Latest first",
+      "ar": "الأبعد أولاً"
+    },
+    {
+      "en": "Search",
+      "ar": "بحث"
+    },
+    {
+      "en": "All venues and destinations",
+      "ar": "كل الملاعب والوجهات"
+    },
+    {
+      "en": "Matches",
+      "ar": "المباريات"
+    },
+    {
+      "en": "UK local time",
+      "ar": "بتوقيت الإمارات"
+    },
+    {
+      "en": "No matching fixtures are available.",
+      "ar": "لا توجد مباريات مطابقة حالياً."
+    },
+    {
+      "en": "Fixtures are unavailable right now. Try again shortly.",
+      "ar": "يتعذّر عرض جدول المباريات حالياً. حاول مرة أخرى بعد قليل."
+    },
+    {
+      "en": "Clear filters",
+      "ar": "مسح الفلاتر"
+    },
+    {
+      "en": "Match pages",
+      "ar": "صفحات المباريات"
+    },
+    {
+      "en": "Previous",
+      "ar": "السابق"
+    },
+    {
+      "en": "Next",
+      "ar": "التالي"
+    },
+    {
+      "en": "Home",
+      "ar": "الرئيسية"
+    },
+    {
+      "ar": "{count} من المباريات",
+      "en": "{count} matches"
+    }
+  ],
+  "club-carousel": [
+    {
+      "en": "Previous clubs",
+      "ar": "الأندية السابقة"
+    },
+    {
+      "en": "Next clubs",
+      "ar": "الأندية التالية"
+    }
+  ],
+  "club-fixtures": [
+    {
+      "en": "Seating plan",
+      "ar": "خريطة المقاعد"
+    },
+    {
+      "en": "Close",
+      "ar": "إغلاق"
+    },
+    {
+      "en": "All months",
+      "ar": "كل الشهور"
+    },
+    {
+      "en": "From",
+      "ar": "ابتداءً من"
+    },
+    {
+      "en": "View tickets",
+      "ar": "عرض التذاكر"
+    },
+    {
+      "en": "Filter by team",
+      "ar": "تصفية حسب الفريق"
+    },
+    {
+      "en": "Filter by venue",
+      "ar": "تصفية حسب الملعب"
+    },
+    {
+      "en": "Clear",
+      "ar": "إلغاء"
+    },
+    {
+      "en": "Team or stadium",
+      "ar": "الفريق أو الملعب"
+    },
+    {
+      "en": "City",
+      "ar": "المدينة"
+    },
+    {
+      "en": "Country",
+      "ar": "الدولة"
+    },
+    {
+      "en": "Match date",
+      "ar": "التاريخ"
+    },
+    {
+      "en": "Upcoming matches",
+      "ar": "المباريات القادمة"
+    },
+    {
+      "en": "UK local time",
+      "ar": "بتوقيت الإمارات"
+    },
+    {
+      "en": "Search teams or stadiums",
+      "ar": "ابحث عن فريق أو ملعب"
+    },
+    {
+      "en": "Match location",
+      "ar": "مكان المباراة"
+    },
+    {
+      "en": "All matches",
+      "ar": "الكل"
+    },
+    {
+      "en": "Home",
+      "ar": "على أرضه"
+    },
+    {
+      "en": "Away",
+      "ar": "خارج أرضه"
+    },
+    {
+      "en": "Filters",
+      "ar": "تصفية"
+    },
+    {
+      "en": "Latest first",
+      "ar": "الأحدث أولاً"
+    },
+    {
+      "en": "Clear filters",
+      "ar": "إلغاء التصفية"
+    },
+    {
+      "en": "Fixtures are temporarily unavailable.",
+      "ar": "تعذر تحميل المباريات."
+    },
+    {
+      "en": "No matches fit these filters.",
+      "ar": "لا توجد مباريات مطابقة."
+    },
+    {
+      "en": "No upcoming matches are listed yet.",
+      "ar": "لا توجد مباريات قادمة حالياً."
+    },
+    {
+      "en": "Try again",
+      "ar": "إعادة المحاولة"
+    },
+    {
+      "en": "Browse all tournaments",
+      "ar": "كل البطولات"
+    },
+    {
+      "en": "Browse all clubs",
+      "ar": "كل الأندية"
+    },
+    {
+      "en": "Date to be confirmed",
+      "ar": "يحدد لاحقاً"
+    },
+    {
+      "en": "Show more matches",
+      "ar": "عرض المزيد"
+    },
+    {
+      "ar": "مباراة",
+      "en": "match"
+    },
+    {
+      "ar": "مباراة",
+      "en": "matches"
+    }
+  ],
+  "club-page": [
+    {
+      "en": "Getting there",
+      "ar": "الوصول إلى الملعب"
+    },
+    {
+      "en": "Where to sit",
+      "ar": "المدرجات والمقاعد"
+    },
+    {
+      "en": "Stadium facilities",
+      "ar": "مرافق الملعب"
+    },
+    {
+      "en": "Home ground",
+      "ar": "ملعب الفريق"
+    },
+    {
+      "en": "Explore more clubs",
+      "ar": "اكتشف أندية أخرى"
+    },
+    {
+      "en": "All clubs",
+      "ar": "كل الأندية"
+    },
+    {
+      "en": "Breadcrumb",
+      "ar": "مسار الصفحة"
+    },
+    {
+      "en": "Home",
+      "ar": "الرئيسية"
+    },
+    {
+      "en": "Clubs",
+      "ar": "الأندية"
+    },
+    {
+      "ar": "مباراة",
+      "en": "match"
+    },
+    {
+      "ar": "مباراة",
+      "en": "matches"
+    },
+    {
+      "ar": "تذاكر {name}",
+      "en": "{name} tickets"
+    }
+  ],
+  "customer-actions": [
+    {
+      "en": "The passwords do not match.",
+      "ar": "كلمتا المرور غير متطابقتين."
+    },
+    {
+      "en": "We sent a verification code to your email.",
+      "ar": "أرسلنا رمز التحقّق إلى بريدك الإلكتروني."
+    },
+    {
+      "en": "Too many attempts. Try again shortly.",
+      "ar": "حاول مرة أخرى بعد قليل."
+    },
+    {
+      "en": "Check your email and password.",
+      "ar": "تحقّق من البريد الإلكتروني وكلمة المرور."
+    },
+    {
+      "en": "Registration could not be started. Check your details and try again.",
+      "ar": "تعذّر إنشاء الحساب. راجع البيانات وحاول مرة أخرى."
+    },
+    {
+      "en": "The code could not be verified. Check it and try again.",
+      "ar": "تعذّر التحقّق من الرمز. تأكّد منه وحاول مرة أخرى."
+    },
+    {
+      "en": "We could not complete the request right now.",
+      "ar": "تعذّر إتمام العملية الآن."
+    },
+    {
+      "en": "Unable to start the session.",
+      "ar": "تعذّر بدء الجلسة."
+    }
+  ],
+  "customer-form": [
+    {
+      "en": "Verification code",
+      "ar": "رمز التحقّق"
+    },
+    {
+      "en": "Verify email",
+      "ar": "تأكيد البريد الإلكتروني"
+    },
+    {
+      "en": "Full name",
+      "ar": "الاسم الكامل"
+    },
+    {
+      "en": "Email address",
+      "ar": "البريد الإلكتروني"
+    },
+    {
+      "en": "Password",
+      "ar": "كلمة المرور"
+    },
+    {
+      "en": "Confirm password",
+      "ar": "تأكيد كلمة المرور"
+    },
+    {
+      "en": "Create account",
+      "ar": "إنشاء حساب"
+    },
+    {
+      "en": "Sign in",
+      "ar": "تسجيل الدخول"
+    },
+    {
+      "en": "Already have an account? Sign in",
+      "ar": "لديك حساب؟ سجّل الدخول"
+    },
+    {
+      "en": "New here? Create an account",
+      "ar": "ليس لديك حساب؟ سجّل الآن"
+    }
+  ],
+  "editorial": [
+    {
+      "en": "On this page",
+      "ar": "محتويات الصفحة"
+    },
+    {
+      "en": "Browse matches",
+      "ar": "تصفّح المباريات"
+    },
+    {
+      "en": "Plan your matchday",
+      "ar": "دليلك ليوم المباراة"
+    }
+  ],
+  "footer": [
+    {
+      "en": "Explore",
+      "ar": "استكشف"
+    },
+    {
+      "en": "Match calendar",
+      "ar": "جدول المباريات"
+    },
+    {
+      "en": "All clubs",
+      "ar": "جميع الأندية"
+    },
+    {
+      "en": "All tournaments",
+      "ar": "جميع البطولات"
+    },
+    {
+      "en": "Sell tickets",
+      "ar": "بيع التذاكر"
+    },
+    {
+      "en": "Tournaments",
+      "ar": "البطولات"
+    },
+    {
+      "en": "Clubs",
+      "ar": "الأندية"
+    },
+    {
+      "en": "Account & orders",
+      "ar": "حسابي وطلباتي"
+    },
+    {
+      "en": "My account",
+      "ar": "حسابي"
+    },
+    {
+      "en": "Sign in",
+      "ar": "تسجيل الدخول"
+    },
+    {
+      "en": "Create account",
+      "ar": "إنشاء حساب"
+    },
+    {
+      "en": "Track order",
+      "ar": "تتبّع الطلب"
+    },
+    {
+      "en": "FAQs",
+      "ar": "الأسئلة الشائعة"
+    },
+    {
+      "en": "EPL World",
+      "ar": "إي بي إل وورلد"
+    },
+    {
+      "en": "About us",
+      "ar": "من نحن"
+    },
+    {
+      "en": "Journal",
+      "ar": "المدوّنة"
+    },
+    {
+      "en": "Contact us",
+      "ar": "تواصل معنا"
+    },
+    {
+      "en": "Terms & conditions",
+      "ar": "الشروط والأحكام"
+    },
+    {
+      "en": "Privacy policy",
+      "ar": "سياسة الخصوصية"
+    },
+    {
+      "en": "Independent football ticket marketplace.",
+      "ar": "منصة مستقلة لتذاكر مباريات كرة القدم."
+    },
+    {
+      "en": "Back to top",
+      "ar": "العودة إلى الأعلى"
+    },
+    {
+      "en": "Payment methods",
+      "ar": "طرق الدفع"
+    },
+    {
+      "en": "Online checkout is currently unavailable. Payment logos are shown for illustration.",
+      "ar": "الدفع الإلكتروني غير متاح حالياً. تُعرض هذه الشعارات للتوضيح فقط."
+    },
+    {
+      "en": "All rights reserved.",
+      "ar": "جميع الحقوق محفوظة."
+    },
+    {
+      "en": "Match dates and venues may change. Check the details before travelling.",
+      "ar": "قد تتغيّر مواعيد المباريات أو الملاعب. تحقّق من التفاصيل قبل السفر."
+    },
+    {
+      "ar": "إي بي إل وورلد",
+      "en": "EPL World"
+    }
+  ],
+  "header-search": [
+    {
+      "en": "Site search",
+      "ar": "بحث في الموقع"
+    },
+    {
+      "en": "Search",
+      "ar": "بحث"
+    },
+    {
+      "en": "Search tickets",
+      "ar": "بحث عن تذاكر"
+    },
+    {
+      "en": "Search tickets",
+      "ar": "ابحث عن تذاكر"
+    },
+    {
+      "en": "Close search",
+      "ar": "إغلاق البحث"
+    }
+  ],
+  "home-catalog": [
+    {
+      "en": "Ticket details",
+      "ar": "تفاصيل التذاكر"
+    },
+    {
+      "en": "matches",
+      "ar": "مباراة"
+    },
+    {
+      "en": "UK local time",
+      "ar": "بتوقيت الإمارات"
+    },
+    {
+      "en": "vs",
+      "ar": "ضد"
+    },
+    {
+      "en": "From",
+      "ar": "ابتداءً من"
+    }
+  ],
+  "home-extras": [
+    {
+      "en": "All FAQs",
+      "ar": "كل الأسئلة"
+    }
+  ],
+  "language-switch": [
+    {
+      "en": "English",
+      "ar": "العربية"
+    }
+  ],
+  "layout": [
+    {
+      "en": "EPL World | Live Football Tickets",
+      "ar": "إي بي إل وورلد | تذاكر مباريات كرة القدم"
+    },
+    {
+      "en": "Find Premier League fixtures and browse match tickets by club or venue.",
+      "ar": "تصفّح مباريات الدوري الإنجليزي الممتاز وابحث عن التذاكر حسب النادي أو الملعب."
+    },
+    {
+      "en": "EPL World home",
+      "ar": "إي بي إل وورلد، الصفحة الرئيسية"
+    },
+    {
+      "en": "Skip to content",
+      "ar": "انتقل إلى المحتوى"
+    },
+    {
+      "en": "My account",
+      "ar": "حسابي"
+    },
+    {
+      "en": "Sell tickets",
+      "ar": "بيع التذاكر"
+    },
+    {
+      "ar": "إي بي إل وورلد",
+      "en": "EPL World"
+    },
+    {
+      "ar": "%s | إي بي إل وورلد",
+      "en": "%s | EPL World"
+    }
+  ],
+  "match-date": [
+    {
+      "en": "Match date",
+      "ar": "التاريخ"
+    },
+    {
+      "en": "Any date",
+      "ar": "أي تاريخ"
+    },
+    {
+      "en": "Previous month",
+      "ar": "الشهر السابق"
+    },
+    {
+      "en": "Next month",
+      "ar": "الشهر التالي"
+    },
+    {
+      "en": "Today",
+      "ar": "اليوم"
+    }
+  ],
+  "match-details": [
+    {
+      "en": "Fan support",
+      "ar": "دعم المشجّعين"
+    },
+    {
+      "en": "Stadium maps",
+      "ar": "مخططات الملاعب"
+    },
+    {
+      "en": "Order tracking",
+      "ar": "تتبّع الطلبات"
+    },
+    {
+      "en": "Arabic & English",
+      "ar": "بالعربية والإنجليزية"
+    },
+    {
+      "en": "Why book with us?",
+      "ar": "لماذا تحجز معنا؟"
+    },
+    {
+      "en": "Booking information",
+      "ar": "معلومات الحجز"
+    },
+    {
+      "en": "Ticket delivery",
+      "ar": "استلام التذاكر"
+    },
+    {
+      "en": "Check the listing for delivery details. Tickets may arrive by email or through the club’s app.",
+      "ar": "راجع طريقة التسليم في العرض. قد تصلك التذكرة بالبريد الإلكتروني أو عبر تطبيق النادي."
+    },
+    {
+      "en": "Keeping your details safe",
+      "ar": "حماية بياناتك"
+    },
+    {
+      "en": "Keep card details and verification codes out of your request. ",
+      "ar": "لا تُرسل بيانات البطاقة أو رموز التحقّق مع طلبك. "
+    },
+    {
+      "en": "Privacy policy",
+      "ar": "سياسة الخصوصية"
+    },
+    {
+      "en": "Payment methods",
+      "ar": "طرق الدفع"
+    },
+    {
+      "en": "Online checkout is currently unavailable. No payment is needed to request tickets.",
+      "ar": "الدفع الإلكتروني غير متاح حالياً. لا يلزم الدفع لتقديم طلب."
+    },
+    {
+      "en": "Need different tickets?",
+      "ar": "تحتاج إلى تذاكر أخرى؟"
+    },
+    {
+      "en": "Tell us how many tickets you need and where you’d like to sit for this match.",
+      "ar": "أخبرنا بعدد التذاكر ومكان الجلوس الذي تفضّله لهذه المباراة."
+    },
+    {
+      "en": "Request a ticket",
+      "ar": "اطلب تذكرة"
+    }
+  ],
+  "match-finder": [
+    {
+      "en": "City",
+      "ar": "المدينة"
+    },
+    {
+      "en": "Team or match",
+      "ar": "النادي أو المباراة"
+    },
+    {
+      "en": "Any city",
+      "ar": "كل المدن"
+    },
+    {
+      "en": "Search teams or matches",
+      "ar": "ابحث عن نادٍ أو مباراة"
+    },
+    {
+      "en": "Clear ",
+      "ar": "مسح "
+    },
+    {
+      "en": "Suggestions",
+      "ar": "اقتراحات"
+    },
+    {
+      "en": "Popular cities",
+      "ar": "المدن الرائجة"
+    },
+    {
+      "en": "Popular clubs",
+      "ar": "أبرز الأندية"
+    },
+    {
+      "en": "Searching…",
+      "ar": "جارٍ البحث…"
+    },
+    {
+      "en": "Press Enter to search for",
+      "ar": "اضغط إدخال للبحث عن"
+    },
+    {
+      "en": "Match finder",
+      "ar": "البحث عن مباريات"
+    },
+    {
+      "en": "Find tickets",
+      "ar": "ابحث عن تذاكر"
+    }
+  ],
+  "navigation": [
+    {
+      "en": "Upcoming matches",
+      "ar": "المباريات القادمة"
+    },
+    {
+      "en": "Clubs",
+      "ar": "الأندية"
+    },
+    {
+      "en": "Tournaments",
+      "ar": "البطولات"
+    },
+    {
+      "en": "Back",
+      "ar": "رجوع"
+    },
+    {
+      "en": "Close",
+      "ar": "إغلاق"
+    },
+    {
+      "en": "Loading…",
+      "ar": "جارٍ التحميل…"
+    },
+    {
+      "en": "No results available",
+      "ar": "لا توجد نتائج حالياً"
+    },
+    {
+      "en": "Retry",
+      "ar": "إعادة المحاولة"
+    },
+    {
+      "en": "Load more",
+      "ar": "عرض المزيد"
+    },
+    {
+      "en": "View all",
+      "ar": "عرض الكل"
+    },
+    {
+      "en": "Matches",
+      "ar": "المباريات"
+    },
+    {
+      "en": "Main navigation",
+      "ar": "القائمة الرئيسية"
+    },
+    {
+      "en": "Track order",
+      "ar": "تتبّع الطلب"
+    },
+    {
+      "en": "Help",
+      "ar": "المساعدة"
+    }
+  ],
+  "not-found": [
+    {
+      "en": "All matches",
+      "ar": "جميع المباريات"
+    },
+    {
+      "en": "Page unavailable",
+      "ar": "الصفحة غير متاحة"
+    },
+    {
+      "en": "Browse upcoming fixtures to find another match.",
+      "ar": "تصفّح المباريات القادمة للعثور على مباراة أخرى."
+    }
+  ],
+  "homepage": [
+    {
+      "en": "All clubs",
+      "ar": "كل الأندية"
+    },
+    {
+      "ar": "مباراة واحدة",
+      "en": "{count} match"
+    },
+    {
+      "ar": "مباراتان",
+      "en": "{count} matches"
+    },
+    {
+      "ar": "{count} مباريات",
+      "en": "{count} matches"
+    },
+    {
+      "ar": "{count} مباراة",
+      "en": "{count} matches"
+    },
+    {
+      "ar": "إي بي إل وورلد",
+      "en": "EPL WORLD"
+    }
+  ],
+  "public-actions": [
+    {
+      "en": "Request unavailable.",
+      "ar": "الطلب غير متاح."
+    },
+    {
+      "en": "Contact submissions are currently closed.",
+      "ar": "استقبال الرسائل غير متاح حالياً."
+    },
+    {
+      "en": "Order found.",
+      "ar": "تم العثور على الطلب."
+    },
+    {
+      "en": "We received your request.",
+      "ar": "استلمنا طلبك."
+    },
+    {
+      "en": "No matching order. Check the reference and email on your confirmation.",
+      "ar": "لم نجد طلباً بهذه البيانات. راجع رقم الطلب والبريد الإلكتروني في رسالة التأكيد."
+    },
+    {
+      "en": "Check your details and try again.",
+      "ar": "راجع البيانات التي أدخلتها وحاول مرة أخرى."
+    },
+    {
+      "en": "Too many attempts. Try again later.",
+      "ar": "حاول مرة أخرى بعد قليل."
+    },
+    {
+      "en": "The request could not be completed. Try again later.",
+      "ar": "تعذّر إتمام الطلب الآن. حاول مرة أخرى لاحقاً."
+    }
+  ],
+  "public-form": [
+    {
+      "en": "Paid",
+      "ar": "تم الدفع"
+    },
+    {
+      "en": "Booking",
+      "ar": "جارٍ الحجز"
+    },
+    {
+      "en": "Awaiting confirmation",
+      "ar": "بانتظار التأكيد"
+    },
+    {
+      "en": "Confirmed",
+      "ar": "تم التأكيد"
+    },
+    {
+      "en": "Partly delivered",
+      "ar": "تم تسليم بعض التذاكر"
+    },
+    {
+      "en": "Tickets delivered",
+      "ar": "تم تسليم التذاكر"
+    },
+    {
+      "en": "Failed",
+      "ar": "تعذّر إتمام الطلب"
+    },
+    {
+      "en": "Cancelled",
+      "ar": "ملغى"
+    },
+    {
+      "en": "Refunded",
+      "ar": "تم ردّ المبلغ"
+    },
+    {
+      "en": "Ticket request sent",
+      "ar": "تم إرسال طلب التذاكر"
+    },
+    {
+      "en": "We’ll contact you to confirm availability and the final price.",
+      "ar": "سنتواصل معك لتأكيد توفّر التذاكر والسعر النهائي."
+    },
+    {
+      "en": "Browse matches",
+      "ar": "تصفّح المباريات"
+    },
+    {
+      "en": "Under review",
+      "ar": "قيد المراجعة"
+    },
+    {
+      "en": "Order total",
+      "ar": "إجمالي الطلب"
+    },
+    {
+      "en": "Match name",
+      "ar": "اسم المباراة"
+    },
+    {
+      "en": "Date",
+      "ar": "التاريخ"
+    },
+    {
+      "en": "Order reference",
+      "ar": "رقم الطلب"
+    },
+    {
+      "en": "Full name",
+      "ar": "الاسم الكامل"
+    },
+    {
+      "en": "First name",
+      "ar": "الاسم الأول"
+    },
+    {
+      "en": "Last name",
+      "ar": "اسم العائلة"
+    },
+    {
+      "en": "Email address",
+      "ar": "البريد الإلكتروني"
+    },
+    {
+      "en": "Phone number (optional)",
+      "ar": "رقم الهاتف (اختياري)"
+    },
+    {
+      "en": "Ticket quantity",
+      "ar": "عدد التذاكر"
+    },
+    {
+      "en": "Your message",
+      "ar": "رسالتك"
+    },
+    {
+      "en": "Request notes (optional)",
+      "ar": "ملاحظات عن طلبك (اختياري)"
+    },
+    {
+      "en": "I agree to the",
+      "ar": "أوافق على"
+    },
+    {
+      "en": "terms",
+      "ar": "الشروط والأحكام"
+    },
+    {
+      "en": "and",
+      "ar": "و"
+    },
+    {
+      "en": "privacy policy",
+      "ar": "سياسة الخصوصية"
+    },
+    {
+      "en": "See how we use your details in our",
+      "ar": "للتعرّف على كيفية استخدام بياناتك، راجع"
+    },
+    {
+      "en": "Privacy policy",
+      "ar": "سياسة الخصوصية"
+    },
+    {
+      "en": "Sending…",
+      "ar": "جارٍ الإرسال…"
+    },
+    {
+      "en": "Send ticket request",
+      "ar": "إرسال طلب التذاكر"
+    },
+    {
+      "en": "Find order",
+      "ar": "اعرض حالة الطلب"
+    },
+    {
+      "en": "Submit",
+      "ar": "إرسال"
+    }
+  ],
+  "seat-map": [
+    {
+      "en": "Zoom out",
+      "ar": "تصغير"
+    },
+    {
+      "en": "Reset zoom",
+      "ar": "إعادة ضبط"
+    },
+    {
+      "en": "Zoom in",
+      "ar": "تكبير"
+    },
+    {
+      "en": "Toggle full map",
+      "ar": "تبديل حجم المخطط"
+    },
+    {
+      "en": "Venue map unavailable",
+      "ar": "مخطط الملعب غير متاح"
+    }
+  ],
+  "spotlight": [
+    {
+      "en": "Be part of",
+      "ar": "ارفع صوتك"
+    },
+    {
+      "en": "the roar.",
+      "ar": "من المدرّجات"
+    },
+    {
+      "en": "From derby days to European nights, find tickets to see your club live.",
+      "ar": "من حماس الديربي إلى سحر الليالي الأوروبية، احجز تذكرتك وشجّع فريقك من قلب الملعب."
+    },
+    {
+      "en": "Browse matches",
+      "ar": "تصفّح المباريات"
+    }
+  ],
+  "ticket-options": [
+    {
+      "en": "Any quantity",
+      "ar": "أي عدد"
+    },
+    {
+      "en": "Close",
+      "ar": "إغلاق"
+    },
+    {
+      "en": "How many tickets?",
+      "ar": "كم تذكرة تريد؟"
+    },
+    {
+      "en": "Five or more tickets",
+      "ar": "خمس تذاكر أو أكثر"
+    },
+    {
+      "en": "Any",
+      "ar": "أي عدد"
+    },
+    {
+      "en": "Ticket quantity",
+      "ar": "عدد التذاكر"
+    },
+    {
+      "en": "Decrease",
+      "ar": "إنقاص"
+    },
+    {
+      "en": "Increase",
+      "ar": "زيادة"
+    },
+    {
+      "en": "Sit together",
+      "ar": "مقاعد متجاورة"
+    },
+    {
+      "en": "Available for two or more tickets",
+      "ar": "متاح عند اختيار تذكرتين أو أكثر"
+    },
+    {
+      "en": "Only show listings with adjacent seats",
+      "ar": "اعرض فقط التذاكر التي تضمن مقاعد متجاورة"
+    },
+    {
+      "en": "Show tickets",
+      "ar": "عرض التذاكر"
+    },
+    {
+      "en": "Matches",
+      "ar": "المباريات"
+    },
+    {
+      "en": "Ticket assistance",
+      "ar": "مساعدة الحجز"
+    },
+    {
+      "en": "Previous",
+      "ar": "السابق"
+    },
+    {
+      "en": "Next",
+      "ar": "التالي"
+    },
+    {
+      "en": "Reset",
+      "ar": "إعادة ضبط"
+    },
+    {
+      "en": "Resize ticket list",
+      "ar": "تغيير حجم قائمة التذاكر"
+    },
+    {
+      "en": "Tickets",
+      "ar": "التذاكر"
+    },
+    {
+      "en": "Price",
+      "ar": "السعر"
+    },
+    {
+      "en": "Up to ",
+      "ar": "حتى "
+    },
+    {
+      "en": "Filters",
+      "ar": "الفلاتر"
+    },
+    {
+      "en": "Ticket types",
+      "ar": "نوع التذاكر"
+    },
+    {
+      "en": "Sections",
+      "ar": "الأقسام"
+    },
+    {
+      "en": "Lowest first",
+      "ar": "الأقل سعراً"
+    },
+    {
+      "en": "Highest first",
+      "ar": "الأعلى سعراً"
+    },
+    {
+      "en": "Reset filters",
+      "ar": "مسح الفلاتر"
+    },
+    {
+      "en": "Loading",
+      "ar": "جارٍ التحميل"
+    },
+    {
+      "en": "Unable to load offers",
+      "ar": "تعذّر تحميل العروض"
+    },
+    {
+      "en": "No matching offers",
+      "ar": "لا توجد عروض مطابقة"
+    },
+    {
+      "en": "No tickets listed yet",
+      "ar": "لا تتوفّر تذاكر حالياً"
+    },
+    {
+      "en": "Retry",
+      "ar": "إعادة المحاولة"
+    },
+    {
+      "en": "Seats not together",
+      "ar": "مقاعد متفرقة"
+    },
+    {
+      "en": "All tickets seated together",
+      "ar": "جميع المقاعد متجاورة"
+    },
+    {
+      "en": "Section",
+      "ar": "القسم"
+    },
+    {
+      "en": "Block ",
+      "ar": "المدرج "
+    },
+    {
+      "en": "Seating",
+      "ar": "المقاعد"
+    },
+    {
+      "en": "Ticket type",
+      "ar": "نوع التذكرة"
+    },
+    {
+      "en": "Available quantities",
+      "ar": "الكميات المتاحة"
+    },
+    {
+      "en": "Row",
+      "ar": "الصف"
+    },
+    {
+      "en": "Seat location",
+      "ar": "موقع المقاعد"
+    },
+    {
+      "en": "Ticket",
+      "ar": "تذكرة"
+    },
+    {
+      "en": "Block ",
+      "ar": "القسم "
+    },
+    {
+      "en": "Row ",
+      "ar": "الصف "
+    },
+    {
+      "en": "Close details",
+      "ar": "إخفاء التفاصيل"
+    },
+    {
+      "en": "View details",
+      "ar": "عرض التفاصيل"
+    },
+    {
+      "en": "per ticket",
+      "ar": "للتذكرة"
+    },
+    {
+      "en": "Remove ticket",
+      "ar": "إنقاص"
+    },
+    {
+      "en": "Add ticket",
+      "ar": "زيادة"
+    },
+    {
+      "en": "Selected tickets",
+      "ar": "التذاكر المختارة"
+    },
+    {
+      "en": "Couldn’t verify tickets. Please retry.",
+      "ar": "تعذّر التحقق من التذاكر. حاول مجدداً."
+    },
+    {
+      "en": "Clear selection",
+      "ar": "إزالة التذاكر"
+    },
+    {
+      "en": "Checking…",
+      "ar": "جارٍ التحقق…"
+    },
+    {
+      "en": "Checkout",
+      "ar": "إتمام الطلب"
+    },
+    {
+      "ar": "تذكرة إلكترونية",
+      "en": "E-Ticket"
+    },
+    {
+      "ar": "تذكرة جوّال",
+      "en": "Mobile Ticket"
+    },
+    {
+      "ar": "تحويل عبر منصة خارجية",
+      "en": "External Transfer"
+    },
+    {
+      "ar": "تذكرة ورقية",
+      "en": "Paper Ticket"
+    },
+    {
+      "ar": "تحويل إلى الجوّال",
+      "en": "Mobile Transfer"
+    },
+    {
+      "ar": "جميع المقاعد متجاورة",
+      "en": "All Tickets Seated Together"
+    },
+    {
+      "ar": "مقاعد متفرقة",
+      "en": "Not Seated Together"
+    },
+    {
+      "ar": "العروض المتاحة ({count})",
+      "en": "{count} listing"
+    },
+    {
+      "ar": "العروض المتاحة ({count})",
+      "en": "{count} listings"
+    },
+    {
+      "ar": "تذكرة واحدة",
+      "en": "{count} ticket"
+    },
+    {
+      "ar": "تذكرتان",
+      "en": "{count} tickets"
+    },
+    {
+      "ar": "{count} تذاكر",
+      "en": "{count} tickets"
+    },
+    {
+      "ar": "{count} تذكرة",
+      "en": "{count} tickets"
+    },
+    {
+      "ar": "حتى {count} مقاعد متجاورة",
+      "en": "Up to {count} seats together"
+    }
+  ],
+  "tournament-page": [
+    {
+      "en": "Breadcrumb",
+      "ar": "مسار الصفحة"
+    },
+    {
+      "en": "Home",
+      "ar": "الرئيسية"
+    },
+    {
+      "en": "Tournaments",
+      "ar": "البطولات"
+    },
+    {
+      "en": "teams",
+      "ar": "فريقاً"
+    },
+    {
+      "en": "Explore more tournaments",
+      "ar": "بطولات أخرى"
+    },
+    {
+      "en": "All tournaments",
+      "ar": "كل البطولات"
+    },
+    {
+      "ar": "مباراة",
+      "en": "match"
+    },
+    {
+      "ar": "مباراة",
+      "en": "matches"
+    },
+    {
+      "ar": "ملاعب",
+      "en": "venues"
+    },
+    {
+      "ar": "ملعباً",
+      "en": "venue"
+    },
+    {
+      "ar": "تذاكر {name}",
+      "en": "{name} tickets"
+    }
+  ],
+  "venue-browser": [
+    {
+      "en": "Seat map",
+      "ar": "خريطة المقاعد"
+    },
+    {
+      "en": "Next match",
+      "ar": "أقرب مباراة"
+    },
+    {
+      "en": "Close",
+      "ar": "إغلاق"
+    }
+  ],
+  "slug": [
+    {
+      "en": "Page temporarily unavailable",
+      "ar": "يتعذّر تحميل الصفحة"
+    },
+    {
+      "en": "Try again in a moment.",
+      "ar": "حاول مرة أخرى بعد قليل."
+    },
+    {
+      "ar": "تذاكر {name}",
+      "en": "{name} tickets"
+    }
+  ],
+  "advance-search": [
+    {
+      "en": "Search fixtures",
+      "ar": "البحث عن المباريات"
+    }
+  ],
+  "blog-journal": [
+    {
+      "en": "Fan guide",
+      "ar": "دليل المشجّع"
+    },
+    {
+      "en": "All articles",
+      "ar": "كل المقالات"
+    }
+  ],
+  "blog": [
+    {
+      "en": "No articles on this page.",
+      "ar": "لا توجد مقالات في هذه الصفحة."
+    },
+    {
+      "en": "Blog pages",
+      "ar": "صفحات المدوّنة"
+    },
+    {
+      "en": "Previous",
+      "ar": "السابق"
+    },
+    {
+      "en": "Next",
+      "ar": "التالي"
+    },
+    {
+      "en": "Fan guides",
+      "ar": "أدلة المشجّعين"
+    }
+  ],
+  "checkout": [
+    {
+      "en": "Checkout",
+      "ar": "إتمام الطلب"
+    },
+    {
+      "en": "Couldn’t load your tickets",
+      "ar": "تعذّر تحميل التذاكر"
+    },
+    {
+      "en": "Selection no longer available",
+      "ar": "انتهت صلاحية الاختيار"
+    },
+    {
+      "en": "No tickets selected",
+      "ar": "لم تختر أي تذاكر بعد"
+    },
+    {
+      "en": "Try loading your selection again.",
+      "ar": "حاول تحميل تفاصيل طلبك مرة أخرى."
+    },
+    {
+      "en": "Choose a match and select your seats to get started.",
+      "ar": "اختر مباراة ثم حدّد التذاكر التي تناسبك."
+    },
+    {
+      "en": "Try again",
+      "ar": "إعادة المحاولة"
+    },
+    {
+      "en": "Browse matches",
+      "ar": "تصفّح المباريات"
+    },
+    {
+      "en": "Row ",
+      "ar": "الصف "
+    },
+    {
+      "en": "Block ",
+      "ar": "القسم "
+    },
+    {
+      "en": "Taxes and fees",
+      "ar": "الضرائب والرسوم"
+    },
+    {
+      "en": "Delivery",
+      "ar": "رسوم التوصيل"
+    },
+    {
+      "en": "Change tickets",
+      "ar": "تعديل التذاكر"
+    },
+    {
+      "en": "Order summary",
+      "ar": "ملخّص الطلب"
+    },
+    {
+      "en": "Match tickets",
+      "ar": "تذاكر المباراة"
+    },
+    {
+      "en": "Ticket benefits",
+      "ar": "مزايا التذاكر"
+    },
+    {
+      "en": "Tickets",
+      "ar": "التذاكر"
+    },
+    {
+      "en": "Estimated total",
+      "ar": "الإجمالي التقديري"
+    },
+    {
+      "en": "Contact details",
+      "ar": "بيانات التواصل"
+    },
+    {
+      "en": "We’ll contact you to confirm availability and the final price.",
+      "ar": "سنتواصل معك لتأكيد توفّر التذاكر والسعر النهائي."
+    },
+    {
+      "en": "No payment is taken and no seats are reserved when you send a request.",
+      "ar": "إرسال الطلب لا يحجز المقاعد ولا يتطلّب أي دفعة."
+    },
+    {
+      "ar": "تذكرة إلكترونية",
+      "en": "E-Ticket"
+    },
+    {
+      "ar": "تذكرة جوّال",
+      "en": "Mobile Ticket"
+    },
+    {
+      "ar": "تحويل عبر منصة خارجية",
+      "en": "External Transfer"
+    },
+    {
+      "ar": "تذكرة ورقية",
+      "en": "Paper Ticket"
+    },
+    {
+      "ar": "تحويل إلى الجوّال",
+      "en": "Mobile Transfer"
+    },
+    {
+      "ar": "جميع المقاعد متجاورة",
+      "en": "All Tickets Seated Together"
+    },
+    {
+      "ar": "مقاعد متفرقة",
+      "en": "Not Seated Together"
+    }
+  ],
+  "contact-us": [
+    {
+      "en": "Contact us",
+      "ar": "تواصل معنا"
+    },
+    {
+      "en": "Track your order",
+      "ar": "تتبّع طلبك"
+    },
+    {
+      "en": "The contact form is currently unavailable.",
+      "ar": "نموذج التواصل غير متاح حالياً."
+    }
+  ],
+  "my-account": [
+    {
+      "en": "Track an order",
+      "ar": "تتبّع طلبك"
+    },
+    {
+      "en": "Continue session",
+      "ar": "متابعة الجلسة"
+    },
+    {
+      "en": "Your account is temporarily unavailable.",
+      "ar": "يتعذّر عرض الحساب حالياً."
+    },
+    {
+      "en": "Sign out",
+      "ar": "تسجيل الخروج"
+    }
+  ],
+  "request-ticket": [
+    {
+      "en": "Request a ticket",
+      "ar": "طلب تذكرة"
+    },
+    {
+      "en": "Back to match",
+      "ar": "العودة إلى المباراة"
+    },
+    {
+      "en": "Matches",
+      "ar": "المباريات"
+    },
+    {
+      "en": "Share your contact details and seating preferences. A request doesn’t reserve seats or require payment.",
+      "ar": "أدخل بياناتك وتفضيلاتك. إرسال الطلب لا يحجز مقعداً ولا يتطلّب الدفع."
+    }
+  ],
+  "sell": [
+    {
+      "en": "Sell tickets",
+      "ar": "بيع التذاكر"
+    },
+    {
+      "en": "Seller applications will open once the seller terms are published.",
+      "ar": "سنبدأ باستقبال طلبات البيع بعد نشر شروط البائعين."
+    },
+    {
+      "en": "Visit the help centre",
+      "ar": "زيارة مركز المساعدة"
+    }
+  ],
+  "sell-seller-form": [
+    {
+      "en": "First name",
+      "ar": "الاسم الأول"
+    },
+    {
+      "en": "Last name",
+      "ar": "اسم العائلة"
+    },
+    {
+      "en": "Email",
+      "ar": "البريد الإلكتروني"
+    },
+    {
+      "en": "Phone",
+      "ar": "رقم الهاتف"
+    },
+    {
+      "en": "Street address",
+      "ar": "عنوان الشارع"
+    },
+    {
+      "en": "City",
+      "ar": "المدينة"
+    },
+    {
+      "en": "Postal code",
+      "ar": "الرمز البريدي"
+    },
+    {
+      "en": "Country",
+      "ar": "الدولة"
+    },
+    {
+      "en": "The application could not be sent. Try again.",
+      "ar": "تعذّر إرسال طلبك. حاول مرة أخرى."
+    },
+    {
+      "en": "Seller type",
+      "ar": "نوع البائع"
+    },
+    {
+      "en": "Individual",
+      "ar": "فرد"
+    },
+    {
+      "en": "Business",
+      "ar": "شركة"
+    },
+    {
+      "en": "Company name",
+      "ar": "اسم الشركة"
+    },
+    {
+      "en": "Website (optional)",
+      "ar": "الموقع الإلكتروني (اختياري)"
+    },
+    {
+      "en": "Selling experience",
+      "ar": "خبرتك في بيع التذاكر"
+    },
+    {
+      "en": "I agree to the",
+      "ar": "أوافق على"
+    },
+    {
+      "en": "seller terms",
+      "ar": "شروط البائعين"
+    },
+    {
+      "en": "and",
+      "ar": "و"
+    },
+    {
+      "en": "privacy policy",
+      "ar": "سياسة الخصوصية"
+    },
+    {
+      "en": "Sending…",
+      "ar": "جارٍ الإرسال…"
+    },
+    {
+      "en": "Submit application",
+      "ar": "إرسال الطلب"
+    }
+  ],
+  "top-teams-tickets": [
+    {
+      "en": "Top team tickets",
+      "ar": "تذاكر الأندية"
+    },
+    {
+      "en": "The team directory is temporarily unavailable.",
+      "ar": "يتعذّر تحميل قائمة الأندية حالياً."
+    },
+    {
+      "en": "No teams on this page.",
+      "ar": "لا توجد أندية في هذه الصفحة."
+    },
+    {
+      "en": "Team pages",
+      "ar": "صفحات الأندية"
+    },
+    {
+      "en": "Previous",
+      "ar": "السابق"
+    },
+    {
+      "en": "Next",
+      "ar": "التالي"
+    }
+  ],
+  "tournament-tickets": [
+    {
+      "en": "Tournament tickets",
+      "ar": "تذاكر البطولات"
+    },
+    {
+      "en": "Football tournaments",
+      "ar": "بطولات كرة القدم"
+    },
+    {
+      "en": "The tournament directory is temporarily unavailable.",
+      "ar": "يتعذّر تحميل البطولات حالياً."
+    },
+    {
+      "en": "There are no tournaments in the catalogue yet.",
+      "ar": "لا توجد بطولات في القائمة حالياً."
+    }
+  ],
+  "trackorder": [
+    {
+      "en": "Track order",
+      "ar": "تتبّع الطلب"
+    }
+  ],
+  "blog-slug-copy-link": [
+    {
+      "en": "Copy link",
+      "ar": "نسخ الرابط"
+    },
+    {
+      "en": "Link copied",
+      "ar": "تم النسخ"
+    }
+  ],
+  "blog-slug": [
+    {
+      "en": "Breadcrumb",
+      "ar": "مسار التنقل"
+    },
+    {
+      "en": "Home",
+      "ar": "الرئيسية"
+    },
+    {
+      "en": "Blog",
+      "ar": "المدوّنة"
+    },
+    {
+      "en": "Fan guide",
+      "ar": "دليل المشجّع"
+    },
+    {
+      "en": "More to read",
+      "ar": "اقرأ أيضاً"
+    },
+    {
+      "ar": "دقيقة للقراءة",
+      "en": "{count} min read"
+    },
+    {
+      "ar": "دقيقتان للقراءة",
+      "en": "{count} min read"
+    },
+    {
+      "ar": "{count} دقائق للقراءة",
+      "en": "{count} min read"
+    }
+  ],
+  "fixture-labels": [
+    {
+      "ar": "لاحقاً",
+      "en": "TBD"
+    },
+    {
+      "ar": "سيُعلن موعد انطلاق المباراة لاحقاً",
+      "en": "Kick-off to be confirmed"
+    },
+    {
+      "ar": "ضد",
+      "en": "vs"
+    }
+  ]
+}

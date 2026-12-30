@@ -22,7 +22,7 @@ DIRECTORIES = {'events':'advance-search','competitions':'tournament-tickets','cl
 
 def local_path(value):
     parts = urlsplit(value or '')
-    if parts.netloc and parts.hostname not in ('www.tixtransfer.com','tixtransfer.com','1boxoffice.com','www.1boxoffice.com'):
+    if parts.netloc and parts.hostname not in ('tickets.eplworld.com','eplworld.com','1boxoffice.com','www.1boxoffice.com'):
         return ''
     path = unquote(parts.path).strip('/')
     if path.startswith('en/'): path=path[3:]
@@ -158,10 +158,10 @@ def build_route_index():
         add(base+suffix,str(event.pk),'event',path)
         add(base,str(event.pk),'event',path)
     from cms.models import SitePage
-    pages = SitePage.objects.filter(slug__startswith='tix-', page_type=SitePage.TYPE_CONTENT,
+    pages = SitePage.objects.filter(slug__startswith='epl-company-', page_type=SitePage.TYPE_CONTENT,
                                     is_published=True).order_by('pk').values_list('slug', flat=True)
     for slug in pages:
-        add(slug[4:], slug[4:], 'company', slug[4:])
+        add(slug.removeprefix('epl-company-'), slug.removeprefix('epl-company-'), 'company', slug.removeprefix('epl-company-'))
     # Build the previous flat index first so every historical URL, including
     # year-free and numbered aliases, still resolves to the same event.
     canonicalize(rows)
@@ -240,8 +240,8 @@ def homepage_aliases(sections, routes, *, validate=False):
         return aliases
     company = {'about-us', 'faq', 'contact-us', 'terms-and-conditions', 'legal-privacy-policy',
                'sell-your-tickets', 'track-order'}
-    company.update(slug[4:] for slug in SitePage.objects.filter(
-        slug__startswith='tix-', page_type=SitePage.TYPE_CONTENT
+    company.update(slug.removeprefix('epl-company-') for slug in SitePage.objects.filter(
+        slug__startswith='epl-company-', page_type=SitePage.TYPE_CONTENT
     ).values_list('slug', flat=True))
 
     def original(path):
@@ -252,7 +252,7 @@ def homepage_aliases(sections, routes, *, validate=False):
         if not href:
             return ''
         parts = urlsplit(href)
-        if parts.netloc and parts.hostname not in ('tixtransfer.com', 'www.tixtransfer.com'):
+        if parts.netloc and parts.hostname not in ('eplworld.com', 'tickets.eplworld.com'):
             return ''
         return re.sub(r'^(?:en|ar)(?:/|$)', '', unquote(parts.path).strip('/'))
 
@@ -372,6 +372,6 @@ def resolve_public_route(request):
     row=route_index().get(path)
     if not row and '/' not in path:
         from cms.models import SitePage
-        if SitePage.objects.filter(slug='tix-' + path, page_type=SitePage.TYPE_CONTENT, is_published=True).exists():
+        if SitePage.objects.filter(slug='epl-company-' + path, page_type=SitePage.TYPE_CONTENT, is_published=True).exists():
             row = {'target': path, 'kind': 'company', 'canonical': '/en/' + path}
     return Response(row or {'error':'Not found'},status=200 if row else 404)

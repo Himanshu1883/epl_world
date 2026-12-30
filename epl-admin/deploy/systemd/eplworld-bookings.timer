@@ -1,12 +1,12 @@
 [Unit]
-Description=Run the TixTransfer booking retry job every minute
+Description=Run the EPL World booking retry job every minute
 
 [Timer]
 RandomizedDelaySec=5s
 OnBootSec=90s
 OnUnitInactiveSec=1min
 AccuracySec=10s
-Unit=tixtransfer-bookings.service
+Unit=eplworld-bookings.service
 
 [Install]
 WantedBy=timers.target

@@ -1,17 +1,17 @@
 {% with l="padding:6px 0;color:#333333;width:45%;vertical-align:top;" v="padding:6px 0;color:#333333;vertical-align:top;" card="border:1px solid #e6e2f3;border-radius:10px;border-collapse:separate;margin:0 0 20px;" head="background:#efedfc;border-radius:10px 10px 0 0;padding:11px 16px;font-size:15px;font-weight:bold;color:#0f0a2e;" %}
 <p style="margin:0 0 12px;">Dear {{ first_name }},</p>
-<p style="margin:0 0 12px;">Congratulations, your order is now <strong style="color:#5b2ee6;">Pending Confirmation</strong></p>
+<p style="margin:0 0 12px;">Congratulations, your order is now <strong style="color:#5f1f74;">Pending Confirmation</strong></p>
 <p style="margin:0 0 12px;">Please wait a moment while we run a few routine checks.</p>
 <p style="margin:0 0 12px;">This process typically takes less than 24 hours from the time of sale.</p>
 <p style="margin:0 0 12px;">We make every effort to process orders as quickly as possible and give immediate priority to any transaction that occurs within 72 hours of the event date</p>
-<p style="margin:0 0 22px;">TixTransfer is a dedicated ticket marketplace for fans, where you can find tickets for all the best live events. Why not check out the latest <a href="{{ site_url }}" style="color:#5b2ee6;">Tickets</a> on TixTransfer now!</p>
+<p style="margin:0 0 22px;">EPL World is a dedicated ticket marketplace for fans, where you can find tickets for all the best live events. Why not check out the latest <a href="{{ site_url }}" style="color:#5f1f74;">Tickets</a> on EPL World now!</p>
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="{{ card }}">
 <tr><td style="{{ head }}">Order information</td></tr>
 <tr><td style="padding:12px 16px 14px;font-size:14px;line-height:1.5;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
 <td style="font-weight:bold;color:#0f0a2e;">Order ID: {{ booking.booking_no }}</td>
-<td align="right"><span style="display:inline-block;background:#5b2ee6;color:#ffffff;font-size:12px;font-weight:bold;padding:3px 12px;border-radius:10px;">Pending</span></td>
+<td align="right"><span style="display:inline-block;background:#5f1f74;color:#ffffff;font-size:12px;font-weight:bold;padding:3px 12px;border-radius:10px;">Pending</span></td>
 </tr></table>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 0;border-bottom:1px solid #e6e2f3;"><tr>
 <td width="68" align="center" valign="top" style="background:#f3f1fd;padding:8px 0;color:#555555;">{% if event_month %}<span style="font-size:12px;">{{ event_month }}</span><br><span style="font-size:24px;line-height:1.2;color:#0f0a2e;">{{ event_day }}</span><br><span style="font-size:10px;">{{ event_year }}</span>{% else %}&nbsp;{% endif %}</td>
@@ -32,7 +32,7 @@
 <tr><td style="{{ head }}">Customer information</td></tr>
 <tr><td style="padding:12px 16px 14px;font-size:14px;line-height:1.5;">
 <strong style="color:#0f0a2e;">{{ customer_name|default:first_name }}</strong><br>
-<span style="font-size:12px;color:#333333;">{% if phone %}Phone: <a href="tel:{{ phone|cut:' ' }}" style="color:#3b1f9e;">{{ phone }}</a><br>{% endif %}Email: <a href="mailto:{{ booking.email }}" style="color:#3b1f9e;">{{ booking.email }}</a></span>
+<span style="font-size:12px;color:#333333;">{% if phone %}Phone: <a href="tel:{{ phone|cut:' ' }}" style="color:#5f1f74;">{{ phone }}</a><br>{% endif %}Email: <a href="mailto:{{ booking.email }}" style="color:#5f1f74;">{{ booking.email }}</a></span>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 0;border-top:1px solid #e6e2f3;font-size:14px;">
 <tr><td style="{{ l }}padding-top:12px;">Purchase Date:</td><td style="{{ v }}padding-top:12px;">{{ purchase_date }}</td></tr>
 <tr><td style="{{ l }}">Payment Status:</td><td style="{{ v }}">{{ payment_status }}</td></tr>
@@ -43,4 +43,4 @@
 <p style="margin:10px 0 0;font-size:11px;color:#333333;">All services are being provided from outside of the GCC region and are not subject to local VAT as per the law.</p>
 </td></tr></table>
 {% endwith %}
-<p style="margin:26px 0 0;text-align:center;font-size:18px;font-weight:bold;color:#0f0a2e;">Thank you for using TixTransfer!</p>
+<p style="margin:26px 0 0;text-align:center;font-size:18px;font-weight:bold;color:#0f0a2e;">Thank you for using EPL World!</p>

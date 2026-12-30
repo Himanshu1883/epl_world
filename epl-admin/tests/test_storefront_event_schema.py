@@ -56,7 +56,7 @@ class VenueRouteTests(SimpleTestCase):
         }
         for name, expected in [('Estadio Mestalla', url), ('Unmapped venue', None)]:
             event = {'event_id': '1', 'stadium_name': 'ملعب مستايا',
-                     'schema_venue': {'name': name, '@id': 'https://uat.tixtransfer.com/old#entity', 'url': '/en/venue-guide-old-tickets'}}
+                     'schema_venue': {'name': name, '@id': 'https://uat.eplworld.com/old#entity', 'url': '/en/venue-guide-old-tickets'}}
             decorate(data={'events': [event]})
             self.assertEqual(event['schema_venue'].get('url'), expected)
             self.assertNotIn('@id', event['schema_venue'])
@@ -113,7 +113,7 @@ class PublishedEventTests(TestCase):
         with patch('cms.event_seo.summaries', return_value={event.pk: snapshot}):
             response = EventViewSet.as_view({'get': 'retrieve'})(request, event_id=event.pk)
             header = response.data.get('data', response.data)
-            node = event_schema(event, 'https://www.tixtransfer.com/en/concert/example-tickets')
+            node = event_schema(event, 'https://tickets.eplworld.com/en/concert/example-tickets')
         from storefront.discovery import filtered_events, listing_facts, listing_artwork
         row = filtered_events(None).get(pk=event.pk)
         artwork = listing_artwork([event.pk])

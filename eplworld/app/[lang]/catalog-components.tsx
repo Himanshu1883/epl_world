@@ -1,5 +1,7 @@
+import { useServerCopy, getCopy } from "@/lib/copy-server";
 import {labelsFor} from "@/lib/pages";
 import Link from "next/link";
+import EventLink from "./event-link";
 import { ArrowDownRight, ArrowUpRight, CalendarDays, ChevronLeft, ChevronRight, MapPin, Search, Shield, Ticket, Trophy } from "lucide-react";
 import { competitionSlug, fixtureName, fixturePath, matchDate, venueLine, type Club, type Competition, type Fixture } from "@/lib/catalog";
 import { catalogImage, fixturesFor, type CatalogQuery, type CatalogScope } from "@/lib/catalog-server";
@@ -25,9 +27,10 @@ function ImageMark({ value, fallback }: { value?: string; fallback: React.ReactN
 }
 
 function FixtureRow({ fixture, lang, labels }: { labels:Record<string,string>; fixture: Fixture; lang: Locale }) {
-  const t = (ar: string, en: string) => labels[en] || localize(lang, ar, en);
-  const date = matchDate(fixture, lang);
-  const title = fixtureName(fixture, lang);
+  const ui = useServerCopy("catalog-components");
+  const t = (ar: string, en: string) => ui(localize(lang, ar, en), labels[en]);
+  const date = matchDate(fixture,lang,ui);
+  const title = fixtureName(fixture,lang,ui);
   const action = t("تفاصيل التذاكر", "Ticket details");
   return <li className="fixture-row">
     <div className="fixture-date" aria-label={date.full}><strong>{date.day}</strong><span>{date.month}</span></div>
@@ -42,9 +45,9 @@ function FixtureRow({ fixture, lang, labels }: { labels:Record<string,string>; f
     </div>
     <div className="fixture-action">
       {fixture.availability === "available" && fixture.price_with_symbol && <div className="price"><small>{t("ابتداءً من", "From")}</small><strong><bdi>{fixture.price_with_symbol}</bdi></strong></div>}
-      <Link className="fixture-button" href={fixturePath(fixture, lang)} aria-label={`${action} · ${title}`}>
+      <EventLink eventId={fixture.event_id} lang={lang} className="fixture-button" href={fixturePath(fixture, lang)} aria-label={`${action} · ${title}`}>
         <span>{action}</span><ChevronRight size={17} />
-      </Link>
+      </EventLink>
     </div>
   </li>;
 }
@@ -52,8 +55,9 @@ function FixtureRow({ fixture, lang, labels }: { labels:Record<string,string>; f
 export async function FixtureExplorer({
   lang, path, scope, query = {}, filters = false, initial,
 }: { lang: Locale; path: string; scope: CatalogScope; query?: CatalogQuery; filters?: boolean; initial?: Awaited<ReturnType<typeof fixturesFor>> | null }) {
+  const ui = await getCopy("catalog-components");
   const labels = await labelsFor(lang,"catalog");
-  const t = (ar: string, en: string) => labels[en] || localize(lang, ar, en);
+  const t = (ar: string, en: string) => ui(localize(lang, ar, en), labels[en]);
   const data = initial !== undefined ? initial : await fixturesFor(lang, scope, query, filters ? 12 : 6).catch(() => null);
   const matches = data?.result?.data || [];
   const current = data?.page || 1;
@@ -84,7 +88,7 @@ export async function FixtureExplorer({
     {filters && (query.venue || query.exact) && <Link className="outline-button" href={path}>{t("كل الملاعب والوجهات","All venues and destinations")}</Link>}
     <div id="matches" className="fixture-toolbar">
       <div><CalendarDays size={17} /> 
-        {data?.result ? t(`${new Intl.NumberFormat("ar-AE").format(data.result.meta.total)} من المباريات`, `${data.result.meta.total} matches`) : t("المباريات", "Matches")}
+        {data?.result ? t("{count} من المباريات","{count} matches").replace("{count}",new Intl.NumberFormat(lang).format(data.result.meta.total)) : t("المباريات", "Matches")}
       </div>
       <span>{t("بتوقيت الإمارات", "UK local time")}</span>
     </div>
@@ -100,8 +104,9 @@ export async function FixtureExplorer({
 }
 
 export function CatalogHeading({ title, description, lang }: { title: string; description: string; lang: Locale }) {
+  const ui = useServerCopy("catalog-components");
   return <div className="match-hero catalog-hero">
-    <Link href={localizedPath(lang)} className="catalog-home">{localize(lang, "الرئيسية", "Home")} <ArrowDownRight size={15} /></Link>
+    <Link href={localizedPath(lang)} className="catalog-home">{ui(localize(lang, "الرئيسية", "Home"))} <ArrowDownRight size={15} /></Link>
     <h1><bdi>{title}</bdi></h1>{description && <p>{description}</p>}
   </div>;
 }

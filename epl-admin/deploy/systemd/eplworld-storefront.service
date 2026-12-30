@@ -1,5 +1,5 @@
 [Unit]
-Description=TixTransfer storefront publishing and cache invalidation worker
+Description=EPL World storefront publishing and cache invalidation worker
 After=network.target
 
 [Service]
@@ -8,8 +8,8 @@ Type=simple
 # Django loads .env from this working directory.
 User=ubuntu
 Group=ubuntu
-WorkingDirectory=/var/www/html/tixtransfer-admin
-ExecStart=/var/www/html/tixtransfer-admin/.venv/bin/python manage.py storefront_worker
+WorkingDirectory=/var/www/html/epl-admin
+ExecStart=/var/www/html/epl-admin/.venv/bin/python manage.py storefront_worker
 Environment="CATALOG_SYNC_AUTOSTART=0"
 Environment="PYTHONUNBUFFERED=1"
 Restart=always

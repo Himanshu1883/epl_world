@@ -106,7 +106,7 @@ def performer_payload(payload, page=None):
             extra.setdefault('navigation_label', 'Reviews')
         if (extra.get('reference_design') or {}).get('kind') == 'benefits':
             if not extra.get('navigation_label') or extra['navigation_label'] == section.get('heading'):
-                extra['navigation_label'] = 'Why TixTransfer'
+                extra['navigation_label'] = 'Why EPL World'
         if key in ('upcoming-events', 'upcoming-fixtures'):
             if not section.get('subheading'):
                 section['subheading'] = 'Tour dates'

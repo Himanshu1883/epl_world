@@ -163,7 +163,7 @@ class EmailTypeSetting(models.Model):
     key = models.CharField(max_length=64, unique=True)
     enabled = models.BooleanField(default=True)
     from_email = models.CharField(max_length=255, blank=True, default='',
-                                  help_text='e.g. TixTransfer <noreply@tixtransfer.com>; empty = the default sender')
+                                  help_text='e.g. EPL World <noreply@eplworld.com>; empty = the default sender')
     reply_to = models.CharField(max_length=500, blank=True, default='')
     recipients = models.CharField(max_length=1000, blank=True, default='',
                                   help_text='Team emails only: comma-separated; empty = the server setting')

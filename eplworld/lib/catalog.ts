@@ -31,29 +31,32 @@ export type Competition = {
   storefront_href?: string;
 };
 
-export function matchDate(fixture: Fixture, locale: Locale) {
+function dateFormats(locale: Locale) {
+  const timeZone=locale==="ar"?"Asia/Dubai":"Europe/London";
+  const make=(fields:Intl.DateTimeFormatOptions)=>new Intl.DateTimeFormat(locale==="ar"?"ar-AE":"en-GB",{timeZone,...fields});
+  return {
+    day:make({day:"2-digit"}),month:make({month:"short"}),
+    kickoff:make({hour:"2-digit",minute:"2-digit"}),
+    full:make({weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})
+  };
+}
+const formats={ar:dateFormats("ar"),en:dateFormats("en")};
+
+export function matchDate(fixture: Fixture, locale: Locale, ui:(text:string)=>string=text=>text) {
   const value = fixture.event_date_utc || fixture.match_date;
   const date = value ? new Date(value) : null;
   if (!date || Number.isNaN(date.valueOf())) return {
-    day: "–", month: localize(locale, "لاحقاً", "TBD"), kickoff: "",
-    full: localize(locale, "سيُعلن موعد انطلاق المباراة لاحقاً", "Kick-off to be confirmed"),
+    day: "–", month: ui(localize(locale, "لاحقاً", "TBD")), kickoff: "",
+    full: ui(localize(locale, "سيُعلن موعد انطلاق المباراة لاحقاً", "Kick-off to be confirmed")),
   };
-  const options = { timeZone: localize(locale, "Asia/Dubai", "Europe/London") };
-  const region = localize(locale, "ar-AE", "en-GB");
-  return {
-    day: new Intl.DateTimeFormat(region, { ...options, day: "2-digit" }).format(date),
-    month: new Intl.DateTimeFormat(region, { ...options, month: "short" }).format(date),
-    kickoff: new Intl.DateTimeFormat(region, { ...options, hour:"2-digit", minute:"2-digit" }).format(date),
-    full: new Intl.DateTimeFormat(region, {
-      ...options, weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit",
-    }).format(date),
-  };
+  const {day,month,kickoff,full}=formats[locale];
+  return {day:day.format(date),month:month.format(date),kickoff:kickoff.format(date),full:full.format(date)};
 }
 
-export function fixtureName(fixture: Fixture, locale: Locale) {
+export function fixtureName(fixture: Fixture, locale: Locale, ui:(text:string)=>string=text=>text) {
   if (locale === "en" || /[\p{Script=Arabic}]/u.test(fixture.match_name)) return fixture.match_name;
   if (!fixture.team_name_a || !fixture.team_name_b) return fixture.match_name;
-  return `${fixture.team_name_a} ضد ${fixture.team_name_b}`;
+  return `${fixture.team_name_a} ${ui("ضد")} ${fixture.team_name_b}`;
 }
 
 export function venueLine(fixture: Fixture, locale: Locale) {

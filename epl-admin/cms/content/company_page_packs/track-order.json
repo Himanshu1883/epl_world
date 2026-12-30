@@ -1,8 +1,8 @@
 {
   "slug": "track-order",
   "title": "Track Order",
-  "seo_title": "Track Your Order | TixTransfer",
-  "seo_description": "Track your TixTransfer order status easily. Stay updated on your ticket delivery and receive real-time information on your purchase progress.",
+  "seo_title": "Track Your Order | EPL World",
+  "seo_description": "Track your EPL World order status easily. Stay updated on your ticket delivery and receive real-time information on your purchase progress.",
   "extra": {
     "source_url": "https://www.1boxoffice.com/en/track-order",
     "scraped_at": "2026-10-05",
@@ -109,7 +109,7 @@
     },
     {
       "key": "why-us",
-      "heading": "Why Fans Choose TixTransfer For Live Event Tickets",
+      "heading": "Why Fans Choose EPL World For Live Event Tickets",
       "subheading": "Our Benefits",
       "body": "",
       "cta_label": "Join Now",

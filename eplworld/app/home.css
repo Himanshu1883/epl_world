@@ -199,13 +199,7 @@ body:has(.matchday-home,.club-page) .site-footer {background:#190a29;min-height:
 .home-clubs .belt .club:hover {color:var(--purple)}
 .matchday-home #fixtures {position:relative;isolation:isolate;margin-top:28px;padding-block:clamp(36px,4vw,62px)}
 .matchday-home #fixtures:before {content:"";position:absolute;inset:0;background:#f7f6fa;box-shadow:0 0 0 100vmax #f7f6fa;clip-path:inset(0 -100vmax);z-index:-1}
-.journal-links {display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.journal-links a {position:relative;padding:28px;border-radius:16px;background:#f5f1fa;border:1px solid transparent}
-.journal-links a:hover {border-color:var(--purple)}
-.journal-links svg:first-child {color:var(--purple);width:32px;height:32px}
-.journal-links svg:last-child {position:absolute;top:28px;inset-inline-end:24px}
-.journal-links h3 {margin:28px 0 8px;font-weight:600;line-height:22px;font-size:18px}
-.journal-links p,.home-help details p {color:var(--muted);line-height:1.7;font-size:15px}
+.home-help details p {color:var(--muted);line-height:1.7;font-size:15px}
 .home-help {display:grid;grid-template-columns:1fr 2fr;gap:24px}
 .home-help .section-heading {flex-direction:column;align-items:flex-start;justify-content:flex-start}
 .home-help details {border-bottom:1px solid var(--line)}
@@ -216,10 +210,6 @@ body:has(.matchday-home,.club-page) .site-footer {background:#190a29;min-height:
 .home-help details p {padding-bottom:20px;max-width:70ch}
 
 @media(max-width:900px) {
-  .journal-links {gap:12px}
-  .journal-links a {padding:18px}
-  .journal-links h3 {font-size:18px}
-  .journal-links svg:last-child {top:20px;inset-inline-end:16px}
 }
 @media(max-width:740px) {
   body:has(.matchday-home,.club-page) .shell {width:92%}
@@ -236,11 +226,10 @@ body:has(.matchday-home,.club-page) .site-footer {background:#190a29;min-height:
   .home-clubs .belt .club {font-size:12px}
   .home-clubs .belt .club-grid {--visible:4;padding:8px 0}
   .matchday-home #fixtures {margin-top:16px}
-  .journal-links,.home-help {grid-template-columns:1fr}
+  .home-help {grid-template-columns:1fr}
   .home-help {gap:0}
   .home-help .section-heading {margin:0;flex-direction:row;align-items:center;justify-content:space-between}
   .home-help summary {font-size:16px}
-  .journal-links h3 {margin-top:16px}
   .matchday-home > :is(section:not(.home-clubs),aside) {margin-top:42px}
 }
 @media(max-width:415px) {

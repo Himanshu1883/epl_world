@@ -1,3 +1,4 @@
+import { getCopy } from "@/lib/copy-server";
 import {pagesFor} from "@/lib/pages";
 import Link from "next/link";
 import { ArrowUp, CreditCard } from "lucide-react";
@@ -8,11 +9,13 @@ import { localize, localizedPath, type Locale } from "@/lib/locale";
 type Entry = [string, string];
 
 export default async function Footer({lang, children}: {lang:Locale; children:React.ReactNode}) {
-  const t = (ar:string,en:string) => localize(lang,ar,en);
-  const [clubs, cups] = await Promise.all([
+  const ui = await getCopy("footer");
+  const t = (ar:string,en:string) => ui(localize(lang,ar,en));
+  const [pages, clubs, cups] = await Promise.all([
+    pagesFor(lang).catch(()=>null),
     clubsFor(lang,6).catch(()=>null), competitionsFor(lang).catch(()=>null),
   ]);
-  const pages=await pagesFor(lang).catch(()=>null);
+
   const footer=pages?.footer;
   if(pages && !footer) return null;
   const sections=Object.fromEntries((footer?.sections || []).map(s=>[s.key,s]));
@@ -51,7 +54,7 @@ export default async function Footer({lang, children}: {lang:Locale; children:Re
       <div className="footer-columns">
         {groups.map(([title,links],index)=>links.length ? <nav key={title} aria-label={title}>
           <h2>{sections["section-"+(index+1)]?.heading || title}</h2>
-          {links.map(([href,label])=><Link key={href} prefetch={false} href={localizedPath(lang,href)}><bdi>{pages?.[href.slice(1)]?.title || label}</bdi></Link>)}
+          {links.map(([href,label])=><Link key={href} prefetch={false} href={localizedPath(lang,pages?.[href.slice(1)]?.alias ? "/p/"+pages[href.slice(1)].alias : href)}><bdi>{pages?.[href.slice(1)]?.title || label}</bdi></Link>)}
         </nav> : null)}
       </div>
       <div className="footer-payment">
@@ -60,7 +63,7 @@ export default async function Footer({lang, children}: {lang:Locale; children:Re
         <ul dir="ltr">{marks.map(([file,label])=><li key={file}><img src={`/payments/${file}.svg`} alt={label} width="60" height="40"/></li>)}</ul>
       </div>
       <div className="footer-base">
-        <small>© {new Date().getFullYear()} EPL World. {sections["section-7"]?.heading || t("جميع الحقوق محفوظة.","All rights reserved.")}</small>
+        <small>© {new Date().getFullYear()} {t("إي بي إل وورلد","EPL World")}. {sections["section-7"]?.heading || t("جميع الحقوق محفوظة.","All rights reserved.")}</small>
         <small>{sections["section-7"]?.body || t("قد تتغيّر مواعيد المباريات أو الملاعب. تحقّق من التفاصيل قبل السفر.","Match dates and venues may change. Check the details before travelling.")}</small>
       </div>
     </div>

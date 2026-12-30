@@ -1,11 +1,13 @@
 "use client";
 
+import { useCopy } from "@/lib/copy-client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { localize, type Locale } from "@/lib/locale";
 
 export default function ClubCarousel({lang, children, heading}: {heading:string;lang: Locale; children: ReactNode}) {
-  const t = (ar: string, en: string) => localize(lang, ar, en);
+  const ui = useCopy("club-carousel");
+  const t = (ar: string, en: string) => ui(localize(lang, ar, en));
   const viewport = useRef<HTMLDivElement>(null);
   const [start, setStart] = useState(true);
   const [end, setEnd] = useState(false);

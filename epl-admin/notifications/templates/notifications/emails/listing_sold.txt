@@ -4,4 +4,4 @@ Good news: {{ sale.quantity }} ticket(s) from your listing {{ listing.public_ref
 
 As agreed when you listed, we have placed a hold of {{ sale.amount|money:sale.currency }} on your card ending {{ listing.card_last4 }}. It is released once the buyer has their tickets.
 
-TixTransfer
+EPL World

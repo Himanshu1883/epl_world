@@ -3,7 +3,7 @@ from cms.models import SitePage, PageSection, SectionItem
 from cms.ordering import next_sort_order
 from .models import GuideEntry
 
-PAGE_SLUG = 'tixtransfer-home'
+PAGE_SLUG = 'eplworld-home'
 SECTIONS = {
     'competitions': ('Top competitions', 'guides', 'competitions', 12),
     'trending': ('Trending events', 'events', '', 9),
@@ -18,7 +18,7 @@ SECTIONS = {
     'venues': ('Popular venues', 'guides', 'venues', 4),
     'categories': ('Browse by category', 'guides', 'sports', 12),
     'faq': ('Frequently asked questions', 'text', '', 12),
-    'why': ('Why TixTransfer?', 'text', '', 6),
+    'why': ('Why EPL World?', 'text', '', 6),
     'plan': ('Plan your event', 'text', '', 6),
     'hero': ('Find your next', 'text', '', 4),
     'header': ('Navigation', 'links', '', 12),
@@ -33,10 +33,10 @@ SECTIONS = {
 TEXT_DEFAULTS = {
  'faq': [
   ('How do I find an event?', 'Search for a team, artist or venue, or use the calendar to filter by city and date.'),
-  ('Where can I check current ticket availability?', 'Open an event card to browse ticket options on TixTransfer.'),
+  ('Where can I check current ticket availability?', 'Open an event card to browse ticket options on EPL World.'),
   ('Where are my recently viewed guides?', 'Guides you visit in this browser appear under Recently viewed on the homepage.')],
  'why': [('Explore venues ↗', '/en/venues'), ('Browse destinations ↗', '/en/cities')],
- 'plan': [('Find a fixture', 'Search by team, artist or competition.'), ('Choose your date', 'Explore dates and venues that fit your plans.'), ('Browse tickets', 'Continue to TixTransfer for current ticket options.')],
+ 'plan': [('Find a fixture', 'Search by club, stadium or competition.'), ('Choose your date', 'Explore dates and venues that fit your plans.'), ('Browse tickets', 'Continue to EPL World for current ticket options.')],
  'hero': [('Find your next', 'live event.'), ('From stadium to stage.', 'Find your tickets.')],
 }
 WHY_BODY = 'Plan a matchday or concert trip around your club, your artist or your destination.'
@@ -50,16 +50,16 @@ def competition_rank(name):
 
 def section_specs():
     specs = dict(SECTIONS)
-    for row in PageSection.objects.filter(page__slug=PAGE_SLUG, key__startswith='tt-custom-'):
-        specs[row.key.removeprefix('tt-')] = (row.heading, 'text', '', 8)
+    for row in PageSection.objects.filter(page__slug=PAGE_SLUG, key__startswith='epl-custom-'):
+        specs[row.key.removeprefix('epl-')] = (row.heading, 'text', '', 8)
     return specs
 
 
 def ensure_section(key):
     SECTIONS = section_specs()
     title, kind, group, limit = SECTIONS[key]
-    page, _ = SitePage.objects.get_or_create(slug=PAGE_SLUG, defaults={'title': 'Tixtransfer homepage', 'page_type': SitePage.TYPE_HOMEPAGE, 'is_published': True})
-    section, _ = PageSection.objects.get_or_create(page=page, key='tt-' + key, defaults={
+    page, _ = SitePage.objects.get_or_create(slug=PAGE_SLUG, defaults={'title': 'EPL World homepage', 'page_type': SitePage.TYPE_HOMEPAGE, 'is_published': True})
+    section, _ = PageSection.objects.get_or_create(page=page, key='epl-' + key, defaults={
         'heading': title, 'sort_order': list(SECTIONS).index(key) * 10,
         'body': WHY_BODY if key == 'why' else '', 'extra': {'mode': 'automatic'}})
     return section
@@ -109,7 +109,7 @@ def compose_home(data):
     from cms.event_lifecycle import upcoming_events
     from .builders import project
     from .discovery import EVENT_FIELDS
-    saved = {section.key.removeprefix('tt-'): section for section in PageSection.objects.filter(page__slug=PAGE_SLUG).prefetch_related('items')}
+    saved = {section.key.removeprefix('epl-'): section for section in PageSection.objects.filter(page__slug=PAGE_SLUG).prefetch_related('items')}
     manual_ids = {str(item.extra.get('ref', '')) for key, section in saved.items()
         if key in SECTIONS and SECTIONS[key][1] == 'events' and section.extra.get('mode') == 'manual'
         for item in section.items.all() if item.is_visible}

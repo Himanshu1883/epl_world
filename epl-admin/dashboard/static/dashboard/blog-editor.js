@@ -374,7 +374,7 @@
     $('be-seo-title-count').textContent = (seoTitle.value || t).length;
     $('be-seo-desc-count').textContent = (seoDesc.value || ex).length;
     $('be-serp-url').textContent = storefrontBase + (slug.value || slugify(title.value) || 'your-post');
-    $('be-serp-title').textContent = (seoTitle.value.trim() || t) + ' | TixTransfer';
+    $('be-serp-title').textContent = (seoTitle.value.trim() || t) + ' | EPL World';
     $('be-serp-desc').textContent = seoDesc.value.trim() || ex;
     $('be-where').textContent = whereText();
     $('be-where').classList.toggle('is-featured', !!(featured && featured.checked));

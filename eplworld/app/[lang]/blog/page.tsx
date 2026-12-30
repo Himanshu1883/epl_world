@@ -1,40 +1,35 @@
-import {pagesFor} from "@/lib/pages";
-import {Editorial} from "../editorial";
+import { getCopy } from "@/lib/copy-server";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen } from "lucide-react";
-import { catalogImage } from "@/lib/catalog-server";
-import { django } from "@/lib/django";
-import { localize, localizedPath, type Locale } from "@/lib/locale";
+import {pagesFor} from "@/lib/pages";
+import {localizedPath,type Locale} from "@/lib/locale";
+import {Stories,guides,issue} from "./journal";
 
+type Props={params:Promise<{lang:Locale}>;searchParams:Promise<{page?:string}>};
 
-type Post = { slug: string; title: string; excerpt: string; image_url: string };
+export async function generateMetadata({params}:Props){
+  const {blog}=await pagesFor((await params).lang);
+  return {title:blog.title,description:blog.description};
+}
 
-export default async function Blog({ params, searchParams }: {
-  params: Promise<{ lang: Locale }>; searchParams: Promise<{ page?: string }>;
-}) {
-  const { lang } = await params;
-  const { page } = await searchParams;
-  const current = Math.max(1, Number.parseInt(page || "1", 10) || 1);
-  const t = (ar: string, en: string) => localize(lang, ar, en);
-  const response = await django(`/api/public/blog/?lang=${lang}&page=${current}`).catch(() => null);
-  const data = response?.ok ? (await response.json()).data : null;
-  const posts: Post[] = data?.posts || [];
-  const path = localizedPath(lang, "/blog");
-  const guides=Object.entries(await pagesFor(lang)).filter(([key])=>key.startsWith("guide-"));
-  return <div className="shell inner-page">
-    <Editorial lang={lang} slug="blog"/>
-    {current===1 && <div className="guide-cards">{guides.map(([key,guide])=>
-      <Link key={key} href={path+"/"+key}><BookOpen size={24}/><h2>{guide.title}</h2><p>{guide.description}</p><ArrowUpRight size={18}/></Link>)}</div>}
-    {posts.length ? <ul className="article-grid">{posts.map((post) => {
-      const image = catalogImage(post.image_url);
-      return <li key={post.slug}><Link className="article-card" href={`${path}/${encodeURIComponent(post.slug)}`}>
-        {image && <img src={image} alt="" loading="lazy" />}
-        <div><h2><bdi>{post.title}</bdi></h2><p>{post.excerpt}</p><ArrowUpRight size={18} /></div>
-      </Link></li>;
-    })}</ul> : current===1 && guides.length ? null : <div className="empty"><BookOpen size={24} />{t("لا توجد مقالات منشورة في هذه الصفحة حالياً.", "No articles are published on this page yet.")}</div>}
-    {(Boolean(data?.meta?.pagination?.has_next) || current > 1) && <nav className="pagination" aria-label={t("صفحات المدوّنة", "Blog pages")}>
-      {current > 1 && <Link className="outline-button" href={`${path}?page=${current - 1}`}>{t("السابق", "Previous")}</Link>}
-      {(data?.meta?.pagination?.has_next) && <Link className="outline-button" href={`${path}?page=${current + 1}`}>{t("التالي", "Next")}</Link>}
-    </nav>}
+export default async function Blog({params,searchParams}:Props){
+  const ui = await getCopy("blog");
+  const {lang}=await params;
+  const current=Math.max(1,parseInt((await searchParams).page||"1",10)||1);
+  const [pages,data]=await Promise.all([pagesFor(lang),issue(lang,current)]);
+  const path=localizedPath(lang,"/blog");
+  const ar=lang==="ar";
+  const posts=[...(data.featured?[data.featured]:[]),...data.posts];
+  return <div className="shell journal-page">
+    <header><h1>{pages.blog.title}</h1><p>{pages.blog.description}</p></header>
+    {pages.blog.sections.map(s=><section key={s.key}><h2>{s.heading}</h2><p>{s.body}</p></section>)}
+    {posts.length?<Stories lang={lang} posts={posts} featured={current===1}/>:<p>{ui(ar?"لا توجد مقالات في هذه الصفحة.":"No articles on this page.")}</p>}
+    <nav className="pagination" aria-label={ui(ar?"صفحات المدوّنة":"Blog pages")}>
+      {current>1 && <Link className="outline-button" href={path+"?page="+(current-1)}>{ui(ar?"السابق":"Previous")}</Link>}
+      {data.meta?.pagination.has_next && <Link className="outline-button" href={path+"?page="+(current+1)}>{ui(ar?"التالي":"Next")}</Link>}
+    </nav>
+    {current===1 && guides(pages).length>0 && <section className="story-more">
+      <h2>{ui(ar?"أدلة المشجّعين":"Fan guides")}</h2>
+      <Stories lang={lang} posts={guides(pages)}/>
+    </section>}
   </div>;
 }

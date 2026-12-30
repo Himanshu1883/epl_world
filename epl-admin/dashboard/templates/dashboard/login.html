@@ -1,19 +1,19 @@
 {% extends "dashboard/base.html" %}
 {% load static %}
-{% block title %}Sign in · TixTransfer{% endblock %}
+{% block title %}Sign in · EPL World{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'dashboard/login.css' %}">{% endblock %}
 {% block login %}
 <main class="signin">
-  <section class="signin-story" aria-label="Tixtransfer workspace">
+  <section class="signin-story" aria-label="EPL World workspace">
     <a class="signin-logo" href="{% url 'dashboard:login' %}">{% include 'dashboard/includes/logo.svg' %}</a>
-    <img class="signin-photo" src="https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/login-stadium-ff8045d1.webp" alt="" fetchpriority="high">
-    <div class="signin-story-copy"><h1>Global Tickets.<br>Unforgettable<br>Experiences.</h1><p>Access, manage and deliver the world’s best<br class="wide-break"> events — all in one powerful platform.</p></div>
+    <img class="signin-photo" src="{% static 'dashboard/eplworld-stand.webp' %}" alt="" fetchpriority="high">
+    <div class="signin-story-copy"><h1>EPL World<br>Matchday<br>Operations.</h1><p>Manage fixtures, ticket listings and orders for EPL World.</p></div>
     <div class="signin-features">
       <div><span class="signin-feature-icon">{% include 'dashboard/includes/login_icon.html' with icon='users' %}</span><p><strong>Multi-Role Access</strong><span>Admin, Partner, Reseller &amp; More</span></p></div>
       <div><span class="signin-feature-icon">{% include 'dashboard/includes/login_icon.html' with icon='shield' %}</span><p><strong>Secure &amp; Reliable</strong><span>Your data is always protected</span></p></div>
       <div><span class="signin-feature-icon">{% include 'dashboard/includes/login_icon.html' with icon='chart' %}</span><p><strong>Manage with Ease</strong><span>Orders, inventory, users and more</span></p></div>
     </div>
-    <footer><div>SPORTS <i>|</i> MUSIC <i>|</i> LIVE EVENTS <i>|</i> AND MORE</div><p>{% include 'dashboard/includes/login_icon.html' with icon='globe' %} Powering experiences worldwide</p></footer>
+    <footer><div>FIXTURES <i>|</i> TICKETS <i>|</i> ORDERS</div><p>{% include 'dashboard/includes/login_icon.html' with icon='globe' %} EPL World</p></footer>
   </section>
   <section class="signin-main" aria-labelledby="signin-title">
     <span class="signin-access">{% include 'dashboard/includes/login_icon.html' with icon='lock' %} Secure Admin Access</span>

@@ -18,6 +18,6 @@ Track: {{ delivery.tracking_link }}{% endif %}
 {% endif %}
 Keep your tickets safe and don't share them — each can only be scanned once.
 
-Team TixTransfer
+Team EPL World
 {{ site_url }}
 {% endautoescape %}

@@ -1,22 +1,71 @@
 {% extends 'dashboard/base.html' %}
-{% block title %}EPL World pages{% endblock %}
-{% block heading %}EPL World pages{% endblock %}
-{% block subtitle %}Edit each language separately. Save to update the storefront.{% endblock %}
+{% block title %}Storefront · EPL World{% endblock %}
+{% block heading %}Storefront{% endblock %}
+{% block subtitle %}Manage page content, match listings and media.{% endblock %}
 {% block content %}
 <style>
-.epl-edit{max-width:880px;margin:auto}.epl-edit .card{padding:22px;margin-bottom:16px}
-.epl-edit p{margin:12px 0}.epl-edit label{font-weight:600}
-.epl-edit :is(input:not([type=checkbox]),textarea,select){display:block;width:100%;border:1px solid #ded7e4;padding:12px;border-radius:8px;font:inherit;line-height:1.65}
-.epl-edit textarea,.epl-edit input[type=text]{direction:{% if rtl %}rtl{% else %}ltr{% endif %}}
-.epl-edit .errorlist{color:#a00}.epl-edit .save{position:sticky;bottom:0;padding:14px;background:white}
+.studio{max-width:1140px;margin:auto;color:#240d2c;--edge:#e7dfeb}
+.studio a{color:#5f1f74;font-weight:600;text-decoration:none}
+.studio a:hover{text-decoration:underline}
+.studio-tools,.studio-bar,.studio-save,.studio summary{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.studio-tools{gap:12px 22px;border-bottom:1px solid var(--edge);padding:4px 0 18px;font-size:13px}
+.studio-bar,.studio-save{justify-content:space-between;background:white;padding:16px;border:1px solid var(--edge);border-radius:14px;margin:20px 0}
+.studio-bar label{flex:1;min-width:160px}
+.studio-grid{display:grid;grid-template-columns:minmax(260px,36%) minmax(0,1fr);align-items:start;gap:20px}
+.studio-panel,.studio details{background:white;border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+.studio-panel{padding:22px}
+.studio h2{margin:0;font-size:18px}
+.studio details{margin-bottom:12px}
+.studio summary{cursor:pointer;padding:18px;font-weight:600;flex-wrap:nowrap}
+.studio summary:after{content:'+';margin-left:auto;font-size:20px;color:#5f1f74}
+.studio details[open] summary:after{content:'−'}
+.studio details[open] summary{background:#f8f3fa}
+.studio summary small{color:#765381}
+.studio details p,.studio details .errorlist{margin-inline:20px}
+.studio p{margin-block:16px}
+.studio label{font-size:13px;font-weight:600}
+.studio :is(input:not([type=checkbox]),textarea,select){display:block;width:100%;box-sizing:border-box;background:#fcfbfd;padding:10px 12px;border:1px solid #ddd2e2;border-radius:8px;font-family:inherit;font-size:14px;font-weight:400;line-height:1.65;margin-top:6px}
+.studio :is(input,textarea,select):focus{outline:2px solid #9563a5;outline-offset:1px}
+.studio input[type=checkbox]{accent-color:#5f1f74}
+.studio .helptext{display:block;color:#706576;font-size:12px;margin-top:6px}
+.studio .errorlist{color:#aa1629}
+.studio-save{position:sticky;bottom:8px;box-shadow:0 6px 22px #240d2c12;z-index:3}
+.studio button{background:#5f1f74;color:white;border:none;border-radius:9px;padding:12px 20px;font-weight:600;cursor:pointer}
+.studio button:hover{background:#421651}
+.studio .studio-save button{background:#fdb920;color:#240d2c}
+.studio img{width:100%;max-height:170px;object-fit:contain}
+.studio textarea,.studio input[name$=heading],.studio input[name=title],.studio input[name=action]{direction:{% if rtl %}rtl{% else %}ltr{% endif %}}
+@media(max-width:1000px){.studio-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="epl-edit">
-<p><a class="btn secondary" href="?page=epl-ar-homepage">الرئيسية</a> <a class="btn secondary" href="?page=epl-en-homepage">English homepage</a></p>
-<form class="card" method="get"><label>Page and language<select name="page">{% for item in pages %}<option value="{{ item.slug }}" {% if item.pk == editing.pk %}selected{% endif %}>{{ item.slug }} · {{ item.title }}</option>{% endfor %}</select></label><button class="btn secondary" type="submit">Open page</button></form>
-<form method="post">{% csrf_token %}
-<div class="card"><strong>{{ editing.slug }}</strong>{{ form.as_p }}</div>
-{{ sections.management_form }}{{ sections.non_form_errors }}
-{% for row in sections %}<div class="card"><strong>{% if row.instance.pk %}{{ row.instance.key }}{% else %}Add a section (optional){% endif %}</strong>{{ row.as_p }}</div>{% endfor %}
-<div class="save"><button class="btn" type="submit">Save changes</button></div>
+<div class="studio">
+<nav class="studio-tools">
+<a href="{% url "dashboard:interface-copy" %}">Storefront labels</a>
+<a href="{% url 'dashboard:events' %}">Events</a><a href="{% url 'dashboard:performers' %}">Clubs</a>
+<a href="{% url 'dashboard:tournaments' %}">Tournaments</a><a href="{% url 'dashboard:venues' %}">Venues</a>
+<a href="{% url 'dashboard:cities' %}">Cities</a><a href="{% url 'dashboard:countries' %}">Countries</a>
+<a href="{% url 'dashboard:blog-posts' %}">Blog posts</a><a href="{% url 'dashboard:cms-media' %}">Media library</a>
+{% if dashboard_is_admin %}<a href="{% url 'dashboard:catalog-config' %}">API &amp; sync</a>{% endif %}
+</nav>
+<form method="get" class="studio-bar">
+<label>Storefront page<select name="page">{% for item in pages %}<option value="{{ item.slug }}" {% if item.pk == editing.pk %}selected{% endif %}>{{ item.slug|slice:"4:6"|upper }} · {{ item.title }} — {{ item.slug|slice:"7:" }}</option>{% endfor %}</select></label>
+<button type="submit">Open page</button><a href="?page={{ counterpart }}">{% if rtl %}English{% else %}العربية{% endif %}</a>
+</form>
+<details><summary>Customise a match, club, tournament or other page</summary>
+<form method="post" class="studio-bar">{% csrf_token %}
+<label>Existing storefront path<input name="target" placeholder="/en/premier-league-aston-villa-vs-liverpool-tickets" required maxlength="255"></label>
+<button type="submit" name="open_target" value="1">Open page settings</button>
+</form></details>
+{% if editing.extra.target %}<p>Extra content for <strong>/{{ language }}/{{ editing.extra.target }}</strong>. Replace the title and publish to show it above this page. Edit inventory and prices in Events.</p>{% endif %}
+<form method="post">{% csrf_token %}{{ sections.management_form }}{{ sections.non_form_errors }}
+<div class="studio-grid">
+<section class="studio-panel"><h2>Page settings</h2>
+{% if editing.seo_image_url %}<img referrerpolicy="no-referrer" src="{{ editing.seo_image_url }}" alt="Page cover">{% endif %}
+{{ form.as_p }}</section>
+<div>{% for row in sections %}
+<details {% if row.errors or forloop.first %}open{% endif %}>
+<summary><small>{{ forloop.counter|stringformat:"02d" }}</small><bdi>{% if row.instance.pk %}{{ row.instance.heading|default:row.instance.key }}{% else %}Add a section{% endif %}</bdi></summary>
+{{ row.as_p }}</details>{% endfor %}</div>
+</div>
+<div class="studio-save"><strong>{{ language|upper }} · {{ editing.extra.target|default:key }}{% if editing.extra.alias %} · /{{ language }}/p/{{ editing.extra.alias }}{% endif %}</strong><button type="submit">Save changes</button></div>
 </form></div>
 {% endblock %}

@@ -3,22 +3,22 @@ from cms.models import SitePage
 from .homepage import PAGE_SLUG
 
 DEFAULTS = {
-    'brand_name': 'TixTransfer', 'logo': 'https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/tixtransfer-9668b4fd.webp',
-    'tagline': 'Football, concerts and live events.',
+    'brand_name': 'EPL World', 'logo': '/eplworld-logo.png',
+    'tagline': 'Football tickets.',
     'footer_heading': 'Your next live experience starts here.',
-    'footer_description': 'Explore football fixtures, discover artists on tour, and plan your next event by city or venue.',
+    'footer_description': 'Find football tickets by club, competition or stadium.',
     'footer_note': 'Event dates and venues may change. Check the event details before making travel plans.',
-    'seo_title': 'TixTransfer | Football, concerts and live events',
-    'seo_description': 'Explore football fixtures, concert tours, competitions, cities and venues with TixTransfer.',
-    'help_label': 'Help', 'help_url': 'https://www.tixtransfer.com/en/faq',
-    'cta_label': 'Find tickets', 'cta_url': '/en/events',
-    'hero_kicker': 'Football · Concerts · Live events',
-    'hero_intro': 'Search by team, artist or city to find a date that fits your plans.',
-    'search_placeholder': 'Search events, teams or artists',
-    'catalog_note': 'Explore upcoming events on TixTransfer.',
-    'football_image': 'https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/optimized-stadium-3-640-4d85a7fc.webp',
-    'music_image': 'https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/artists-oasis-9bc673f9.webp',
-    'sport_image': 'https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/optimized-stadium-3-640-4d85a7fc.webp',
+    'seo_title': 'EPL World | Football tickets',
+    'seo_description': 'Explore football fixtures, competitions, cities and venues with EPL World.',
+    'help_label': 'Help', 'help_url': 'https://tickets.eplworld.com/en/faq',
+    'cta_label': 'Find tickets', 'cta_url': '/en/advance-search',
+    'hero_kicker': 'EPL World',
+    'hero_intro': 'Search by club, stadium or city to find a date that fits your plans.',
+    'search_placeholder': 'Search matches, clubs or cities',
+    'catalog_note': 'Explore upcoming events on EPL World.',
+    'football_image': '/stand-roar.webp',
+    'music_image': '/stand-roar.webp',
+    'sport_image': '/stand-roar.webp',
 }
 # On/off settings (kept apart from DEFAULTS, whose values are all text fields).
 FLAG_DEFAULTS = {
@@ -27,14 +27,14 @@ FLAG_DEFAULTS = {
     'noindex': False,
 }
 LINK_DEFAULTS = {
- 'header': [('Football tickets','/en/football-tickets'),('Concert tickets','/en/artists'),('Sports','/en/sports'),('Cities','/en/cities'),('Venues','/en/venues')],
- 'footer_explore': [('Football tickets','/en/football-tickets'),('Concert tickets','/en/artists'),('All sports','/en/sports'),('Event calendar','/en/events'),('Cities','/en/cities'),('Venues','/en/venues'),('Blog','/en/blog')],
+ 'header': [('Matches','/en/advance-search'),('Clubs','/en/top-teams-tickets'),('Tournaments','/en/tournament-tickets')],
+ 'footer_explore': [('Matches','/en/advance-search'),('Clubs','/en/top-teams-tickets'),('Tournaments','/en/tournament-tickets'),('Blog','/en/blog')],
  'footer_competitions': [],
  'footer_clubs': [],
  'footer_venues': [],
  'footer_cities': [],
- 'footer_support': [('Help centre','https://www.tixtransfer.com/en/faq'),('Contact us','https://www.tixtransfer.com/en/contact-us'),('About TixTransfer','https://www.tixtransfer.com/en/about-us')],
- 'footer_legal': [('Terms and conditions','https://www.tixtransfer.com/en/terms-and-conditions'),('Privacy policy','https://www.tixtransfer.com/en/legal-privacy-policy')],
+ 'footer_support': [('Help centre','https://tickets.eplworld.com/en/faq'),('Contact us','https://tickets.eplworld.com/en/contact-us'),('About EPL World','https://tickets.eplworld.com/en/about-us')],
+ 'footer_legal': [('Terms and conditions','https://tickets.eplworld.com/en/terms-and-conditions'),('Privacy policy','https://tickets.eplworld.com/en/privacy-policy')],
 }
 
 def menu_defaults(key):
@@ -70,7 +70,7 @@ def site_content(*, layout=None):
     saved_sections = {section.key:section for section in page.sections.prefetch_related('items')} if page else {}
     menus = {}
     for key, defaults in LINK_DEFAULTS.items():
-        section = saved_sections.get('tt-'+key)
+        section = saved_sections.get('epl-'+key)
         rows = [{'title':title,'href':href} for title,href in menu_defaults(key)]
         if section and section.extra.get('mode') == 'manual':
             selected = [{'title':item.title,'href':item.href} for item in section.items.all() if item.is_visible]

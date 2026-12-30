@@ -1,5 +1,5 @@
 {% extends 'dashboard/base.html' %}{% load static %}
-{% block title %}Tournament pages · TixTransfer{% endblock %}
+{% block title %}Tournament pages · EPL World{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'dashboard/popular-teams.css' %}"><link rel="stylesheet" href="{% static 'dashboard/tournament-pages.css' %}">{% include 'dashboard/cms/includes/pages_ui_styles.html' %}{% endblock %}
 {% block workspace_topbar %}<div class="pt-topbar"><form class="pt-global-search" method="get" action="{% url directory_route %}">{% include 'dashboard/cms/includes/team_icon.html' with name='search' %}<input name="q" id="tp-global-search" type="search" aria-label="Search tournament pages" placeholder="Search tournaments, pages, content…" value="{{ search }}"><kbd>⌘ K</kbd></form><div class="pt-account"><span class="pt-date">{% include 'dashboard/cms/includes/team_icon.html' with name='calendar' %}{{ dashboard_today|date:'M j, Y' }}</span><span>{{ dashboard_user.email }}</span><a href="{% url 'dashboard:logout' %}">Logout</a></div></div>{% endblock %}
 {% block heading %}<span class="pt-title-icon tp-title-icon">{% include 'dashboard/cms/includes/team_icon.html' with name='trophy' %}</span>{{ title }}{% endblock %}

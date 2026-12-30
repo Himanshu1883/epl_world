@@ -24,7 +24,7 @@ TIMERS = {
 
 @lru_cache(maxsize=1)
 def _units(time_bucket):
-    names = [f"tixtransfer-{key}.{kind}" for key in TIMERS for kind in ("timer", "service")]
+    names = [f"eplworld-{key}.{kind}" for key in TIMERS for kind in ("timer", "service")]
     fields = "Id,LoadState,ActiveState,Result,ExecMainStartTimestamp,ExecMainExitTimestamp,LastTriggerUSec"
     try:
         reply = subprocess.run(
@@ -69,8 +69,8 @@ def cron_rows(connection):
                  run.status if run else "No recorded run", run.started_at if run else None,
                  run.finished_at if run else None, bool(run and run.status == "running"))]
     for key, (name, schedule, details) in TIMERS.items():
-        timer = units.get(f"tixtransfer-{key}.timer", {})
-        service = units.get(f"tixtransfer-{key}.service", {})
+        timer = units.get(f"eplworld-{key}.timer", {})
+        service = units.get(f"eplworld-{key}.service", {})
         scheduler = "Not installed" if timer.get("LoadState") == "not-found" else timer.get("ActiveState", "Host status unavailable")
         start = _stamp(service, "ExecMainStartTimestamp")
         end = _stamp(service, "ExecMainExitTimestamp")

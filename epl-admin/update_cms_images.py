@@ -1,21 +1,22 @@
-﻿from django.db import transaction
+﻿from django.conf import settings
+from django.db import transaction
 from cms.models import SitePage, PageSection
 
 images = {
     "about-us": (
-        "About TixTransfer",
-        "https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/tixtransfer-about-fans-ff7453a6.webp",
+        "About EPL World",
+        f"{settings.FRONTEND_URL}/stand-roar.webp",
     ),
     "contact-us": (
-        "Contact TixTransfer",
-        "https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/tixtransfer-contact-stadium-concert-v2-c2c9abf1.webp",
+        "Contact EPL World",
+        f"{settings.FRONTEND_URL}/stand-roar.webp",
     ),
 }
 
 with transaction.atomic():
     for slug, (title, url) in images.items():
         page, _ = SitePage.objects.get_or_create(
-            slug=f"tix-{slug}",
+            slug=f"epl-company-{slug}",
             defaults={
                 "title": title,
                 "page_type": "content",

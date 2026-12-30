@@ -3,6 +3,7 @@ from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
+from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
@@ -11,10 +12,10 @@ from cms.models import SitePage
 from cms.rich_text import sanitize_blog_html
 
 
-BASE = 'https://www.tixtransfer.com/en/'
-HERO_IMAGE = 'https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/hero-crowd-tiers-d13a6082.webp'
+BASE = 'https://tickets.eplworld.com/en/'
+HERO_IMAGE = f'{settings.FRONTEND_URL}/stand-roar.webp'
 PAGES = {
-    'faq': 'Help centre', 'about-us': 'About TixTransfer', 'contact-us': 'Contact us',
+    'faq': 'Help centre', 'about-us': 'About EPL World', 'contact-us': 'Contact us',
     'terms-and-conditions': 'Terms and conditions', 'legal-privacy-policy': 'Privacy policy',
     'sell-your-tickets': 'Sell tickets', 'track-order': 'Track order',
 }
@@ -64,7 +65,7 @@ class Command(BaseCommand):
                 continue
             if options.get('legal_only') and slug not in ('terms-and-conditions', 'legal-privacy-policy'):
                 continue
-            cms_slug = 'tix-' + slug
+            cms_slug = 'epl-company-' + slug
             if SitePage.objects.filter(slug=cms_slug).exists():
                 if options.get('orders_only'):
                     self.stdout.write(f'Preserved existing {cms_slug}')

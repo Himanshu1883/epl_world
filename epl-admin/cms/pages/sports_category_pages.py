@@ -269,7 +269,7 @@ def ensure_sports_category_page(
             title=f'{name} Tickets',
             page_type=SitePage.TYPE_ENTITY_DETAIL,
             is_published=True,
-            seo_title=f'{name} Tickets - Compare & Buy | TixTransfer',
+            seo_title=f'{name} Tickets - Compare & Buy | EPL World',
             seo_description=(
                 f'Compare {name.lower()} ticket listings from verified sellers. '
                 '150% money-back guarantee, trusted since 2006.'

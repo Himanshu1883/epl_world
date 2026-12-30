@@ -132,7 +132,7 @@ class CartDetailView(APIView):
         cart = self._cart(request, cart_id)
         if cart is None:
             return _error(404, 'Cart not found.', code='not_found')
-        return Response({'data': cart_payload(cart)})
+        return Response({'data': cart_payload(cart, request_only=request.query_params.get('view') == 'request')})
 
     def delete(self, request, cart_id):
         cart = self._cart(request, cart_id)

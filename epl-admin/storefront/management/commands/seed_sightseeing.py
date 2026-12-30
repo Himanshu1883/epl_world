@@ -1,4 +1,4 @@
-"""Source: https://www.tixtransfer.com/en/sightseeing-tickets (English guide only)."""
+"""Source: https://tickets.eplworld.com/en/sightseeing-tickets (English guide only)."""
 from pathlib import Path
 
 from django.core.management.base import BaseCommand, CommandError

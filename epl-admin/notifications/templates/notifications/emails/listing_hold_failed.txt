@@ -4,5 +4,5 @@ Reason: {{ reason }}
 
 The hold guarantees that the buyer gets their tickets. Please make sure the card can be used (enough funds, not blocked or expired) or reply to this email so our team can help.
 
-TixTransfer
+EPL World
 {{ site_url }}

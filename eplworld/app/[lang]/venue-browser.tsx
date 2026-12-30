@@ -1,5 +1,6 @@
 "use client";
 
+import { useCopy } from "@/lib/copy-client";
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Map, MapPin, Ticket, X } from "lucide-react";
@@ -11,10 +12,11 @@ type Venue = {
 };
 
 function VenueCard({venue,cta,lang}:{venue:Venue;cta:string;lang:Locale}) {
+  const ui = useCopy("venue-browser");
   const plan=useRef<HTMLDialogElement>(null);
   const [failed,setFailed]=useState(false);
   const ar=lang==="ar";
-  const mapLabel=ar?"خريطة المقاعد":"Seat map";
+  const mapLabel=ui(ar?"خريطة المقاعد":"Seat map");
   return <li className="venue-card">
     <Link className="venue-link" href={venue.href} prefetch={false}>
       <div className="venue-scene">
@@ -26,7 +28,7 @@ function VenueCard({venue,cta,lang}:{venue:Venue;cta:string;lang:Locale}) {
         </div>
       </div>
       <div className="venue-details">
-        <span><CalendarDays size={16}/>{ar?"أقرب مباراة":"Next match"} · {venue.date}</span>
+        <span><CalendarDays size={16}/>{ui(ar?"أقرب مباراة":"Next match")} · {venue.date}</span>
         <strong>{cta}<ArrowRight size={17}/></strong>
       </div>
     </Link>
@@ -36,7 +38,7 @@ function VenueCard({venue,cta,lang}:{venue:Venue;cta:string;lang:Locale}) {
       <dialog ref={plan} className="venue-dialog" aria-label={mapLabel+" · "+venue.name}>
         <div className="venue-dialog-head">
           <h3>{venue.name}</h3>
-          <button aria-label={ar?"إغلاق":"Close"} onClick={()=>plan.current?.close()}><X size={20}/></button>
+          <button aria-label={ui(ar?"إغلاق":"Close")} onClick={()=>plan.current?.close()}><X size={20}/></button>
         </div>
         <img loading="lazy" alt={mapLabel+" · "+venue.name} src={venue.plan}/>
         <Link className="gold-button" href={venue.href} prefetch={false} onClick={()=>plan.current?.close()}>

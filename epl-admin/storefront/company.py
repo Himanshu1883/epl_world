@@ -39,7 +39,7 @@ def default_form(slug):
 @api_view(['GET'])
 @permission_classes([AllowAny])
 def company_content(request, slug):
-    page = SitePage.objects.filter(slug='tix-' + slug, page_type=SitePage.TYPE_CONTENT).first()
+    page = SitePage.objects.filter(slug='epl-company-' + slug, page_type=SitePage.TYPE_CONTENT).first()
     if page is not None:
         if not page.is_published:
             raise Http404
@@ -81,7 +81,7 @@ def company_content(request, slug):
             if translated:
                 html, language = translated, 'ar'
         body = BeautifulSoup(sanitize_blog_html(html), 'html.parser')
-        for link in body.select('a[href="/en/"], a[href="https://www.tixtransfer.com/en/"]'):
+        for link in body.select('a[href="/en/"], a[href="https://tickets.eplworld.com/en/"]'):
             link['href'] = '/en'
         if slug == 'sell-your-tickets':
             for text in body.find_all(string=lambda value: value and '1boxoffice' in value.casefold()):
@@ -141,8 +141,17 @@ def _build_epl_pages(lang):
                                     page_type=SitePage.TYPE_CONTENT).prefetch_related('sections')
     return Response({page.slug[len(prefix):]: {
         'title': page.title, 'description': page.seo_description,
+        'target':page.extra.get('target',''), 'image': page.seo_image_url, 'alias': page.extra.get('alias', ''),
+        'link': page.extra.get('link', ''), 'action': page.extra.get('action', ''),
         'sections': [{'key': s.key, 'heading': s.heading, 'body': s.body,
-                      'cta': s.cta_label, 'limit': (s.extra or {}).get('limit')}
+                      'cta': s.cta_label, 'href': s.cta_href, 'image': s.background_image_url, 'limit': (s.extra or {}).get('limit')}
                      for s in sorted(page.sections.all(), key=lambda s: (s.sort_order, s.pk))
                      if s.is_visible],
     } for page in pages})
+
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def interface_copy(request):
+    from cms.interface_copy import overrides
+    return Response(overrides())

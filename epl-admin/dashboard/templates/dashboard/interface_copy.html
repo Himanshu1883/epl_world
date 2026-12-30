@@ -1,0 +1,29 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Storefront labels · EPL World{% endblock %}
+{% block heading %}Storefront labels{% endblock %}
+{% block subtitle %}Edit English and Arabic together. Clear a field to restore the original. Keep placeholders such as {count} and {name}.{% endblock %}
+{% block content %}
+<div class="copy-desk">
+<form class="copy-search" method="get">
+<label>Page or feature<select name="group">{% for key,title,count in groups %}<option value="{{ key }}" {% if key == group %}selected{% endif %}>{{ title }} ({{ count }})</option>{% endfor %}</select></label>
+<label>Search all labels<input type="search" name="q" dir="auto" value="{{ query }}" placeholder="Search in English or Arabic"></label>
+<button type="submit" class="btn">Find labels</button>
+<a href="{% url 'dashboard:epl-pages' %}">Edit pages ↗</a>
+</form>
+{% for error in errors %}<p role="alert">{{ error }}</p>{% endfor %}
+<form method="post">{% csrf_token %}
+{% for row in rows %}
+{% ifchanged row.title %}<h2>{{ row.title }}</h2>{% endifchanged %}
+<div class="copy-pair">
+{% for f in row.fields %}
+<label><span>{% if f.lang == 'ar' %}العربية{% else %}English{% endif %}{% if f.edited %} · Edited{% endif %}{% if f.shared %} · Shared above{% endif %}</span>
+<textarea rows="2" lang="{{ f.lang }}" dir="{% if f.lang == 'ar' %}rtl{% else %}ltr{% endif %}" maxlength="2000" {% if f.shared %}readonly{% else %}name="{{ f.name }}"{% endif %} placeholder="{{ f.source }}">{{ f.value }}</textarea>
+{% if f.edited %}<small dir="auto">{{ f.source }}</small>{% endif %}
+</label>
+{% endfor %}
+</div>
+{% empty %}<p>No matching labels. Try a shorter phrase.</p>{% endfor %}
+{% if rows %}<div class="copy-actions"><strong>{{ rows|length }} label{{ rows|pluralize }}</strong><button class="btn" type="submit">Save changes</button></div>{% endif %}
+</form>
+</div>
+{% endblock %}

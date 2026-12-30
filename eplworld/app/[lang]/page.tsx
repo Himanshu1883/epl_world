@@ -1,3 +1,4 @@
+import { getCopy,useServerCopy } from "@/lib/copy-server";
 import { FanGuides } from "./home-extras";
 import MatchFinder from "./match-finder";
 import "../home.css";
@@ -8,7 +9,7 @@ import { competitionSlug } from "@/lib/catalog";
 import { clubsFor, competitionsFor, fixturesFor, catalogImage } from "@/lib/catalog-server";
 import { localizedPath, type Locale } from "@/lib/locale";
 import { pagesFor, type PageCopy } from "@/lib/pages";
-import { django } from "@/lib/django";
+import { publicRead } from "@/lib/django";
 import { ClubGrid, CompetitionGrid, FixtureExplorer } from "./catalog-components";
 import ClubCarousel from "./club-carousel";
 import { CountryFlag, TicketBoard } from "./home-catalog";
@@ -43,13 +44,14 @@ function CityScene({city}:{city:string}) {
 }
 
 function Destinations({lang,section,places}:{lang:Locale;section:PageCopy["sections"][number];places:Destination[]}) {
+  const ui=useServerCopy("homepage");
   const kind=section.key;
   const ar=lang==="ar";
   const displayDate=new Intl.DateTimeFormat(ar?"ar-AE":"en-GB",{day:"numeric",month:"short",timeZone:ar?"Asia/Dubai":"Europe/London"});
   const entries=places.slice(0,section.limit).map(place=>{
     const params=new URLSearchParams({...place.filters,exact:"1"});
-    const total=ar ? (place.count===1?"مباراة واحدة":place.count===2?"مباراتان":place.count+" "+(place.count%100>=3 && place.count%100<=10?"مباريات":"مباراة")) :
-      place.count+(place.count===1?" match":" matches");
+    const total=ui(ar ? (place.count===1?"مباراة واحدة":place.count===2?"مباراتان":place.count%100>=3 && place.count%100<=10?"{count} مباريات":"{count} مباراة") :
+      place.count===1?"{count} match":"{count} matches").replace("{count}",String(place.count));
     return {...place,total,href:localizedPath(lang,"/advance-search?"+params+"#matches")};
   });
   if (!entries.length) return null;
@@ -76,12 +78,14 @@ function Destinations({lang,section,places}:{lang:Locale;section:PageCopy["secti
 }
 
 export default async function Home({params}:Props) {
+  const ui = await getCopy("homepage");
   const {lang}=await params;
   const path=(value:string)=>localizedPath(lang,value);
-  const [pages,competitions,places]=await Promise.all([
+  const destinations=publicRead(`/api/public/destinations/${lang}/`,60)
+    .then(async res=>res.ok?await res.json() as Places:null).catch(()=>null);
+  const [pages,competitions]=await Promise.all([
     pagesFor(lang),
     competitionsFor(lang).catch(()=>null),
-    django(`/api/public/destinations/${lang}/`).then(async res=>res.ok?await res.json() as Places:null).catch(()=>null),
   ]);
   const home=pages.homepage;
   if(!home) notFound();
@@ -90,7 +94,8 @@ export default async function Home({params}:Props) {
   const scope=featured?{tournamentId:featured.tournament_id}:{footballOnly:true};
   const browsePath=path(featured?"/"+competitionSlug(featured):"/advance-search");
   const n=limit("fixtures");
-  const [clubs,initial]=await Promise.all([
+  const [places,clubs,initial]=await Promise.all([
+    destinations,
     limit("clubs")?clubsFor(lang,limit("clubs"),featured?.tournament_id).catch(()=>null):null,
     n?fixturesFor(lang,scope,{},n).catch(()=>null):null,
   ]);
@@ -108,7 +113,7 @@ export default async function Home({params}:Props) {
         case "spotlight":return null;
         case "clubs":return clubs?.data.length?<section key={key} className="shell home-clubs" id="clubs">
           <div className="section-heading"><h2>{s.heading}</h2>
-            <Link className="outline-button" href={path("/top-teams-tickets")}>{lang==="ar"?"كل الأندية":"All clubs"}<ArrowUpRight size={16}/></Link></div>
+            <Link className="outline-button" href={path("/top-teams-tickets")}>{ui(lang==="ar"?"كل الأندية":"All clubs")}<ArrowUpRight size={16}/></Link></div>
           <ClubCarousel lang={lang} heading={s.heading}><ClubGrid lang={lang} clubs={clubs.data}/></ClubCarousel>
         </section>:null;
         case "fixtures":
@@ -128,7 +133,7 @@ export default async function Home({params}:Props) {
         case "seller":return <aside key={key} className="shell seller-ticket" id="seller">
           <div className="seller-banner">
             <div className="seller-face">
-              <span className="seller-print" aria-hidden="true"><Ticket size={21}/> EPL WORLD</span>
+              <span className="seller-print" aria-hidden="true"><Ticket size={21}/> {ui(lang==="ar"?"إي بي إل وورلد":"EPL WORLD")}</span>
               <h2>{s.heading}</h2>
               <p>{s.body}</p>
             </div>

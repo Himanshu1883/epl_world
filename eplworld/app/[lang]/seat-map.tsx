@@ -1,4 +1,6 @@
 "use client";
+import { useCopy } from "@/lib/copy-client";
+import {eventRead} from "./event-link";
 import {useEffect,useState,useRef,useLayoutEffect} from "react";
 import {createElement} from "react";
 import {Minus,Plus,RotateCcw,Maximize2,Minimize2} from "lucide-react";
@@ -46,7 +48,7 @@ export function usePlan(id:string){
   const [plan,set]=useState<Plan|null>(null);
   useEffect(()=>{
     const controller=new AbortController();
-    fetch("/api/seat-map/"+encodeURIComponent(id),{signal:controller.signal})
+    eventRead("/api/seat-map/"+encodeURIComponent(id))
       .then(r=>r.json()).then(({image,svg,blocks})=>{
         if(!controller.signal.aborted)set({image,blocks,...geometry(svg)});
       }).catch(()=>{if(!controller.signal.aborted)set({image:"",blocks:[],viewBox:"",shapes:[]})});
@@ -94,6 +96,7 @@ export default function SeatMap({plan,lang,venue,active,available,choose,preview
   plan:Plan|null;lang:Locale;venue:string;active:string[];available:Set<string>;
   choose:(s:string)=>void;preview:(s:string|null)=>void;
 }){
+  const ui = useCopy("seat-map");
   const overlay=useRef<SVGSVGElement>(null);
   const [groups,setGroups]=useState(new Map<string,string>());
   useLayoutEffect(()=>{
@@ -113,14 +116,14 @@ export default function SeatMap({plan,lang,venue,active,available,choose,preview
   const drag=useRef<{x:number;y:number;moving:boolean}|null>(null);
   function setZoom(value:number){scale(value);move({x:0,y:0})}
   const ar=lang==="ar";
-  const colors=new Map(plan?.blocks.map(b=>[normalize(b.full_block_name),b.block_color]));
+  const colors=new Map(plan?.blocks?.map(b=>[normalize(b.full_block_name),b.block_color]));
   return <aside className={"seat-plan"+(full?" expanded":"")} onKeyDown={e=>{if(e.key==="Escape")expand(false)}}>
     <header>
       {plan?.image && <div dir="ltr">
-        <button aria-label={ar?"تصغير":"Zoom out"} disabled={zoom===1} onClick={()=>setZoom(zoom-.5)}><Minus/></button>
-        <button aria-label={ar?"إعادة ضبط":"Reset zoom"} onClick={()=>setZoom(1)}><RotateCcw/></button>
-        <button aria-label={ar?"تكبير":"Zoom in"} disabled={zoom===3} onClick={()=>setZoom(zoom+.5)}><Plus/></button>
-        <button aria-label={ar?"تبديل حجم المخطط":"Toggle full map"} onClick={()=>{setZoom(1);expand(!full)}}>{full?<Minimize2/>:<Maximize2/>}</button>
+        <button aria-label={ui(ar?"تصغير":"Zoom out")} disabled={zoom===1} onClick={()=>setZoom(zoom-.5)}><Minus/></button>
+        <button aria-label={ui(ar?"إعادة ضبط":"Reset zoom")} onClick={()=>setZoom(1)}><RotateCcw/></button>
+        <button aria-label={ui(ar?"تكبير":"Zoom in")} disabled={zoom===3} onClick={()=>setZoom(zoom+.5)}><Plus/></button>
+        <button aria-label={ui(ar?"تبديل حجم المخطط":"Toggle full map")} onClick={()=>{setZoom(1);expand(!full)}}>{full?<Minimize2/>:<Maximize2/>}</button>
       </div>}
     </header>
     <div className="map-scroll" dir="ltr" style={{touchAction:zoom>1?"none":"pan-y",cursor:zoom>1?"grab":"auto"}}
@@ -155,7 +158,7 @@ export default function SeatMap({plan,lang,venue,active,available,choose,preview
               "data-section":key,onMouseEnter:()=>preview(target),onMouseLeave:()=>preview(null),onClick:()=>live && choose(target)},<title>{section.replace(/[-_]/g," ")}</title>);
           })}
         </svg>}
-      </div>:<p>{(ar?"مخطط الملعب غير متاح":"Venue map unavailable")}</p>}
+      </div>:<p>{(ui(ar?"مخطط الملعب غير متاح":"Venue map unavailable"))}</p>}
     </div>
   </aside>;
 }

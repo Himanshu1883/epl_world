@@ -1,5 +1,5 @@
 {% extends 'dashboard/base.html' %}{% load static tz %}
-{% block title %}{{ workspace_heading }} · TixTransfer{% endblock %}
+{% block title %}{{ workspace_heading }} · EPL World{% endblock %}
 {% block heading %}{{ workspace_heading }}{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'dashboard/workspace.css' %}"><link rel="stylesheet" href="{% static 'dashboard/editorial-workspace.css' %}">{% endblock %}
 {% block workspace_topbar %}{% url 'dashboard:seo-manager' as page_search_url %}{% include 'dashboard/includes/workspace_topbar.html' with search_action=page_search_url search_placeholder='Find a website page…' %}{% endblock %}

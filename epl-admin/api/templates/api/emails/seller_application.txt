@@ -1,6 +1,6 @@
 {% if is_admin %}New seller application #{{ application.pk }}
 
-{{ application.first_name }} {{ application.last_name }} has applied to become a seller with TixTransfer.
+{{ application.first_name }} {{ application.last_name }} has applied to become a seller with EPL World.
 Type: {{ application.get_seller_type_display }}
 {% if application.company %}Company: {{ application.company }}
 {% endif %}Email: {{ application.email }}
@@ -8,21 +8,21 @@ Phone: {{ application.phone }}
 Location: {{ application.city }}, {{ application.country }}
 Submitted: {{ application.created_at|date:"Y-m-d H:i T" }}
 
-{% if admin_url %}Sign in to review the complete application: {{ admin_url }}{% else %}Sign in to the TixTransfer backend and open Seller applications → #{{ application.pk }} to review all details.{% endif %}
+{% if admin_url %}Sign in to review the complete application: {{ admin_url }}{% else %}Sign in to the EPL World backend and open Seller applications → #{{ application.pk }} to review all details.{% endif %}
 {% elif arabic %}مرحباً {{ application.first_name }}،
 
-شكراً لتقديم طلب الانضمام إلى TixTransfer كبائع. تم استلام طلبك وهو الآن قيد المراجعة.
+شكراً لتقديم طلب الانضمام إلى EPL World كبائع. تم استلام طلبك وهو الآن قيد المراجعة.
 سيراجع فريقنا المعلومات التي قدمتها ويتواصل معك عبر البريد الإلكتروني بشأن الخطوات التالية أو أي معلومات إضافية نحتاجها.
 لا يعني استلام الطلب الموافقة عليه أو تفعيل حساب بائع. لا حاجة لتقديم طلب آخر.
 
 مع أطيب التحيات،
-فريق TixTransfer
+فريق EPL World
 {% else %}Hi {{ application.first_name }},
 
-Thank you for applying to become a seller with TixTransfer. We have received your application and it is now awaiting review.
+Thank you for applying to become a seller with EPL World. We have received your application and it is now awaiting review.
 Our team will review the information you provided and contact you by email with the next steps or any additional details we need.
 This receipt does not confirm approval or activate a seller account. You do not need to submit another application.
 
 Thank you for your interest in joining our seller community.
-The TixTransfer team
+The EPL World team
 {% endif %}

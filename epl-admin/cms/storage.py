@@ -17,7 +17,7 @@ if S3Boto3Storage is None:
 else:
     class S3CmsMediaStorage(S3Boto3Storage):
         """
-        Objects under AWS_BUCKET_FOLDER (e.g. backend-uploads/tixtransfer).
+        Objects under AWS_BUCKET_FOLDER (e.g. backend-uploads/eplworld).
 
         No object ACLs — modern buckets use "Bucket owner enforced" and reject public-read ACL.
         Make objects readable via bucket policy on this prefix (see README / .env.example).

@@ -1,3 +1,4 @@
+import { useServerCopy, getCopy } from "@/lib/copy-server";
 import Link from "next/link";
 import { ArrowUpRight, CalendarDays, ChevronRight, MapPin, Shield, Trophy } from "lucide-react";
 import { competitionSlug, type Competition, type Fixture } from "@/lib/catalog";
@@ -37,15 +38,16 @@ export function TournamentBanner({ lang, title, description, competition, matche
   lang: Locale; title: string; description?: string; competition?: Competition;
   matches?: number; teams?: number; grounds?: number;
 }) {
+  const ui = useServerCopy("tournament-page");
   const ar = lang === "ar";
   const logo = catalogImage(competition?.tournament_image);
   return <header className="club-banner tournament-banner">
     <img className="cup-photo" src="/tournament-cup.webp" fetchPriority="high" alt=""/>
     <div className="shell">
-      <nav aria-label={ar ? "مسار الصفحة" : "Breadcrumb"}>
-        <Link href={localizedPath(lang)}>{ar ? "الرئيسية" : "Home"}</Link><ChevronRight/>
+      <nav aria-label={ui(ar ? "مسار الصفحة" : "Breadcrumb")}>
+        <Link href={localizedPath(lang)}>{ui(ar ? "الرئيسية" : "Home")}</Link><ChevronRight/>
         {competition && <>
-          <Link href={localizedPath(lang, "/tournament-tickets")}>{ar ? "البطولات" : "Tournaments"}</Link><ChevronRight/>
+          <Link href={localizedPath(lang, "/tournament-tickets")}>{ui(ar ? "البطولات" : "Tournaments")}</Link><ChevronRight/>
         </>}
         <bdi aria-current="page">{competition?.tournament_name || title}</bdi>
       </nav>
@@ -55,9 +57,9 @@ export function TournamentBanner({ lang, title, description, competition, matche
           <h1>{title}</h1>
           {description && <p>{description}</p>}
           {!!matches && <div className="club-meta">
-            <a href="#matches"><CalendarDays/>{matches} {ar ? "مباراة" : matches === 1 ? "match" : "matches"}</a>
-            {teams && teams > 2 ? <a href="#participants"><Shield/>{teams} {ar ? "فريقاً" : "teams"}</a> : null}
-            {!!grounds && <span><MapPin/>{grounds} {ar ? (grounds >= 3 && grounds <= 10 ? "ملاعب" : "ملعباً") : grounds === 1 ? "venue" : "venues"}</span>}
+            <a href="#matches"><CalendarDays/>{matches} {ui(ar ? "مباراة" : matches === 1 ? "match" : "matches")}</a>
+            {teams && teams > 2 ? <a href="#participants"><Shield/>{teams} {ui(ar ? "فريقاً" : "teams")}</a> : null}
+            {!!grounds && <span><MapPin/>{grounds} {ui(ar ? (grounds >= 3 && grounds <= 10 ? "ملاعب" : "ملعباً") : grounds === 1 ? "venue" : "venues")}</span>}
           </div>}
         </div>
       </div>
@@ -82,6 +84,7 @@ export function TournamentLinks({ entries, lang }: { entries: Competition[]; lan
 export default async function TournamentPage({ competition, lang, query }: {
   competition: Competition; lang: Locale; query: CatalogQuery;
 }) {
+  const ui = await getCopy("tournament-page");
   const ar = lang === "ar";
   const [schedule, directory] = await Promise.all([
     getSchedule(lang, { tournamentId: competition.tournament_id }).catch(() => null),
@@ -90,18 +93,18 @@ export default async function TournamentPage({ competition, lang, query }: {
   const fixtures = schedule ?? [];
   const { choices, teamCount, venueCount } = collectOptions(fixtures, lang);
   const others = directory?.data.filter(c => c.tournament_id !== competition.tournament_id);
-  const title = ar ? "تذاكر " + competition.tournament_name : competition.tournament_name + " tickets";
+  const title = ui(ar?"تذاكر {name}":"{name} tickets").replace("{name}",()=>competition.tournament_name);
   return <div className="club-page tournament-page">
     <TournamentBanner lang={lang} title={title} competition={competition} matches={fixtures.length} teams={teamCount} grounds={venueCount}/>
     <div className="shell club-content">
-      <FixtureSchedule key={competition.tournament_id + lang + JSON.stringify(query)} games={scheduleRows(fixtures, lang)}
+      <FixtureSchedule key={competition.tournament_id + lang + JSON.stringify(query)} games={scheduleRows(fixtures,lang,ui)}
         error={!schedule} lang={lang} query={query} tournament={choices}/>
     </div>
     {!!others?.length && <section className="shell club-others">
       <div className="section-heading">
-        <h2>{ar ? "بطولات أخرى" : "Explore more tournaments"}</h2>
+        <h2>{ui(ar ? "بطولات أخرى" : "Explore more tournaments")}</h2>
         <Link href={localizedPath(lang, "/tournament-tickets")} className="outline-button">
-          {ar ? "كل البطولات" : "All tournaments"}<ArrowUpRight size={16}/>
+          {ui(ar ? "كل البطولات" : "All tournaments")}<ArrowUpRight size={16}/>
         </Link>
       </div>
       <TournamentLinks entries={others} lang={lang}/>

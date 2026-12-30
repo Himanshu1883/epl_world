@@ -1,5 +1,5 @@
 [Unit]
-Description=TixTransfer: book paid orders, retry SeatsBrokers webhooks and emails (retry job)
+Description=EPL World: book paid orders, retry SeatsBrokers webhooks and emails (retry job)
 After=network.target
 
 [Service]
@@ -8,8 +8,8 @@ Type=oneshot
 # No EnvironmentFile is needed: config/settings.py loads .env from the admin folder itself.
 User=ubuntu
 Group=ubuntu
-WorkingDirectory=/var/www/html/tixtransfer-admin
-ExecStart=/var/www/html/tixtransfer-admin/.venv/bin/python manage.py process_bookings
+WorkingDirectory=/var/www/html/epl-admin
+ExecStart=/var/www/html/epl-admin/.venv/bin/python manage.py process_bookings
 Environment="CATALOG_SYNC_AUTOSTART=0"
 UMask=0077
 TimeoutStartSec=30min

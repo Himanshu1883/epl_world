@@ -23,7 +23,7 @@ def arabic_home_copy():
 
 
 def translations(warn=None):
-    source = Path(__file__).resolve().parents[1] / 'cms/locale_data/ar/tixtransfer-home.txt'
+    source = Path(__file__).resolve().parents[1] / 'cms/locale_data/ar/eplworld-home.txt'
     return parse_translations(source.read_text(encoding='utf-8').splitlines(), warn)
 
 

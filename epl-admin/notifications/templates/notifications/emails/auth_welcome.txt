@@ -1,8 +1,8 @@
 Hi {{ display_name }},
 
-Thank you for registering with TixTransfer. Your email is verified and your account is ready.
+Thank you for registering with EPL World. Your email is verified and your account is ready.
 
 You can now sign in to track orders, save favourites, and buy tickets with confidence.
 
 Welcome aboard,
-Team TixTransfer
+Team EPL World

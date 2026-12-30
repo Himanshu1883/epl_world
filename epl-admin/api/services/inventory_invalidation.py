@@ -9,5 +9,5 @@ def invalidate_event_inventory(event_id):
         from cms.derived_cache import invalidate_event_derivatives
         invalidate_event_derivatives(event_id)
         key = f'event:inventory:v1:{event_id}'
-        cache.delete_many([key, f'event:inventory-db:v1:{event_id}', key + ':supplier-rows', f'event:inventory-summary:v1:{event_id}'])
+        cache.delete_many([key, f'event:inventory-db:v1:{event_id}', key + ':supplier-rows', key + ':estimate-current', f'event:inventory-summary:v1:{event_id}'])
     transaction.on_commit(clear)

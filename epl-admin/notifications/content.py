@@ -74,17 +74,10 @@ def render_string(source: str, context: dict, *, autoescape: bool = True) -> str
     return compile_template(source).render(context)
 
 
-def _asset_url(name: str) -> str:
-    """Public S3 assets are available to email clients and admin previews."""
-    return {'instagram.png': 'https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/instagram-53037df2.webp', 'logo.png': settings.EMAIL_LOGO_URL, 'facebook.png': 'https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/facebook-1556fb27.webp'}[name]
-
-
 def base_context() -> dict:
     return {
         'site_url': settings.FRONTEND_URL,
-        'logo_url': _asset_url('logo.png'),
-        'facebook_icon_url': _asset_url('facebook.png'),
-        'instagram_icon_url': _asset_url('instagram.png'),
+        'logo_url': settings.EMAIL_LOGO_URL,
         # Empty settings leave the address / icon out of the email.
         'support_email': settings.SUPPORT_EMAIL,
         'facebook_url': settings.SOCIAL_FACEBOOK_URL,

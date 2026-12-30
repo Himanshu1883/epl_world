@@ -1,4 +1,4 @@
-Thank you for listing your tickets with TixTransfer.
+Thank you for listing your tickets with EPL World.
 
 Listing: {{ listing.public_ref }}
 Event: {{ event }}
@@ -6,5 +6,5 @@ Tickets: {{ listing.quantity }} x {{ seat }} at {{ listing.price|money:listing.c
 
 Your listing is now in review. We'll email you as soon as it's live (usually within one working day). You can follow it in My Account → My Listings.
 
-TixTransfer
+EPL World
 {{ site_url }}

@@ -314,7 +314,7 @@ def homepage_sections(request):
                 page = ensure_section('hero').page
                 type(page).objects.select_for_update().get(pk=page.pk)
                 key = 'custom-' + uuid.uuid4().hex[:12]
-                PageSection.objects.create(page=page,key='tt-'+key,heading=title,sort_order=160,extra={'mode':'manual'})
+                PageSection.objects.create(page=page,key='epl-'+key,heading=title,sort_order=160,extra={'mode':'manual'})
             messages.success(request,'Section created. Add your cards below.')
             return redirect(reverse('dashboard:storefront-homepage')+'?section='+key)
         return redirect('dashboard:storefront-homepage')

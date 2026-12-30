@@ -1,6 +1,6 @@
 {% extends 'dashboard/base.html' %}{% load static %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'dashboard/workspace.css' %}"><link rel="stylesheet" href="{% static 'dashboard/editorial-workspace.css' %}">{% endblock %}
-{% block title %}Contact enquiries · TixTransfer{% endblock %}
+{% block title %}Contact enquiries · EPL World{% endblock %}
 {% block content %}<div class="ep-workspace"><header class="ws-heading"><div><h1>Contact enquiries</h1><p>Messages sent from the Contact us form. Reply to the customer by email.</p></div></header>
 <div class="ep-stat-grid"><div class="ep-stat"><span>Total enquiries</span><strong>{{ page_obj.paginator.count }}</strong></div></div>
 <section class="seo-card"><form method="get"><label>Search<input type="search" name="q" value="{{ search }}" placeholder="Name, email, phone, message or ID"></label><button class="seo-button">Filter</button><a href="{% url 'dashboard:contact-enquiries' %}">Clear</a></form>

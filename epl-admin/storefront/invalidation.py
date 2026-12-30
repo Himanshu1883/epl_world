@@ -35,8 +35,8 @@ def deliver_pending():
         signature = hmac.new(secret.encode(), timestamp.encode() + b'.' + body, hashlib.sha256).hexdigest()
         try:
             response = requests.post(url, data=body, headers={
-                'Content-Type': 'application/json', 'X-Tix-Timestamp': timestamp,
-                'X-Tix-Signature': signature, 'User-Agent': 'Tixtransfer-Worker/1.0'},
+                'Content-Type': 'application/json', 'X-EPL-Timestamp': timestamp,
+                'X-EPL-Signature': signature, 'User-Agent': 'EPLWorld-Worker/1.0'},
                 timeout=(1, 3), allow_redirects=False)
             if response.status_code != 200:
                 raise RuntimeError('Webhook rejected')

@@ -124,6 +124,35 @@ def _manual_inventory(event_id):
     return data
 
 
+def recent_ticket(event_id, ticket_id):
+    """A pending estimate only. Never use the ten-minute browsing fallback for a hold."""
+    key = f'event:inventory:v1:{event_id}'
+    data = cache.get(key)
+    if data is not None:
+        if not data.get('customer_listings_included'):
+            return None
+        rows = data['tickets']
+    else:
+        if not cache.get(key + ':estimate-current'):
+            return None
+        rows = cache.get(key + ':supplier-rows')
+        if not rows:
+            return None
+        rows = _without_own_copies(event_id, rows) or []
+    return next((row for row in rows if str(row.get('ticket_id')) == ticket_id), None)
+
+
+def checkout_inventory(event_id):
+    """Join the refresh already started by the event page instead of calling the supplier twice."""
+    try:
+        return get_event_inventory(event_id)
+    except InventoryRefreshing:
+        data = _wait_for_running_check(f'event:inventory:v1:{event_id}', REQUEST_BUDGET_SECONDS)
+        if data is None:
+            raise
+        return data
+
+
 def get_display_inventory(event_id):
     """The browsing (event page) listing. After the 15 s live cache expires, the last successful
     SeatsBrokers rows (kept DISPLAY_TTL) are shown with *live* customer listings, so seller holds,
@@ -232,6 +261,8 @@ def get_event_inventory(event_id, budget=REQUEST_BUDGET_SECONDS):
         # Raw supplier rows for get_display_inventory: re-filtered and merged with live customer
         # listings each time they are shown.
         cache.set(key + ':supplier-rows', all_supplier_rows, DISPLAY_TTL)
+        if complete:
+            cache.set(key + ':estimate-current', True, 60)
         cache.set(key, data, TTL)
         cache.set(_summary_key(event_id), _summary(data), SUMMARY_KEEP_SECONDS)
         return data

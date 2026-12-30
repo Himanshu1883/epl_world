@@ -1,3 +1,4 @@
+import { getCopy } from "@/lib/copy-server";
 import {Editorial} from "../editorial";
 import Link from "next/link";
 import { cookies } from "next/headers";
@@ -8,8 +9,9 @@ import { localize, localizedPath, type Locale } from "@/lib/locale";
 import { renewCustomerSession, signOutCustomer } from "../customer-actions";
 
 export default async function MyAccount({ params }: { params: Promise<{ lang: Locale }> }) {
+  const ui = await getCopy("my-account");
   const { lang } = await params;
-  const t = (ar: string, en: string) => localize(lang, ar, en);
+  const t = (ar: string, en: string) => ui(localize(lang, ar, en));
   const jar = await cookies();
   const token = jar.get("eplworld_access")?.value;
   const refresh = jar.get("eplworld_refresh")?.value;

@@ -1,8 +1,8 @@
 {
   "slug": "blog",
   "title": "Blog",
-  "seo_title": "Blog | Latest Ticketing Updates & Event Insights | TixTransfer",
-  "seo_description": "Read the TixTransfer Blog for football stories, stadium guides, transfer updates, ticketing tips and event insights and deals from our marketplace.",
+  "seo_title": "Blog | Latest Ticketing Updates & Event Insights | EPL World",
+  "seo_description": "Read the EPL World Blog for football stories, stadium guides, transfer updates, ticketing tips and event insights and deals from our marketplace.",
   "extra": {
     "source_url": "https://www.1boxoffice.com/en/blog",
     "scraped_at": "2026-10-07",
@@ -17,7 +17,7 @@
     {
       "key": "hero",
       "heading": "Football tickets, stadiums and matchdays, explained properly",
-      "body": "Read the TixTransfer Blog for football stories, stadium guides, transfer updates, ticketing tips and event insights and deals from our marketplace.",
+      "body": "Read the EPL World Blog for football stories, stadium guides, transfer updates, ticketing tips and event insights and deals from our marketplace.",
       "extra": { "source": "cms", "show_search": true },
       "items": [],
       "sort_order": 10

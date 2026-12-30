@@ -1,5 +1,6 @@
 "use server";
 
+import { getCopy } from "@/lib/copy-server";
 import { formsOpen } from "@/lib/pages";
 import { django } from "@/lib/django";
 import { localize, type Locale } from "@/lib/locale";
@@ -15,8 +16,9 @@ const route = {
 };
 
 export async function submitPublicForm(kind: FormKind, locale: Locale, _: FormState, data: FormData): Promise<FormState> {
+  const ui = await getCopy("public-actions");
   const lang = locale === "ar" ? "ar" : "en";
-  const t = (ar: string, en: string) => localize(lang, ar, en);
+  const t = (ar: string, en: string) => ui(localize(lang, ar, en));
   if (!Object.hasOwn(route, kind)) return { message: t("الطلب غير متاح.", "Request unavailable.") };
 
   if (kind === "contact" && !(await formsOpen(lang))) {

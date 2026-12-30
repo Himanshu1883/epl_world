@@ -9,7 +9,7 @@ if [[ -n "$(git config --get core.hooksPath || true)" ]]; then
 fi
 hook_dir="$(git rev-parse --git-path hooks)"
 hook_file="$hook_dir/post-merge"
-marker='# tixtransfer-managed-release-hook-v1'
+marker='# eplworld-managed-release-hook-v1'
 if [[ -e "$hook_file" ]] && ! grep -Fxq "$marker" "$hook_file"; then
   echo 'An existing post-merge hook was preserved. Integrate deploy/release.sh into that hook before enabling automatic releases.' >&2
   exit 1
@@ -19,10 +19,10 @@ temp_hook="$(mktemp "$hook_dir/.post-merge.XXXXXX")"
 trap 'rm -f "$temp_hook"' EXIT
 cat > "$temp_hook" <<'HOOK'
 #!/usr/bin/env bash
-# tixtransfer-managed-release-hook-v1
+# eplworld-managed-release-hook-v1
 set -euo pipefail
 # Emergency escape hatch for a code-only pull.
-[[ "${TIXTRANSFER_SKIP_RELEASE:-0}" == 1 ]] && exit 0
+[[ "${EPLWORLD_SKIP_RELEASE:-0}" == 1 ]] && exit 0
 repo_dir="$(git rev-parse --show-toplevel)"
 echo 'New backend changes pulled. Running the release steps...'
 if ! bash "$repo_dir/deploy/release.sh"; then

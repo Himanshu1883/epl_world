@@ -1,30 +1,34 @@
+import {ticketTerm} from "@/lib/interface-copy";
+import { getCopy } from "@/lib/copy-server";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { Ticket, CalendarDays, MapPin, ArrowLeft, ArrowRight, Info, RefreshCw } from "lucide-react";
 import { django } from "@/lib/django";
 import { fixtureName, fixturePath, matchDate, venueLine, type Fixture } from "@/lib/catalog";
-import { catalogImage, readCatalogItem } from "@/lib/catalog-server";
+import { catalogImage, readCatalogItem, recentEventById } from "@/lib/catalog-server";
 import { localize, type Locale } from "@/lib/locale";
 import PublicForm from "../public-form";
 import "./checkout.css";
 
 type Props={params:Promise<{lang:Locale}>};
 export async function generateMetadata({params}:Props){
-  return {title:localize((await params).lang,"إتمام الطلب","Checkout"),robots:{index:false}};
+  const ui = await getCopy("checkout");
+  return {title:ui(localize((await params).lang,"إتمام الطلب","Checkout")),robots:{index:false}};
 }
 
 async function loadCart(){
   const cookie=(await cookies()).get("epl-cart")?.value;
   if(!cookie || !/^[a-f0-9-]{36}\..+/i.test(cookie))return null;
-  const response=await django("/api/cart/"+cookie.slice(0,36)+"/",{headers:{"X-Cart-Token":cookie.slice(37)}});
+  const response=await django("/api/cart/"+cookie.slice(0,36)+"/?view=request",{headers:{"X-Cart-Token":cookie.slice(37)}});
   if(response.status===404)return null;
   if(!response.ok)throw Error("Cart unavailable");
   return (await response.json()).data;
 }
 
 export default async function Checkout({params}:Props){
+  const ui = await getCopy("checkout");
   const {lang}=await params;
-  const t=(ar:string,en:string)=>localize(lang,ar,en);
+  const t=(ar:string,en:string)=>ui(localize(lang,ar,en));
   const cart=await loadCart().catch(()=>undefined);
   if(cart?.status!=="pending"){
     const retry=cart===undefined;
@@ -36,19 +40,14 @@ export default async function Checkout({params}:Props){
     </div>;
   }
   const {ticket,quantity,price_details:prices}=cart;
-  const f:Fixture=await readCatalogItem<Fixture>("events",cart.event.event_id,lang).catch(()=>null) || cart.event;
-  const name=fixtureName(f,lang), date=matchDate(f,lang).full, venue=venueLine(f,lang);
+  const f:Fixture=recentEventById(lang,cart.event.event_id) || await readCatalogItem<Fixture>("events",cart.event.event_id,lang).catch(()=>null) || cart.event;
+  const name=fixtureName(f,lang,ui), date=matchDate(f,lang,ui).full, venue=venueLine(f,lang);
   const cost=prices.without_booking_protect;
   const format=new Intl.NumberFormat(lang==="ar"?"ar-AE":"en-GB",{style:"currency",currency:cart.currency});
   const seat=[ticket.category,ticket.block,ticket.row && t("الصف ","Row ")+ticket.row,ticket.ticket_type].filter(Boolean).join(" · ");
   const fixed={event_id:f.event_id,event_name:name,event_date:date,venue,message:[seat,ticket.ticket_id,cart.cart_id].join(" · ")};
   const logos=[catalogImage(f.team_image_a),catalogImage(f.team_image_b)].filter((src):src is string=>!!src);
-  const translations:Record<string,string>={
-    "e-ticket":"تذكرة إلكترونية","mobile ticket":"تذكرة جوّال","external transfer":"تحويل عبر منصة خارجية",
-    "paper ticket":"تذكرة ورقية","mobile transfer":"تحويل إلى الجوّال",
-    "all tickets seated together":"جميع المقاعد متجاورة","not seated together":"مقاعد متفرقة"
-  };
-  const label=(text:string)=>lang==="ar"?translations[text.trim().toLowerCase()]||text:text;
+  const label=(value:string)=>ticketTerm(value,lang,ui);
   const location=[ticket.block && t("القسم ","Block ")+ticket.block,ticket.row && t("الصف ","Row ")+ticket.row].filter(Boolean).join(" · ");
   const fees=[
     [t("الضرائب والرسوم","Taxes and fees"),Number(cost.tax_fees)],

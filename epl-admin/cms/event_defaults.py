@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import re
 
+from django.conf import settings
 from django.core.cache import cache
 
 from cms.models import EventDefaultImage
@@ -12,7 +13,7 @@ from cms.models import EventDefaultImage
 logger = logging.getLogger(__name__)
 
 CACHE_KEY = 'event-default-image-urls'
-DEFAULT_IMAGE_URLS = {'football': 'https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/football-1518b070.webp', 'music': 'https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/music-5c11c5f6.webp'}
+DEFAULT_IMAGE_URLS = {'football': f'{settings.FRONTEND_URL}/stand-roar.webp', 'music': f'{settings.FRONTEND_URL}/matchnight.webp'}
 
 DEFAULTS = {
     'football': {

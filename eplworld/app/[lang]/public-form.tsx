@@ -1,5 +1,6 @@
 "use client";
 
+import { useCopy } from "@/lib/copy-client";
 import { ArrowRight, CircleCheck, LoaderCircle } from "lucide-react";
 import { useActionState, useState } from "react";
 import { localize, type Locale } from "@/lib/locale";
@@ -15,7 +16,8 @@ const orderStatuses: Record<string, [string, string]> = {
 export default function PublicForm({ kind, lang, fixed, terms, quantity=2, notes="", labels={} }: { quantity?:number;notes?:string; labels?:Record<string,string>;
   kind: "track" | "ticket" | "contact"; lang: Locale; fixed?: Record<string, string>; terms?: string;
 }) {
-  const t = (ar: string, en: string) => labels[en] || localize(lang, ar, en);
+  const ui = useCopy("public-form");
+  const t = (ar: string, en: string) => ui(localize(lang, ar, en), labels[en]);
   const [state, submit, busy] = useActionState(submitPublicForm.bind(null, kind, lang), { message: "" });
   const checkout=Boolean(fixed?.message);
   const [contact,setContact]=useState({full_name:"",email:"",phone:""});

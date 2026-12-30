@@ -23,7 +23,7 @@ class Command(BaseCommand):
     help = 'Preview a tournament editorial import. Use --apply to write; existing imported articles are preserved unless --overwrite is supplied.'
 
     def add_arguments(self, parser):
-        parser.add_argument('--file', type=Path, default=Path(__file__).resolve().parents[2] / 'content/tixtransfer_tournaments.json')
+        parser.add_argument('--file', type=Path, default=Path(__file__).resolve().parents[2] / 'content/eplworld_tournaments.json')
         parser.add_argument('--apply', action='store_true')
         parser.add_argument('--overwrite', action='store_true')
         parser.add_argument('--slug', action='append', help='Import only this source slug (repeatable).')

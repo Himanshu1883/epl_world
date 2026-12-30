@@ -63,9 +63,9 @@ class StripeAccount:
 
 # Our booking's id on every PaymentIntent we create. Ours alone: the Stripe accounts are shared with
 # 1Boxoffice's systems, whose webhooks read booking_id (old storefront) and v3_booking_id (v3 API).
-BOOKING_ID_KEY = 'tixtransfer_booking_id'
+BOOKING_ID_KEY = 'eplworld_booking_id'
 
-# Every Stripe account checkout can use (settings.STRIPE_ACCOUNTS). AED is the TixTransfer AED account.
+# Every Stripe account checkout can use (settings.STRIPE_ACCOUNTS). AED is the EPL World AED account.
 STRIPE_ACCOUNT_NAMES = ('default', 'gbp', 'eur', 'aed')
 
 
@@ -114,7 +114,7 @@ def to_minor_units(amount: Decimal, currency: str) -> int:
 
 
 def _new_booking_no() -> str:
-    return 'TT-' + ''.join(secrets.choice(_BOOKING_NO_ALPHABET) for _ in range(6))
+    return 'EPL-' + ''.join(secrets.choice(_BOOKING_NO_ALPHABET) for _ in range(6))
 
 
 def _refund_protection_offer(cart: Cart) -> dict | None:

@@ -9,14 +9,14 @@ python_bin="$repo_dir/.venv/bin/python"
 # Reject ambiguous systemd paths instead of writing a broken unit.
 [[ "$repo_dir" =~ ^[a-zA-Z0-9_./-]+$ ]] || { echo 'Repository path contains unsupported systemd characters.' >&2; exit 1; }
 unit_dir="$(mktemp -d)"
-unit_file="$unit_dir/tixtransfer-storefront.service"
+unit_file="$unit_dir/eplworld-storefront.service"
 trap 'rm -rf "$unit_dir"' EXIT
 "$python_bin" - "$repo_dir" "$service_user" "$service_group" > "$unit_file" <<'PY'
 import pathlib
 import sys
 root, user, group = sys.argv[1:]
-unit = pathlib.Path(root, 'deploy/systemd/tixtransfer-storefront.service').read_text()
-unit = unit.replace('/var/www/html/tixtransfer-admin', root)
+unit = pathlib.Path(root, 'deploy/systemd/eplworld-storefront.service').read_text()
+unit = unit.replace('/var/www/html/epl-admin', root)
 unit = unit.replace('User=ubuntu', f'User={user}').replace('Group=ubuntu', f'Group={group}')
 print(unit, end='')
 PY
@@ -34,9 +34,9 @@ if [[ "$EUID" != 0 ]]; then
   privilege=(sudo)
 fi
 "${privilege[@]}" systemd-analyze verify "$unit_file"
-"${privilege[@]}" install -m 644 "$unit_file" /etc/systemd/system/tixtransfer-storefront.service
+"${privilege[@]}" install -m 644 "$unit_file" /etc/systemd/system/eplworld-storefront.service
 "${privilege[@]}" systemctl daemon-reload
-"${privilege[@]}" systemctl enable tixtransfer-storefront.service
-"${privilege[@]}" systemctl restart tixtransfer-storefront.service
-"${privilege[@]}" systemctl is-active --quiet tixtransfer-storefront.service
+"${privilege[@]}" systemctl enable eplworld-storefront.service
+"${privilege[@]}" systemctl restart eplworld-storefront.service
+"${privilege[@]}" systemctl is-active --quiet eplworld-storefront.service
 echo 'Storefront worker enabled and running. It will restart after failures and server reboots.'

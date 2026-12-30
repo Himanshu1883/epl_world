@@ -1,5 +1,5 @@
 {% extends 'dashboard/base.html' %}{% load static %}
-{% block title %}Audit record | TixTransfer{% endblock %}
+{% block title %}Audit record | EPL World{% endblock %}
 {% block heading %}Audit record{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'dashboard/workspace.css' %}"><link rel="stylesheet" href="{% static 'dashboard/editorial-workspace.css' %}"><style>.audit-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:24px}.audit-summary dt{font-size:11px;color:#64748b;margin-bottom:6px}.audit-summary dd{margin:0;overflow-wrap:anywhere}.audit-diff{padding:20px 24px;border-top:1px solid #e2e7ef}.audit-diff pre{max-height:440px;overflow:auto}.audit-diff .ep-diff>div:last-child pre{background:#edf9f2}.audit-note{white-space:pre-wrap;overflow-wrap:anywhere}</style>{% endblock %}
 {% block content %}<div class="ep-workspace"><div class="ws-heading-actions"><a class="ws-button" href="{% url 'dashboard:audit-logs' %}">All audit logs</a>{% if destination %}<a class="ws-button" href="{{ destination }}">Open related record</a>{% endif %}</div>

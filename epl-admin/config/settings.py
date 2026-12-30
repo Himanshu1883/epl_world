@@ -75,13 +75,13 @@ STRIPE_ACCOUNTS = {
     # STRIPE_WEBHOOK[_GBP|_EUR|_AED] (no _SECRET) are accepted too — some server .env files use that spelling.
     'gbp': _stripe_account(('STRIPE_SECRET_GBP',), ('STRIPE_KEY_GBP',), ('STRIPE_WEBHOOK_SECRET_GBP', 'STRIPE_WEBHOOK_GBP')),
     'eur': _stripe_account(('STRIPE_SECRET_EUR',), ('STRIPE_KEY_EUR',), ('STRIPE_WEBHOOK_SECRET_EUR', 'STRIPE_WEBHOOK_EUR')),
-    # AED events pay into the TixTransfer AED account. Until STRIPE_SECRET_AED is set they keep
+    # AED events pay into the EPL World AED account. Until STRIPE_SECRET_AED is set they keep
     # using the default account (as before).
     'aed': _stripe_account(('STRIPE_SECRET_AED',), ('STRIPE_KEY_AED',), ('STRIPE_WEBHOOK_SECRET_AED', 'STRIPE_WEBHOOK_AED')),
 }
 # Tags our PaymentIntents (metadata.source). The Stripe accounts are shared with the old storefront,
 # so its webhooks see our payments too (and ours see theirs): each side acts only on its own.
-STRIPE_PAYMENT_SOURCE = os.environ.get('STRIPE_PAYMENT_SOURCE', '').strip() or 'tixtransfer'
+STRIPE_PAYMENT_SOURCE = os.environ.get('STRIPE_PAYMENT_SOURCE', '').strip() or 'eplworld'
 
 # Refund protection at checkout (shown as XCover): Booking Protect InsuranceHub, as on the old
 # storefront. Offered only when both ids are set. BOOKING_PROTECT_ENVIRONMENT=PRODUCTION is live;
@@ -151,7 +151,7 @@ ONEBOX_DOMAIN_KEY = os.environ.get('ONEBOX_DOMAIN_KEY', '').strip()
 # payment step are refused before anything is sent. Turn on only where real orders are intended (live).
 ONEBOX_ORDERS_ENABLED = _env_bool('ONEBOX_ORDERS_ENABLED', default=False)
 # metadata.source on the 1Boxoffice PaymentIntent (the old storefront sent its store name).
-ONEBOX_PAYMENT_SOURCE = os.environ.get('ONEBOX_PAYMENT_SOURCE', '').strip() or 'tixtransfer'
+ONEBOX_PAYMENT_SOURCE = os.environ.get('ONEBOX_PAYMENT_SOURCE', '').strip() or 'eplworld'
 # Fulfilment webhooks carry the ticket PDFs base64-encoded in the body.
 SEATSBROKERS_WEBHOOK_MAX_BYTES = int(os.environ.get('SEATSBROKERS_WEBHOOK_MAX_BYTES', str(50 * 1024 * 1024)))
 # Ticket files from fulfilment are private and served only through signed links / the admin.
@@ -277,6 +277,13 @@ if not _redis_url and os.environ.get('REDIS_HOST', '').strip():
         f'{_redis_scheme}://{_redis_auth}{os.environ["REDIS_HOST"].strip()}:'
         f'{int(os.environ.get("REDIS_PORT", "6379"))}/{int(os.environ.get("REDIS_DB", "0"))}'
     )
+_cache_prefix = os.getenv('REDIS_PREFIX', '').strip() or ('eplworld:dev' if DEBUG else 'eplworld:prod')
+_redis_options = {
+    'socket_connect_timeout': float(os.environ.get('REDIS_CONNECT_TIMEOUT', '0.5')),
+    'socket_timeout': float(os.environ.get('REDIS_SOCKET_TIMEOUT', '1.0')),
+    'max_connections': int(os.environ.get('REDIS_MAX_CONNECTIONS', '50')),
+    'health_check_interval': int(os.environ.get('REDIS_HEALTH_CHECK_INTERVAL', '30')),
+}
 if _redis_url:
     from redis.backoff import NoBackoff
     from redis.retry import Retry
@@ -284,14 +291,11 @@ if _redis_url:
         'default': {
             'BACKEND': 'config.cache_backend.ObservableRedisCache',
             'LOCATION': _redis_url,
-            'KEY_PREFIX': os.environ.get('REDIS_PREFIX') or 'tixtransfer_',
+            'KEY_PREFIX': _cache_prefix,
             'OPTIONS': {
-                'socket_connect_timeout': float(os.environ.get('REDIS_CONNECT_TIMEOUT', '0.5')),
-                'socket_timeout': float(os.environ.get('REDIS_SOCKET_TIMEOUT', '1.0')),
+                **_redis_options,
                 'retry': Retry(NoBackoff(), 1),
                 'retry_on_timeout': True,
-                'max_connections': int(os.environ.get('REDIS_MAX_CONNECTIONS', '50')),
-                'health_check_interval': int(os.environ.get('REDIS_HEALTH_CHECK_INTERVAL', '30')),
             },
         },
     }
@@ -299,7 +303,7 @@ else:
     CACHES = {
         'default': {
             'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
-            'LOCATION': 'tixtransfer-default',
+            'LOCATION': 'eplworld-default',
         },
     }
 
@@ -384,7 +388,7 @@ PUBLIC_API_BASE_URL = os.environ.get('PUBLIC_API_BASE_URL', '').strip()
 
 AWS_STORAGE_BUCKET_NAME = os.environ.get('AWS_STORAGE_BUCKET_NAME', os.environ.get('AWS_BUCKET_NAME', '')).strip()
 AWS_S3_REGION_NAME = os.environ.get('AWS_S3_REGION_NAME', os.environ.get('AWS_REGION', 'eu-west-2')).strip()
-AWS_BUCKET_FOLDER = os.environ.get('AWS_BUCKET_FOLDER', 'backend-uploads/tixtransfer').strip().strip('/')
+AWS_BUCKET_FOLDER = os.environ.get('AWS_BUCKET_FOLDER', 'backend-uploads/eplworld').strip().strip('/')
 AWS_ACCESS_KEY_ID = os.environ.get('AWS_ACCESS_KEY_ID', '').strip()
 AWS_SECRET_ACCESS_KEY = os.environ.get('AWS_SECRET_ACCESS_KEY', '').strip()
 
@@ -631,10 +635,7 @@ FRONTEND_URL = os.environ.get('FRONTEND_URL', 'http://127.0.0.1:3330').rstrip('/
 
 # Branding in customer emails (notifications/templates/notifications/emails/layout.html). An empty
 # support address or social link is left out of the email.
-EMAIL_LOGO_URL = os.environ.get(
-    'EMAIL_LOGO_URL',
-    'https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/tixtransfer-9668b4fd.webp',
-).strip()
+EMAIL_LOGO_URL = os.environ.get('EMAIL_LOGO_URL', '').strip() or f'{FRONTEND_URL}/eplworld-logo.png'
 SUPPORT_EMAIL = os.environ.get('SUPPORT_EMAIL', '').strip()
 SOCIAL_FACEBOOK_URL = os.environ.get('SOCIAL_FACEBOOK_URL', '').strip()
 SOCIAL_INSTAGRAM_URL = os.environ.get('SOCIAL_INSTAGRAM_URL', '').strip()
@@ -661,7 +662,7 @@ EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
 EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'True') == 'True'
 _default_from_address = os.environ.get('DEFAULT_FROM_EMAIL', 'noreply@localhost').strip()
-_default_from_name = os.environ.get('DEFAULT_FROM_NAME', 'Tixtransfer').strip()
+_default_from_name = os.environ.get('DEFAULT_FROM_NAME', 'EPL World').strip()
 if _default_from_name:
     DEFAULT_FROM_EMAIL = f'{_default_from_name} <{_default_from_address}>'
 else:
@@ -705,7 +706,7 @@ GSC_CLIENT_SECRET = os.getenv('GSC_CLIENT_SECRET', '')
 GSC_REFRESH_TOKEN = os.getenv('GSC_REFRESH_TOKEN', '')
 
 # Seller receipts use the existing SMTP backend and test-recipient safeguard.
-SELLER_APPLICATION_FROM_EMAIL = os.environ.get('SELLER_APPLICATION_FROM_EMAIL', 'Tixtransfer <noreply@localhost>')
+SELLER_APPLICATION_FROM_EMAIL = os.environ.get('SELLER_APPLICATION_FROM_EMAIL', 'EPL World <noreply@localhost>')
 SELLER_APPLICATION_ADMIN_EMAIL = os.environ.get('SELLER_APPLICATION_ADMIN_EMAIL', 'admin@localhost')
 
 SELLER_APPLICATION_EMAIL_BACKGROUND = os.environ.get('SELLER_APPLICATION_EMAIL_BACKGROUND', 'True') == 'True'
@@ -749,8 +750,8 @@ CMS_FILL_LOCK_SECONDS = float(os.environ.get('CMS_FILL_LOCK_SECONDS', '30'))
 
 
 # Shared storefront content cache and signed invalidation delivery.
-STOREFRONT_REDIS_URL = os.getenv('STOREFRONT_REDIS_URL', _redis_url)
-STOREFRONT_CACHE_PREFIX = os.getenv('STOREFRONT_CACHE_PREFIX', 'tt:local:storefront:v1')
+STOREFRONT_REDIS_URL = os.getenv('STOREFRONT_REDIS_URL', '').strip() or _redis_url
+STOREFRONT_CACHE_PREFIX = os.getenv('STOREFRONT_CACHE_PREFIX', '').strip() or f'{_cache_prefix}:storefront:v1'
 STOREFRONT_REVALIDATE_URL = os.getenv('STOREFRONT_REVALIDATE_URL', '')
 STOREFRONT_REVALIDATE_SECRET = os.getenv('STOREFRONT_REVALIDATE_SECRET', '')
 STOREFRONT_SHARED_CACHE_REQUIRED = _env_bool('STOREFRONT_SHARED_CACHE_REQUIRED', default=not DEBUG)
@@ -758,8 +759,8 @@ CACHES['storefront'] = ({
     'BACKEND': 'django.core.cache.backends.redis.RedisCache',
     'LOCATION': STOREFRONT_REDIS_URL,
     'KEY_PREFIX': STOREFRONT_CACHE_PREFIX + ':django',
-    'OPTIONS': {'socket_connect_timeout': 0.3, 'socket_timeout': 0.5},
+    'OPTIONS': dict(_redis_options),
 } if STOREFRONT_REDIS_URL else {
     'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
-    'LOCATION': 'tixtransfer-storefront-dev',
+    'LOCATION': 'eplworld-storefront-dev',
 })

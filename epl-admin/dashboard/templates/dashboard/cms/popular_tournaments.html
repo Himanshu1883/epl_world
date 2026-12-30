@@ -1,5 +1,5 @@
 {% extends "dashboard/base.html" %}{% load static %}
-{% block title %}Popular tournaments · TixTransfer{% endblock %}
+{% block title %}Popular tournaments · EPL World{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'dashboard/popular-teams.css' %}"><link rel="stylesheet" href="{% static 'dashboard/popular-tournaments.css' %}">{% include 'dashboard/cms/includes/pages_ui_styles.html' %}{% endblock %}
 {% block workspace_topbar %}<div class="pt-topbar"><label class="pt-global-search">{% include 'dashboard/cms/includes/team_icon.html' with name='search' %}<input id="pc-global-search" type="search" aria-label="Search popular tournaments" placeholder="Search tournaments, competitions, cards…"><kbd>⌘ K</kbd></label><div class="pt-account"><span class="pt-date">{% include 'dashboard/cms/includes/team_icon.html' with name='calendar' %}{{ dashboard_today|date:'M j, Y' }}</span><span>{{ dashboard_user.email }}</span><a href="{% url 'dashboard:logout' %}">Logout</a></div></div>{% endblock %}
 {% block heading %}<span class="pt-title-icon">{% include 'dashboard/cms/includes/team_icon.html' with name='trophy' %}</span>Popular tournaments{% endblock %}

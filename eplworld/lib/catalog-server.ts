@@ -1,12 +1,30 @@
 import "server-only";
-import { django } from "./django";
-import type { Club, Competition, Fixture } from "./catalog";
+import { django, publicRead } from "./django";
+import { eventSlug, type Club, type Competition, type Fixture } from "./catalog";
 import type { Locale } from "./locale";
+
+// Flat links are disambiguated by Django. Reuse the public match header we
+// just rendered, never its display price or availability for checkout.
+type HeaderEntry={expires:number;fixture:Fixture};
+const worker=globalThis as typeof globalThis & {eplHeaders?:Map<string,HeaderEntry>};
+const headers=worker.eplHeaders??=new Map<string,HeaderEntry>();
+export function recentEventById(lang:Locale,id:string){
+  const now=Date.now();
+  for(const [key,entry] of headers){
+    if(entry.expires>now && entry.fixture.event_id===id && key.startsWith(lang+"/"))return entry.fixture;
+  }
+  return null;
+}
+export function recentHeader(lang:Locale,slug:string){
+  const hit=headers.get(lang+"/"+slug);
+  return hit && hit.expires>Date.now()?hit.fixture:null;
+}
 
 type Page<T> = { data: T[]; meta: { total: number }; links?: { next?: string } };
 
 export async function catalogPage<T>(path: string, query: URLSearchParams): Promise<Page<T> | null> {
-  const response = await django(`${path}?${query}`);
+  const url=`${path}?${query}`;
+  const response=query.has("search") ? await django(url) : await publicRead(url,path==="/api/events/"?10:60);
   if (response.status === 404) return null;
   if (!response.ok) throw new Error("Catalog request failed");
   return response.json();
@@ -25,7 +43,7 @@ export async function competitionsFor(lang: Locale) {
 
 export async function readCatalogItem<T>(resource: "performers" | "tournaments" | "events", id: string, lang: Locale, query = "") {
   if(resource==="events") query+="&flat=1";
-  const response = await django(`/api/${resource}/${encodeURIComponent(id)}/?lang=${lang}${query}`);
+  const response = await publicRead(`/api/${resource}/${encodeURIComponent(id)}/?lang=${lang}${query}`,15);
   if (response.status === 404) return null;
   if (!response.ok) throw new Error("Catalog request failed");
   const payload = await response.json();
@@ -69,5 +87,12 @@ export async function fixturesFor(lang: Locale, scope: CatalogScope, query: Cata
     if (typeof value === "string" && value.trim()) filters.set(field, value.trim().slice(0, 100));
   }
   filters.set("flat","1");
-  return { page, result: await catalogPage<Fixture>("/api/events/", filters) };
+  const result=await catalogPage<Fixture>("/api/events/", filters);
+  for(const fixture of result?.data||[]){
+    const slug=eventSlug(fixture);
+    if(!slug || fixture.href!=="/"+slug)continue;
+    if(headers.size>=512)headers.delete(headers.keys().next().value!);
+    headers.set(lang+"/"+slug,{expires:Date.now()+15000,fixture});
+  }
+  return {page,result};
 }

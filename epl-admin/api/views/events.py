@@ -86,7 +86,7 @@ class EventViewSet(
             # Resolve editorial artwork in the ticket query, including direct visits.
             card = SectionItem.objects.filter(
                 section__page__slug=PAGE_SLUG, section__page__is_published=True,
-                section__key__in=['tt-' + key for key, spec in SECTIONS.items() if spec[1] == 'events'],
+                section__key__in=['epl-' + key for key, spec in SECTIONS.items() if spec[1] == 'events'],
                 section__is_visible=True, section__extra__mode='manual', is_visible=True,
                 extra__ref=str(lookup), extra__image_override=True,
             ).exclude(image_url='').order_by('section__sort_order', 'sort_order', 'pk')

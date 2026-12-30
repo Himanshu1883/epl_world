@@ -1,6 +1,6 @@
-import "../../event.css";
+import "../event.css";
 
-export default function Loading(){
+export default function EventLoading(){
   return <div className="event-detail event-viewport" aria-busy="true">
     <div className="fixture-strip shimmer"/>
     <div className="ticket-market">

@@ -1,5 +1,5 @@
 {% extends 'dashboard/base.html' %}{% load static %}
-{% block title %}Live content · TixTransfer{% endblock %}
+{% block title %}Live content · EPL World{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'dashboard/workspace.css' %}"><link rel="stylesheet" href="{% static 'dashboard/editorial-workspace.css' %}">{% endblock %}
 {% block workspace_topbar %}{% url 'dashboard:seo-manager' as page_search_url %}{% include 'dashboard/includes/workspace_topbar.html' with search_action=page_search_url search_placeholder='Find a website page…' %}{% endblock %}
 {% block content %}<div class="ep-workspace"><nav class="ws-breadcrumb"><a href="{% url 'dashboard:editorial-workspace' %}">Drafts &amp; publishing</a><span>/</span><span>Live content</span></nav><header class="ws-heading"><div><h1>Live content</h1><p>Show catalogue fixtures and snapshot prices on your pages. Manage English and Arabic together.</p></div></header>{% include 'dashboard/cms/includes/editorial_nav.html' with active='live-content' %}

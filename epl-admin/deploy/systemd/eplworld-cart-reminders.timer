@@ -1,12 +1,12 @@
 [Unit]
-Description=Run the TixTransfer abandoned-cart reminder scan every five minutes
+Description=Run the EPL World abandoned-cart reminder scan every five minutes
 
 [Timer]
 RandomizedDelaySec=5s
 OnBootSec=5min
 OnUnitInactiveSec=5min
 AccuracySec=1min
-Unit=tixtransfer-cart-reminders.service
+Unit=eplworld-cart-reminders.service
 
 [Install]
 WantedBy=timers.target

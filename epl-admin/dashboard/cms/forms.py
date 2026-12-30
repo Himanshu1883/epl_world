@@ -1395,7 +1395,7 @@ class PageSectionForm(TournamentBannerFieldsMixin, FixturePricingFormMixin, Tabl
     def __init__(self, *args, page=None, **kwargs):
         super().__init__(*args, **kwargs)
         self.page = page
-        if page and page.slug in ('tix-contact-us', 'contact-us') and self.instance.key == 'contact-form':
+        if page and page.slug in ('epl-company-contact-us', 'contact-us') and self.instance.key == 'contact-form':
             self.fields['submission_enabled'] = forms.BooleanField(
                 required=False, label='Enable submissions',
                 initial=(self.instance.extra or {}).get('submission_enabled', False),
@@ -2722,7 +2722,7 @@ class TournamentContentForm(TournamentBannerFieldsMixin, FixturePricingFormMixin
         from copy import deepcopy
         super().__init__(*args, **kwargs)
         self.page = page
-        if page.slug in ('tix-contact-us', 'contact-us') and self.instance.key == 'contact-form':
+        if page.slug in ('epl-company-contact-us', 'contact-us') and self.instance.key == 'contact-form':
             self.fields['submission_enabled'] = forms.BooleanField(
                 required=False, label='Enable submissions',
                 initial=(self.instance.extra or {}).get('submission_enabled', False),

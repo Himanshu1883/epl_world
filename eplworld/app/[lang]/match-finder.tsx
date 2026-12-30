@@ -1,5 +1,6 @@
 "use client";
 
+import { useCopy } from "@/lib/copy-client";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Check, ChevronDown, MapPin, Search, Shield, Ticket, X } from "lucide-react";
 import { localizedPath, type Locale } from "@/lib/locale";
@@ -12,6 +13,7 @@ type Props = {lang:Locale; today:string; clubs:Choice[]; cities:Choice[]};
 function Suggestions({name,lang,choices,open,setActive}:{
   name:"q"|"city"; lang:Locale; choices:Choice[]; open:boolean; setActive:(field:Field|null)=>void;
 }) {
+  const ui = useCopy("match-finder");
   const ar = lang==="ar";
   const city = name==="city";
   const id = "finder-"+name;
@@ -21,8 +23,8 @@ function Suggestions({name,lang,choices,open,setActive}:{
   const [results,setResults] = useState<{query:string; items:Choice[]} | null>(null);
   const query = text.trim().toLowerCase();
   const search = open && !city && query.length>=2;
-  const label = city ? (ar?"المدينة":"City") : (ar?"النادي أو المباراة":"Team or match");
-  const placeholder = city ? (ar?"كل المدن":"Any city") : (ar?"ابحث عن نادٍ أو مباراة":"Search teams or matches");
+  const label = city ? (ui(ar?"المدينة":"City")) : (ui(ar?"النادي أو المباراة":"Team or match"));
+  const placeholder = city ? (ui(ar?"كل المدن":"Any city")) : (ui(ar?"ابحث عن نادٍ أو مباراة":"Search teams or matches"));
   const Icon = city ? MapPin : Search;
   const local = choices.filter(c=>[c.label,c.value].some(v=>v?.toLowerCase().includes(query)));
   const matches = search && results?.query===query ? results.items : [];
@@ -79,11 +81,11 @@ function Suggestions({name,lang,choices,open,setActive}:{
       {!text && city && <ChevronDown size={16} className="finder-chevron"/>}
     </label>
     <input type="hidden" name={name} value={city ? choices.find(c=>c.label===text)?.value || text : text}/>
-    {text && <button className="finder-clear" type="button" aria-label={(ar?"مسح ":"Clear ")+label}
+    {text && <button className="finder-clear" type="button" aria-label={(ui(ar?"مسح ":"Clear "))+label}
       onClick={()=>{setText("");setIndex(-1);input.current?.focus();setActive(name)}}><X size={15}/></button>}
     {open && <div className="finder-panel" tabIndex={-1}>
-      <div className="finder-panel-title">{query ? (ar?"اقتراحات":"Suggestions") :
-        city ? (ar?"المدن الرائجة":"Popular cities") : (ar?"أبرز الأندية":"Popular clubs")}</div>
+      <div className="finder-panel-title">{query ? (ui(ar?"اقتراحات":"Suggestions")) :
+        city ? (ui(ar?"المدن الرائجة":"Popular cities")) : (ui(ar?"أبرز الأندية":"Popular clubs"))}</div>
       <div role="listbox" aria-label={label} id={id}>
         {options.map((item,i)=>
           <div key={i} id={id+"-"+i} role="option" aria-selected={index===i}
@@ -94,13 +96,14 @@ function Suggestions({name,lang,choices,open,setActive}:{
             {item.label===text && <Check size={16}/>}
           </div>)}
       </div>
-      {!options.length && <p role="status">{search && results?.query!==query ? (ar?"جارٍ البحث…":"Searching…") :
-        (ar?"اضغط إدخال للبحث عن":"Press Enter to search for")} <bdi>{text}</bdi></p>}
+      {!options.length && <p role="status">{search && results?.query!==query ? (ui(ar?"جارٍ البحث…":"Searching…")) :
+        (ui(ar?"اضغط إدخال للبحث عن":"Press Enter to search for"))} <bdi>{text}</bdi></p>}
     </div>}
   </div>;
 }
 
 export default function MatchFinder({lang,today,clubs,cities}:Props) {
+  const ui = useCopy("match-finder");
   const form = useRef<HTMLFormElement>(null);
   const [active,setActive] = useState<Field|null>(null);
   const ar = lang==="ar";
@@ -143,13 +146,13 @@ export default function MatchFinder({lang,today,clubs,cities}:Props) {
     document.addEventListener("pointerdown",outside);
     return ()=>document.removeEventListener("pointerdown",outside);
   },[active]);
-  return <form className="shell match-finder" ref={form} role="search" aria-label={ar?"البحث عن مباريات":"Match finder"} data-field={active || ""}
+  return <form className="shell match-finder" ref={form} role="search" aria-label={ui(ar?"البحث عن مباريات":"Match finder")} data-field={active || ""}
     action={localizedPath(lang,"/advance-search#matches")} autoComplete="off"
     onKeyDown={e=>{if(e.key==="Escape") setActive(null)}}
     onBlur={e=>{if(e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))setActive(null)}}>
     <Suggestions name="q" lang={lang} choices={clubs} open={active==="q"} setActive={setActive}/>
     <Suggestions name="city" lang={lang} choices={cities} open={active==="city"} setActive={setActive}/>
     <MatchDate ar={ar} today={today} open={active==="date"} onOpen={open=>setActive(open?"date":null)}/>
-    <button type="submit" className="finder-submit" onFocus={()=>setActive(null)}><Search size={19}/>{ar?"ابحث عن تذاكر":"Find tickets"}</button>
+    <button type="submit" className="finder-submit" onFocus={()=>setActive(null)}><Search size={19}/>{ui(ar?"ابحث عن تذاكر":"Find tickets")}</button>
   </form>;
 }

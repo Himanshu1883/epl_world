@@ -35,12 +35,12 @@ def build_storefront_seo(path, locale='en'):
     snapshot = PageSnapshot.objects.filter(pk='en/layout').first()
     site = json.loads(bytes(snapshot.body)).get('data', {}).get('site', {}) if snapshot and snapshot.body else {}
     # Production identity is supplied by frontend configuration when rendered.
-    base = 'https://www.tixtransfer.com'
+    base = 'https://tickets.eplworld.com'
     def url(value):
         if not value:
             return ''
         parts = urlsplit(str(value))
-        if parts.netloc and parts.hostname not in ('tixtransfer.com', 'www.tixtransfer.com', '1boxoffice.com', 'www.1boxoffice.com', 'localhost', '127.0.0.1'):
+        if parts.netloc and parts.hostname not in ('eplworld.com', 'tickets.eplworld.com', '1boxoffice.com', 'www.1boxoffice.com', 'localhost', '127.0.0.1'):
             return absolute_url(value)
         stem = parts.path.strip('/')
         if stem.split('/')[0] in ('en', 'ar'):
@@ -48,7 +48,7 @@ def build_storefront_seo(path, locale='en'):
         canonical = routes.get(stem, {}).get('canonical', '/en/' + stem)
         return base + canonical.replace('/en', '/' + locale, 1).rstrip('/')
     canonical = url(route.get('canonical') or path)
-    brand = site.get('brand_name') or 'TixTransfer'
+    brand = site.get('brand_name') or 'EPL World'
     guide_paths = {(g.kind, g.source_id): g.path for g in GuideEntry.objects.all()}
     def entity_url(kind, identity):
         path = guide_paths.get(({'team': 'clubs', 'artist': 'artists', 'venue': 'venues'}.get(kind, kind), str(identity)))
@@ -66,7 +66,7 @@ def build_storefront_seo(path, locale='en'):
     elif path == '/':
         page = home
     else:
-        page = SitePage.objects.filter(slug='tix-' + path.strip('/'), is_published=True).first() or page_for_path(path)
+        page = SitePage.objects.filter(slug='epl-company-' + path.strip('/'), is_published=True).first() or page_for_path(path)
     event_name = event.match_name if event else ''
     if event and locale == 'ar':
         from cms.arabic_event_names import arabic_event_name, normalize_arabic_event_name
@@ -108,7 +108,7 @@ def build_storefront_seo(path, locale='en'):
             node.update({'@id': canonical + '#entity', 'url': canonical, 'name': label(guide.name)})
     if private:
         title = 'Order Confirmation' if path.startswith('/confirmation') else 'Secure Checkout' if path.startswith('/checkout') else 'Track order' if path.startswith('/track-order') else 'Account'
-        description = 'Manage your TixTransfer booking securely.'
+        description = 'Manage your EPL World booking securely.'
         graph = []
     title = title.replace('1BoxOffice', brand).replace('1boxoffice', brand)
     description = description.replace('1BoxOffice', brand).replace('1boxoffice', brand)

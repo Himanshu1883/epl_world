@@ -48,9 +48,6 @@ body:has(.checkout-page) {background:#f8f6fa}
 .checkout-success a {margin-top:16px}
 .checkout-empty {min-height:55svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .checkout-empty p {margin:10px 0 24px;color:var(--sub)}
-.checkout-loading .checkout-heading {width:180px;height:40px}
-.checkout-loading .checkout-grid>* {min-height:440px}
-.checkout-loading :is(.checkout-heading,aside,section) {border-radius:16px;background:linear-gradient(100deg,#eee8f2 25%,#faf8fc 45%,#eee8f2 70%);background-size:230% 100%}
 @media(max-width:800px){
  .checkout-grid {grid-template-columns:minmax(0,1fr);gap:24px}
  .checkout-grid aside {position:static;grid-column:1}
@@ -62,13 +59,10 @@ body:has(.checkout-page) {background:#f8f6fa}
  .checkout-teams {margin-bottom:10px}
  .checkout-teams img {width:30px;height:30px}
  .checkout-total dd {font-size:20px}
- .checkout-loading .checkout-grid>* {min-height:300px}
 }
 @media(prefers-reduced-motion:no-preference){
  @keyframes checkout-in {from {opacity:0;transform:translateY(7px)}}
  @keyframes checkout-spin {to {transform:rotate(1turn)}}
- @keyframes checkout-shine {to {background-position:-200% 0}}
  .checkout-grid,.checkout-success {animation:checkout-in .24s ease-out}
  .checkout-spinner {animation:checkout-spin .8s linear infinite}
- .checkout-loading :is(.checkout-heading,aside,section) {animation:checkout-shine 1.5s linear infinite}
 }

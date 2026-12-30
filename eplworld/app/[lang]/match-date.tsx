@@ -1,5 +1,6 @@
 "use client";
 
+import { useCopy } from "@/lib/copy-client";
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef, useState } from "react";
 
@@ -10,12 +11,13 @@ function iso(date:Date) {
 export default function MatchDate({ar,today,open,onOpen}:{
   ar:boolean;today:string;open:boolean;onOpen:(open:boolean)=>void;
 }) {
+  const ui = useCopy("match-date");
   const [value,setValue] = useState("");
   const [cursor,setCursor] = useState(today);
   const trigger = useRef<HTMLButtonElement>(null);
   const locale = ar?"ar-AE":"en-GB";
-  const title = ar?"التاريخ":"Match date";
-  const any = ar?"أي تاريخ":"Any date";
+  const title = ui(ar?"التاريخ":"Match date");
+  const any = ui(ar?"أي تاريخ":"Any date");
   const month = new Date(cursor.slice(0,7)+"-01");
   const day = (n:number)=>new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth(),n));
   const length = new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth()+1,0)).getUTCDate();
@@ -49,10 +51,10 @@ export default function MatchDate({ar,today,open,onOpen}:{
     </button>
     {open && <div className="finder-panel calendar" id="finder-calendar" role="dialog" aria-label={title}>
       <div className="calendar-head">
-        <button type="button" aria-label={ar?"الشهر السابق":"Previous month"}
+        <button type="button" aria-label={ui(ar?"الشهر السابق":"Previous month")}
           disabled={cursor.slice(0,7)===today.slice(0,7)} onClick={()=>move(day(0))}><ChevronLeft size={17}/></button>
         <strong aria-live="polite">{format(month,{month:"long",year:"numeric"})}</strong>
-        <button type="button" aria-label={ar?"الشهر التالي":"Next month"} onClick={()=>move(day(length+1))}><ChevronRight size={17}/></button>
+        <button type="button" aria-label={ui(ar?"الشهر التالي":"Next month")} onClick={()=>move(day(length+1))}><ChevronRight size={17}/></button>
       </div>
       <div className="calendar-grid">
         {Array.from({length:7},(_,i)=><small key={i}>{format(day(1-offset+i),{weekday:ar?"narrow":"short"})}</small>)}
@@ -71,7 +73,7 @@ export default function MatchDate({ar,today,open,onOpen}:{
       </div>
       <div className="calendar-actions">
         <button type="button" onClick={()=>select("")}>{any}</button>
-        <button type="button" onClick={()=>select(today)}>{ar?"اليوم":"Today"}</button>
+        <button type="button" onClick={()=>select(today)}>{ui(ar?"اليوم":"Today")}</button>
       </div>
     </div>}
   </div>;

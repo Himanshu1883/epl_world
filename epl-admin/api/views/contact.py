@@ -33,7 +33,7 @@ class ContactSubmitView(APIView):
 
     def post(self, request):
         # The admin's "Enable submissions" toggle governs the form once a contact-form section exists.
-        section = PageSection.objects.filter(page__slug__in=('tix-contact-us', 'contact-us'),
+        section = PageSection.objects.filter(page__slug__in=('epl-company-contact-us', 'contact-us'),
                                              key='contact-form').order_by('-page__slug').first()
         if section and (section.extra or {}).get('submission_enabled') is not True:
             return Response({'error': {'status_code': 403, 'message': 'Contact submissions are currently disabled.'}}, status=403)

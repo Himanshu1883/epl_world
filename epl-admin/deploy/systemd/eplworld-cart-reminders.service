@@ -1,5 +1,5 @@
 [Unit]
-Description=TixTransfer abandoned-cart reminder scan
+Description=EPL World abandoned-cart reminder scan
 After=network.target
 
 [Service]
@@ -10,8 +10,8 @@ Type=oneshot
 # otherwise --send is a dry run.
 User=ubuntu
 Group=ubuntu
-WorkingDirectory=/var/www/html/tixtransfer-admin
-ExecStart=/var/www/html/tixtransfer-admin/.venv/bin/python manage.py send_cart_reminders --send
+WorkingDirectory=/var/www/html/epl-admin
+ExecStart=/var/www/html/epl-admin/.venv/bin/python manage.py send_cart_reminders --send
 Environment="CATALOG_SYNC_AUTOSTART=0"
 UMask=0077
 TimeoutStartSec=30min

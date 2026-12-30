@@ -44,7 +44,7 @@ SLUG = re.compile(r'^[A-Za-z0-9_-]{1,200}$')
 # Any cache failure (Redis down, timeouts) degrades to building without sharing, never a 500.
 CACHE_ERRORS = (Exception,)
 
-# What the storefront's details page reads (tixtransfer-v2 lib/event-page.ts); nothing else is kept.
+# What the storefront's details page reads (eplworld-v2 lib/event-page.ts); nothing else is kept.
 EVENT_FIELDS = ('event_id', 'href', 'match_name', 'match_date', 'match_time', 'stadium_name',
                 'tournament_name', 'city_name', 'country_name')
 SECTION_FIELDS = ('key', 'heading', 'body', 'is_visible', 'sort_order', 'background_image_url')

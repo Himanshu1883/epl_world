@@ -49,10 +49,10 @@ Frequently asked questions|الأسئلة الشائعة
 How do I find an event?|كيف أجد الفعالية التي أبحث عنها؟
 Search for a team, artist or venue, or use the calendar to filter by city and date.|ابحث باسم الفريق أو الفنان أو مكان الفعالية، أو استخدم التقويم لتصفية النتائج حسب المدينة والتاريخ.
 Where can I check current ticket availability?|كيف أعرف إن كانت التذاكر متاحة الآن؟
-Open an event card to browse ticket options on TixTransfer.|اضغط على بطاقة الفعالية للاطّلاع على التذاكر المتاحة على TixTransfer.
+Open an event card to browse ticket options on EPL World.|اضغط على بطاقة الفعالية للاطّلاع على التذاكر المتاحة على EPL World.
 Where are my recently viewed guides?|أين أجد الأدلة التي تصفّحتها مؤخرًا؟
 YOUR TICKET MARKETPLACE|منصّتك لبيع التذاكر وشرائها
-Why TixTransfer?|لماذا تختار TixTransfer؟
+Why EPL World?|لماذا تختار EPL World؟
 Plan a matchday or concert trip around your club, your artist or your destination.|خطّط لحضور مباراة فريقك المفضّل أو حفلة فنانك المفضّل، أو اكتشف الفعاليات في وجهتك القادمة.
 Find your tickets|ابحث عن تذاكرك
 Find your next live event|اكتشف فعاليتك القادمة
@@ -83,7 +83,7 @@ Popular clubs|أشهر الأندية
 Support|الدعم
 Help centre|مركز المساعدة
 Contact us|تواصل معنا
-About TixTransfer|عن TixTransfer
+About EPL World|عن EPL World
 Legal|معلومات قانونية
 Terms and conditions|الشروط والأحكام
 Privacy policy|سياسة الخصوصية
@@ -217,11 +217,11 @@ Search by team, artist or competition.|ابحث باسم الفريق أو ال�
 Choose your date|اختر الموعد
 Explore dates and venues that fit your plans.|تصفّح المواعيد والأماكن التي تناسب خططك.
 Browse tickets|تصفّح التذاكر
-Continue to TixTransfer for current ticket options.|تابع إلى TixTransfer للاطّلاع على التذاكر المتاحة.
+Continue to EPL World for current ticket options.|تابع إلى EPL World للاطّلاع على التذاكر المتاحة.
 Football clubs|أندية كرة القدم
 Competitions|البطولات
 Artists|الفنانون
-Explore upcoming events on TixTransfer.|اكتشف الفعاليات القادمة على TixTransfer.
+Explore upcoming events on EPL World.|اكتشف الفعاليات القادمة على EPL World.
 Help|المساعدة
 Search by team, artist or city to find a date that fits your plans.|ابحث باسم الفريق أو الفنان أو المدينة لتجد الموعد المناسب لك.
 Read more|اقرأ المزيد

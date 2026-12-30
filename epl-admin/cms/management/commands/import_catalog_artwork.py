@@ -21,7 +21,7 @@ class Command(BaseCommand):
     help = 'Import attributed competition and event venue photos as compressed WebP in S3.'
 
     def add_arguments(self, parser):
-        parser.add_argument('--report', default='/tmp/tixtransfer-artwork-report.json')
+        parser.add_argument('--report', default='/tmp/eplworld-artwork-report.json')
         parser.add_argument('--competitions-only', action='store_true')
         parser.add_argument('--venues-only', action='store_true')
         parser.add_argument('--name', default='')

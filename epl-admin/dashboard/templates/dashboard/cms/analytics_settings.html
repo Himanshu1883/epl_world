@@ -1,5 +1,5 @@
 {% extends 'dashboard/base.html' %}{% load static %}
-{% block title %}Google Analytics · TixTransfer{% endblock %}
+{% block title %}Google Analytics · EPL World{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'dashboard/workspace.css' %}"><link rel="stylesheet" href="{% static 'dashboard/editorial-workspace.css' %}"><style>.ga-form{display:grid;gap:20px;max-width:780px}.ga-field{display:grid;gap:6px}.ga-check{display:flex;align-items:flex-start;gap:10px}.ga-check input{margin-top:4px}.ga-form .errorlist{color:#b3192a}.ga-help{color:#596579;font-size:13px}.ga-form .input{width:100%}</style>{% endblock %}
 {% block content %}<div class="ep-workspace"><header class="ws-heading"><div><h1>Google Analytics</h1><p>Choose what your website sends to Google. No code or tag snippets needed.</p></div></header>
 <section class="seo-card"><header><h2>{% if saved.enabled %}Enabled{% else %}Not enabled{% endif %} · All storefront domains</h2><p>{{ saved.measurement_id }} · {% if saved.ecommerce and saved.approved_at %}Ecommerce approved {{ saved.approved_at }} by admin {{ saved.approved_by }}{% else %}Ecommerce not approved{% endif %}</p></header><div class="ep-body"><form method="post" class="ga-form">{% csrf_token %}{{ form.non_field_errors }}

@@ -1,3 +1,4 @@
+import { getCopy } from "@/lib/copy-server";
 import {labelsFor} from "@/lib/pages";
 import {formsOpen} from "@/lib/pages";
 import {Editorial} from "../editorial";
@@ -7,12 +8,14 @@ import { localize, localizedPath, type Locale } from "@/lib/locale";
 import SellerForm from "./seller-form";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }) {
-  return { title: localize((await params).lang, "بيع التذاكر", "Sell tickets") };
+  const ui = await getCopy("sell");
+  return { title: ui(localize((await params).lang, "بيع التذاكر", "Sell tickets")) };
 }
 
 export default async function Sell({ params }: { params: Promise<{ lang: Locale }> }) {
+  const ui = await getCopy("sell");
   const { lang } = await params;
-  const t = (ar: string, en: string) => localize(lang, ar, en);
+  const t = (ar: string, en: string) => ui(localize(lang, ar, en));
   const terms = await formsOpen(lang) ? "/"+lang+"/terms-and-conditions" : undefined;
   return <div className="shell inner-page">
     <Editorial lang={lang} slug="sell"/>

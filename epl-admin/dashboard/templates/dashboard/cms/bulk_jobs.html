@@ -1,5 +1,5 @@
 {% extends 'dashboard/base.html' %}{% load static %}
-{% block heading %}Publishing jobs{% endblock %}{% block title %}Publishing jobs · TixTransfer{% endblock %}
+{% block heading %}Publishing jobs{% endblock %}{% block title %}Publishing jobs · EPL World{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'dashboard/workspace.css' %}"><link rel="stylesheet" href="{% static 'dashboard/editorial-workspace.css' %}">{% endblock %}
 {% block workspace_topbar %}{% url 'dashboard:seo-manager' as page_search_url %}{% include 'dashboard/includes/workspace_topbar.html' with search_action=page_search_url search_placeholder='Find a website page…' %}{% endblock %}
 {% block content %}<div class="ep-workspace"><header class="ws-heading"><div><h1>Publishing jobs</h1><p>Queue changes from Search & AI SEO or Drafts & publishing. Track progress and resolve blocked jobs here.</p></div><a class="seo-button" href="{% url 'dashboard:editorial-workspace' %}">Drafts & publishing</a></header>

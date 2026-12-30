@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from django.conf import settings
 from django.db import transaction
 from django.utils.text import slugify
 
@@ -255,7 +256,7 @@ def _seed_more_tickets_columns(primary: NavMenu, more: NavItem) -> None:
             [
                 ('Sell Tickets', '/sell-tickets'),
                 ('Buyer Guarantee', '/buyer-guarantee'),
-                ('About 1BoxOffice', '/about'),
+                ('About EPL World', '/about'),
                 ('Blog', '/blog'),
             ],
         ),
@@ -336,17 +337,17 @@ def seed_topbar() -> SitePage:
         SitePage.TYPE_TOPBAR,
         'topbar',
         'Site topbar',
-        seo_title='1BoxOffice',
+        seo_title='EPL World',
         seo_description='Buy & Sell Tickets for Sports, Concerts & Live Events',
         extra={
-            'brand_name': '1BoxOffice',
+            'brand_name': 'EPL World',
             'logo_href': '/',
-            'logo_url': _asset('/assets/logo.svg'),
-            'logo_dark_url': _asset('/assets/logo-dark.svg'),
+            'logo_url': settings.EMAIL_LOGO_URL,
+            'logo_dark_url': settings.EMAIL_LOGO_URL,
             'locale_label': 'EN',
             'currency_label': 'GBP',
             'utility_tagline': (
-                'The best marketplace for live event tickets since 2006. Every order is 150% guaranteed. '
+                'Compare football tickets on EPL World. '
                 'Prices may differ from face value.'
             ),
             'search_endpoint': '/api/search/',
@@ -453,11 +454,11 @@ def seed_footer() -> SitePage:
         SitePage.TYPE_FOOTER,
         'footer',
         'Site footer',
-        seo_title='1BoxOffice',
+        seo_title='EPL World',
         seo_description='Buy & Sell Tickets for Sports, Concerts & Live Events',
         extra={
             'parallax_image_url': parallax,
-            'copyright_name': '1BoxOffice',
+            'copyright_name': 'EPL World',
             'locale_label': 'EN / AR',
             'currency_label': 'GBP £',
             'offices_line': 'Offices in the UK, UAE, US & EU — serving fans in 40+ countries.',
@@ -603,14 +604,13 @@ def seed_footer() -> SitePage:
     social = _menu(page, 'social', 'Social', 210)
     for index, (name, href) in enumerate(
         [
-            ('Facebook', 'https://www.facebook.com/1boxofficeservices/'),
-            ('Instagram', 'https://www.instagram.com/1boxoffice_tickets/'),
-            ('TikTok', 'https://www.tiktok.com/@1boxoffice'),
-            ('YouTube', 'https://www.youtube.com/@1BoxOffice'),
-            ('X', 'https://x.com/1BoxOfficeHQ'),
+            ('Facebook', settings.SOCIAL_FACEBOOK_URL),
+            ('Instagram', settings.SOCIAL_INSTAGRAM_URL),
         ],
         start=1,
     ):
+        if not href:
+            continue
         _item(social, name, href, index * 10, open_in_new_tab=True, extra={'network': name.lower()})
 
     return page
@@ -620,8 +620,8 @@ def seed_homepage() -> SitePage:
     page = _page(
         SitePage.TYPE_HOMEPAGE,
         '1boxoffice',
-        '1BoxOffice homepage',
-        seo_title='1BoxOffice — Buy & Sell Tickets for Sports, Concerts & Live Events',
+        'EPL World homepage',
+        seo_title='EPL World — Buy & Sell Tickets for Sports, Concerts & Live Events',
         seo_description=(
             'Find verified tickets for football, Formula 1, concerts and live events worldwide. '
             'Every order is 150% guaranteed.'
@@ -725,7 +725,7 @@ def seed_homepage() -> SitePage:
         'why-us',
         70,
         heading='Confidence, Built In — On Every Order.',
-        subheading='Why Fans Choose 1boxoffice',
+        subheading='Why Fans Choose EPL World',
     )
     for index, (title, body) in enumerate(
         [
@@ -754,9 +754,9 @@ def seed_homepage() -> SitePage:
         'seo-content',
         90,
         heading='A simpler way to buy live event tickets',
-        subheading='About 1BoxOffice',
+        subheading='About EPL World',
         body=(
-            '1BoxOffice is a ticket marketplace for sports, concerts and live events. '
+            'EPL World is a ticket marketplace for sports, concerts and live events. '
             'We have helped fans since 2006, with verified sellers and a 150% money-back guarantee.'
         ),
         cta_label='About us',
@@ -774,7 +774,7 @@ def seed_homepage() -> SitePage:
         100,
         heading='Buy and sell tickets worldwide',
         subheading='Global resale marketplace',
-        body='Sold out elsewhere? On 1BoxOffice you are still in the stadium — for football, Formula 1, concerts and live shows, checked out securely with a 150% Money Back Guarantee.',
+        body='Compare fixtures and seating options on EPL World.',
         cta_label='Sell tickets',
         cta_href='/sell-tickets',
         extra={
@@ -843,7 +843,7 @@ def seed_auth() -> SitePage:
         SitePage.TYPE_AUTH,
         'auth',
         'Login & signup modals',
-        seo_title='1BoxOffice — Sign in',
+        seo_title='EPL World — Sign in',
         seo_description='Sign in or create an account to buy and sell event tickets.',
         extra={'trust_badge': trust},
     )
@@ -947,15 +947,15 @@ def seed_request_ticket() -> SitePage:
         SitePage.TYPE_REQUEST_TICKET,
         'request-ticket',
         'Request ticket',
-        seo_title='Request Ticket | 1BoxOffice',
+        seo_title='Request Ticket | EPL World',
         seo_description=(
-            'Request tickets for events not listed on 1BoxOffice. Our team will try to source '
+            'Request tickets for events not listed on EPL World. Our team will try to source '
             'verified listings for you.'
         ),
         extra={
             'trust_badge': trust,
             'submit_endpoint': '/api/request-ticket/',
-            'help_email': 'help@1boxoffice.com',
+            'help_email': settings.SUPPORT_EMAIL,
             'breadcrumbs': [
                 {'label': 'Home', 'href': '/'},
                 {'label': 'Request Ticket', 'href': '/request-ticket'},
@@ -1050,7 +1050,7 @@ def seed_request_ticket() -> SitePage:
     return page
 
 
-TRUSTPILOT_REVIEW_URL = 'https://www.trustpilot.com/review/www.1boxoffice.com'
+TRUSTPILOT_REVIEW_URL = ""
 
 FOOTBALL_TICKETS_SECTION_KEYS = [
     'hero',
@@ -1084,7 +1084,7 @@ def seed_football_tickets_page() -> SitePage:
             'title': 'Football Tickets',
             'page_type': SitePage.TYPE_CATEGORY_HUB,
             'is_published': True,
-            'seo_title': 'Football Tickets Online {season} | Buy & Sell | 1BoxOffice',
+            'seo_title': 'Football Tickets Online {season} | Buy & Sell | EPL World',
             'seo_description': (
                 'Buy verified football tickets for the Premier League, Champions League, La Liga, '
                 'internationals and more. Every order is 150% guaranteed.'
@@ -1216,7 +1216,7 @@ def seed_football_tickets_page() -> SitePage:
         page,
         'how-to-buy',
         100,
-        heading='How To Buy Football Tickets On 1boxoffice',
+        heading='How To Buy Football Tickets On EPL World',
         subheading='Simple Checkout',
     )
     for index, (title, body) in enumerate(
@@ -1243,7 +1243,7 @@ def seed_football_tickets_page() -> SitePage:
         page,
         'why-us',
         110,
-        heading='Why Fans Choose 1boxoffice For Football Tickets',
+        heading='Why Fans Choose EPL World For Football Tickets',
         subheading='Our Benefits',
     )
     for index, (title, body) in enumerate(
@@ -1346,7 +1346,7 @@ def seed_football_tickets_page() -> SitePage:
         body=(
             'Most major clubs sell tickets through priority windows that favour members and season-ticket holders, '
             'making it difficult for international fans, occasional match-goers and families to access tickets through '
-            'official channels. A marketplace like 1BoxOffice gives you an alternative route: compare listings for any '
+            'official channels. A marketplace like EPL World gives you an alternative route: compare listings for any '
             'fixture, review seating and delivery options, and complete your purchase securely online — particularly '
             'useful when official allocations sell out within minutes.'
         ),
@@ -1467,7 +1467,7 @@ def seed_football_tickets_page() -> SitePage:
         subheading='Good to know',
         body=(
             'Answers to the questions fans ask most often about buying, pricing, delivery and entry for football '
-            'matches on 1BoxOffice.'
+            'matches on EPL World.'
         ),
     )
     faq_rows = [
@@ -1480,7 +1480,7 @@ def seed_football_tickets_page() -> SitePage:
         (
             'Can I buy football tickets without a membership or season ticket?',
             'Yes. Official club channels often prioritise members and season-ticket holders, but a marketplace like '
-            '1BoxOffice lets you compare listings for any fixture without needing a membership.',
+            'EPL World lets you compare listings for any fixture without needing a membership.',
         ),
         (
             'When do football tickets go on sale?',
@@ -1498,13 +1498,13 @@ def seed_football_tickets_page() -> SitePage:
             'tickets are for national-team matches, played in set windows throughout the year.',
         ),
         (
-            'Are football hospitality tickets available on 1BoxOffice?',
+            'Are football hospitality tickets available on EPL World?',
             'Yes — hospitality packages are listed for most major league fixtures, European ties and international '
             'tournaments, ranging from club-level seating to full VIP experiences.',
         ),
         (
             'Can I buy football tickets from another country?',
-            'Yes. 1BoxOffice supports international buyers with multicurrency checkout, so you can purchase tickets '
+            'Yes. EPL World supports international buyers with multicurrency checkout, so you can purchase tickets '
             'for matches around the world.',
         ),
         (
@@ -1524,8 +1524,7 @@ def seed_football_tickets_page() -> SitePage:
         ),
         (
             'Are resale football tickets safe to buy?',
-            'Every ticket purchased through 1BoxOffice is covered by a 150% money-back guarantee, with secure SSL '
-            'checkout.',
+            'Review ticket details, restrictions and delivery before requesting tickets.',
         ),
         (
             'What happens if a football match is postponed or cancelled?',
@@ -1547,7 +1546,7 @@ def seed_football_tickets_page() -> SitePage:
             'tickets — check your order\'s entry instructions.',
         ),
         (
-            'Can I buy away tickets for football matches on 1BoxOffice?',
+            'Can I buy away tickets for football matches on EPL World?',
             'Yes, subject to availability — away allocations are often more limited than home tickets.',
         ),
         (
@@ -1561,15 +1560,11 @@ def seed_football_tickets_page() -> SitePage:
             'travelling fanbases sit at the top of the range.',
         ),
         (
-            'Can I buy World Cup tickets on 1BoxOffice?',
+            'Can I buy World Cup tickets on EPL World?',
             'Yes — World Cup listings are available across group-stage, knockout and final tickets as they become '
             'available.',
         ),
-        (
-            'What is the 1BoxOffice 150% money-back guarantee?',
-            'Every football ticket bought through 1BoxOffice is protected — if something goes wrong with your order, '
-            "you're covered for 150% of your purchase price.",
-        ),
+
     ]
     for index, (title, body) in enumerate(faq_rows, start=1):
         _card(faqs, title, index * 10, body=body)

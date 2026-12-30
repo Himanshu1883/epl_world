@@ -1,5 +1,5 @@
 {% extends 'dashboard/base.html' %}{% load static %}
-{% block title %}Event lifecycle | TixTransfer{% endblock %}{% block heading %}Event lifecycle{% endblock %}
+{% block title %}Event lifecycle | EPL World{% endblock %}{% block heading %}Event lifecycle{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'dashboard/workspace.css' %}"><link rel="stylesheet" href="{% static 'dashboard/editorial-workspace.css' %}"><style>.ep-workspace .ws-pagination{padding:16px}.ep-workspace .errorlist{color:#ad263d}.ep-workspace .ep-table a{color:#aa2031}</style>{% endblock %}
 {% block content %}<div class="ep-workspace"><nav class="ep-tabs"><a href="{% url 'dashboard:event-lifecycle' %}" aria-current="page">Event lifecycle</a><a href="{% url 'dashboard:competition-editions' %}">Seasons & editions</a><a href="{% url 'dashboard:editorial-workspace' %}">Drafts & publishing</a></nav>
 <p>Manage confirmed dates and status by catalogue event ID. Existing bookings and payment history stay available; refunds remain a separate order action.</p>

@@ -1,3 +1,4 @@
+import { getCopy } from "@/lib/copy-server";
 import { pagesFor } from "@/lib/pages";
 import { Trophy } from "lucide-react";
 import { competitionsFor } from "@/lib/catalog-server";
@@ -5,12 +6,14 @@ import { localize, type Locale } from "@/lib/locale";
 import { TournamentBanner, TournamentLinks } from "../tournament-page";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }) {
-  return { title: localize((await params).lang, "تذاكر البطولات", "Tournament tickets") };
+  const ui = await getCopy("tournament-tickets");
+  return { title: ui(localize((await params).lang, "تذاكر البطولات", "Tournament tickets")) };
 }
 
 export default async function Tournaments({ params }: { params: Promise<{ lang: Locale }> }) {
+  const ui = await getCopy("tournament-tickets");
   const { lang } = await params;
-  const t = (ar: string, en: string) => localize(lang, ar, en);
+  const t = (ar: string, en: string) => ui(localize(lang, ar, en));
   const [result, pages] = await Promise.all([competitionsFor(lang).catch(() => undefined), pagesFor(lang)]);
   const page = pages["tournament-tickets"];
   return <div className="club-page tournament-page">

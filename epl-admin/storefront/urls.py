@@ -10,13 +10,14 @@ from .club_images import club_backgrounds
 from .tournaments import tournament_content
 from .venue_guides import venue_guide
 from .destinations import destinations
-from .company import company_content, epl_pages
+from .company import company_content, epl_pages, interface_copy
 from .competition_copy import competition_copy
 from .blog import blog
 from .seo import storefront_seo
 
 urlpatterns = [
     path("destinations/<slug:lang>/", destinations),
+    path("interface-copy/", interface_copy),
     path("epl-pages/<slug:lang>/", epl_pages),
     path('waitlist/', waitlist),
     path("crawl/", crawl_manifest),

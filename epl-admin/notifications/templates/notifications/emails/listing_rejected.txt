@@ -4,5 +4,5 @@ Reason: {{ listing.rejection_reason }}
 {% endif %}
 You can list the tickets again with the details corrected from My Account → My Listings. If you have any questions, reply to this email.
 
-TixTransfer
+EPL World
 {{ site_url }}

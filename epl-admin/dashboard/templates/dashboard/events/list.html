@@ -1,5 +1,5 @@
 {% extends 'dashboard/base.html' %}{% load static %}
-{% block title %}Events · TixTransfer Admin{% endblock %}
+{% block title %}Events · EPL World Admin{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'dashboard/team-pages.css' %}"><link rel="stylesheet" href="{% static 'dashboard/events.css' %}">{% endblock %}
 {% block workspace_topbar %}<div class="tm-topbar"><form class="tm-top-search" method="get" role="search">{% include 'dashboard/cms/includes/team_icon.html' with name='search' %}<input id="ev-quick-search" value="{{ search }}" type="search" name="q" aria-label="Search events" placeholder="Search events, teams, tournaments…">{% if selected_venue %}<input type="hidden" name="venue" value="{{ selected_venue.pk }}">{% endif %}<kbd>⌘ K</kbd></form><div class="tm-account"><span class="tm-date">{% include 'dashboard/cms/includes/team_icon.html' with name='calendar' %}{{ dashboard_today|date:'M j, Y' }}</span><span class="tm-email">{{ dashboard_user.email }}</span><a class="tm-button" href="{% url 'dashboard:logout' %}">Logout</a></div></div>{% endblock %}
 {% block content %}

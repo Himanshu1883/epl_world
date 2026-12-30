@@ -89,6 +89,6 @@ class Command(BaseCommand):
                     report['failed'].append({'url':url,'error':type(exc).__name__})
                     self.stdout.write(f'{index}/{len(urls)} failed {Path(urlsplit(url).path).name}: {type(exc).__name__}')
                 self.stdout.flush()
-                Path('/tmp/tixtransfer-supplier-images.json').write_text(json.dumps(report,indent=2))
+                Path('/tmp/eplworld-supplier-images.json').write_text(json.dumps(report,indent=2))
             request_rebuild()
         self.stdout.write(f'Migrated {len(report["migrated"])}; failed {len(report["failed"])}.')

@@ -1,5 +1,5 @@
 {% extends 'dashboard/base.html' %}{% load static %}
-{% block title %}Translation settings · TixTransfer{% endblock %}
+{% block title %}Translation settings · EPL World{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'dashboard/workspace.css' %}"><link rel="stylesheet" href="{% static 'dashboard/editorial-workspace.css' %}"><style>.glossary-form{display:grid!important;gap:16px!important}.glossary-form label{display:grid;gap:6px}.glossary-form textarea,.glossary-form input:not([type=checkbox]){width:100%;box-sizing:border-box;border:1px solid #dce2ed;border-radius:9px;padding:10px;font:inherit}.glossary-form .errorlist{color:#b3192a}.glossary-check{display:flex!important;align-items:center;gap:8px}</style>{% endblock %}
 {% block workspace_topbar %}{% url 'dashboard:seo-manager' as page_search_url %}{% include 'dashboard/includes/workspace_topbar.html' with search_action=page_search_url search_placeholder='Find a website page…' %}{% endblock %}
 {% block content %}<div class="ep-workspace"><header class="ws-heading"><div><h1>Translation settings</h1><p>Review shared terminology and monitor provider usage.</p></div></header>{% include 'dashboard/cms/includes/editorial_nav.html' with active='translation-settings' %}

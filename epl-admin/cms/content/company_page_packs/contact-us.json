@@ -1,8 +1,8 @@
 {
   "slug": "contact-us",
   "title": "Contact Us",
-  "seo_title": "Contact Us | TixTransfer",
-  "seo_description": "Need assistance? Contact TixTransfer for inquiries about sports, music and shows tickets, orders, or events. Our team is ready to help you with quick and reliable support.",
+  "seo_title": "Contact Us | EPL World",
+  "seo_description": "Need assistance? Contact EPL World for inquiries about sports, music and shows tickets, orders, or events. Our team is ready to help you with quick and reliable support.",
   "extra": {
     "source_url": "https://www.1boxoffice.com/en/contact-us",
     "scraped_at": "2026-10-07",
@@ -30,7 +30,7 @@
       },
       "items": [],
       "sort_order": 10,
-      "background_image_url": "https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/tixtransfer-contact-stadium-concert-v2-c2c9abf1.webp"
+      "background_image_url": "/stand-roar.webp"
     },
     {
       "key": "contact-form",
@@ -108,7 +108,7 @@
         "submission_enabled": true,
         "terms_href": "/terms-and-conditions",
         "privacy_href": "/privacy-policy",
-        "privacy_notice": "TixTransfer is committed to protecting and respecting your privacy. View our Privacy Policy."
+        "privacy_notice": "EPL World is committed to protecting and respecting your privacy. View our Privacy Policy."
       },
       "items": [],
       "sort_order": 20
@@ -254,7 +254,7 @@
     },
     {
       "key": "why-us",
-      "heading": "Why Fans Choose TixTransfer For Live Event Tickets",
+      "heading": "Why Fans Choose EPL World For Live Event Tickets",
       "subheading": "Our Benefits",
       "body": "",
       "extra": {

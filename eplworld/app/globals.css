@@ -270,3 +270,7 @@ button:disabled { cursor: wait; opacity: .65; }
 .rich-article ul { list-style: disc; padding-inline-start: 23px; }
 .rich-article ol { list-style: decimal; padding-inline-start: 23px; }
 .rich-article img { height: auto; border-radius: 8px; }
+.page-feature {display:flex;align-items:center;flex-wrap:wrap;gap:24px;margin-block:24px}
+.page-feature img {width:100%;max-height:360px;object-fit:cover;border-radius:16px}
+.page-feature h2 {font-weight:700;font-size:24px}
+.page-feature p {margin-block:10px;line-height:1.7}

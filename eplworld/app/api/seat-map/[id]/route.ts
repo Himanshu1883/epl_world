@@ -1,10 +1,10 @@
-import { django } from "@/lib/django";
+import { publicRead } from "@/lib/django";
 
 export async function GET(_:Request,{params}:{params:Promise<{id:string}>}) {
   const {id}=await params;
   if(!/^[\w-]{1,64}$/.test(id)) return new Response(null,{status:404});
   try {
-    const response=await django(`/api/events/${id}/seat-map/`);
+    const response=await publicRead(`/api/events/${id}/seat-map/`,300);
     if(!response.ok) return new Response(null,{status:response.status});
     const {data}=await response.json();
     const image=/^https:\/\//i.test(data.venue_image)?data.venue_image:"";

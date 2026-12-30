@@ -39,7 +39,7 @@ with connection.schema_editor() as editor:
 class TournamentImportTests(unittest.TestCase):
     def test_source_extraction_and_sanitization(self):
         source = '<h1>Cup Tickets</h1><div class="fc_tickets"><h2>History</h2><p>Article ' + 'text ' * 30 + '</p><script>secret()</script><a href="javascript:alert(1)">Bad</a><a href="/en/cup-tickets">Cup</a><table><tr><td>2026</td></tr></table></div>'
-        record = extract(source, 'https://www.tixtransfer.com/en/cup-tickets', 'en')
+        record = extract(source, 'https://tickets.eplworld.com/en/cup-tickets', 'en')
         self.assertNotIn('secret()', record['html'])
         self.assertNotIn('javascript:', record['html'])
         self.assertIn('<table>', record['html'])
@@ -47,13 +47,13 @@ class TournamentImportTests(unittest.TestCase):
         self.assertTrue(record['article_available'])
 
     def test_missing_article_keeps_metadata(self):
-        record = extract('<title>Cup</title><h1>تذاكر البطولة</h1>', 'https://www.tixtransfer.com/ar/cup-tickets', 'ar')
+        record = extract('<title>Cup</title><h1>تذاكر البطولة</h1>', 'https://tickets.eplworld.com/ar/cup-tickets', 'ar')
         self.assertFalse(record['article_available'])
         self.assertEqual(record['html'], '')
         self.assertEqual(record['title'], 'تذاكر البطولة')
 
     def test_preview_idempotence_and_arabic_extra(self):
-        en = {'title':'Cup Tickets','seo_title':'Cup','seo_description':'About the cup', 'text':'History', 'html':'<h2>History</h2><p>English article</p>', 'source_url':'https://www.tixtransfer.com/en/cup-tickets','sha256':'test','teams':[]}
+        en = {'title':'Cup Tickets','seo_title':'Cup','seo_description':'About the cup', 'text':'History', 'html':'<h2>History</h2><p>English article</p>', 'source_url':'https://tickets.eplworld.com/en/cup-tickets','sha256':'test','teams':[]}
         ar = {**en, 'title':'تذاكر البطولة','text':'تاريخ البطولة','html':'<h2>تاريخ البطولة</h2><p>النص العربي</p>'}
         seed = {'version':1,'tournaments':[{'slug':'cup-tickets','locales':{'en':en,'ar':ar}}]}
         with tempfile.TemporaryDirectory() as directory:

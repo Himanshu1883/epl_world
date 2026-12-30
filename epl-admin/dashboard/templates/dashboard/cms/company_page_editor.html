@@ -1,5 +1,5 @@
 {% extends 'dashboard/base.html' %}{% load static %}
-{% block title %}Edit {{ cms_page.title }} · TixTransfer{% endblock %}
+{% block title %}Edit {{ cms_page.title }} · EPL World{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'dashboard/popular-teams.css' %}"><link rel="stylesheet" href="{% static 'dashboard/company-pages.css' %}"><link rel="stylesheet" href="{% static 'dashboard/company-editor.css' %}">{% include 'dashboard/cms/includes/pages_ui_styles.html' %}{% endblock %}
 {% block workspace_topbar %}{% include 'dashboard/cms/includes/company_topbar.html' %}{% endblock %}
 {% block heading %}<span class="pt-title-icon cp-title-icon">{% include 'dashboard/cms/includes/company_icon.html' with name='document' %}</span>Edit Page: {{ cms_page.title }}{% endblock %}

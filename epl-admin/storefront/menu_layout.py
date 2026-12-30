@@ -17,21 +17,22 @@ GROUPS = {
     'cities': ('Cities', 'المدن'),
     'venues': ('Venues', 'أماكن الفعاليات'),
     'other': ('Other events', 'فعاليات أخرى'),
-    'discover': ('Discover TixTransfer', 'عن تيكس ترانسفر'),
+    'discover': ('Discover EPL World', 'عن إي بي إل وورلد'),
 }
 COPY = {
     'footer_heading': (DEFAULTS['footer_heading'], 'تجربتك القادمة تبدأ هنا'),
-    'footer_description': (DEFAULTS['footer_description'], 'استكشف مباريات كرة القدم وجولات الفنانين، وخطّط لفعاليتك القادمة حسب المدينة أو المكان.'),
+    'footer_description': (DEFAULTS['footer_description'], 'ابحث عن تذاكر المباريات حسب النادي أو البطولة أو الملعب.'),
     'cta_label': (DEFAULTS['cta_label'], 'ابحث عن تذاكر'),
     'footer_note': (DEFAULTS['footer_note'], 'قد تتغير مواعيد الفعاليات وأماكنها. تحقّق من تفاصيل الفعالية قبل ترتيب سفرك.'),
     'copyright': ('All rights reserved.', 'جميع الحقوق محفوظة.'),
 }
 LABELS = {
+    'Matches': 'المباريات', 'Clubs': 'الأندية', 'Tournaments': 'البطولات',
     'Blog': 'المدوّنة', 'Popular venues': 'أشهر الملاعب',
     'Football tickets': 'تذاكر كرة القدم', 'Concert tickets': 'تذاكر الحفلات', 'Other tickets': 'تذاكر أخرى',
     'Explore': 'استكشف', 'Top competitions': 'أبرز البطولات', 'Popular clubs': 'الأندية الأكثر شعبية',
     'Explore by city': 'استكشف حسب المدينة', 'Support': 'الدعم', 'Legal': 'المعلومات القانونية',
-    'Help centre': 'مركز المساعدة', 'Contact us': 'اتصل بنا', 'About TixTransfer': 'عن تيكس ترانسفر',
+    'Help centre': 'مركز المساعدة', 'Contact us': 'اتصل بنا', 'About EPL World': 'عن إي بي إل وورلد',
     'Terms and conditions': 'الشروط والأحكام', 'Privacy policy': 'سياسة الخصوصية',
     'Event calendar': 'جدول الفعاليات', 'All sports': 'جميع الرياضات',
     'Oasis Concerts 2027': 'حفلات أوايسس 2027', 'Oasis concert': 'حفلة أوايسس', 'Oasis': 'أوايسس',
@@ -91,7 +92,7 @@ def default_layout(site):
             key = row['href'].removeprefix('/en/').rstrip('/')
             if key not in ('cities', 'city', 'venues', 'stadiums'):
                 header.append({**row, 'kind': PANELS.get(key, 'link')})
-        if not any(row['kind'] == 'other' for row in header):
+        if not any(row['kind'] == 'other' or row['href']=='/en/advance-search' for row in header):
             header.append({'title': 'Other tickets', 'href': '/en/advance-search', 'kind': 'other'})
     footer = []
     for key in FOOTERS:
@@ -109,8 +110,8 @@ def default_layout(site):
             for key, (default, ar) in COPY.items()}
     copy['cta_label']['href'] = site.get('cta_url') or '/en/advance-search'
     return {'header': header, 'groups': groups, 'footer': footer, 'copy': copy, 'actions': [
-        {'title': 'Sell tickets', 'ar': 'بيع التذاكر', 'href': '/en/sell-your-tickets', 'kind': 'sell'},
-        {'title': 'Track order', 'ar': 'تتبع الطلب', 'href': '/en/track-order', 'kind': 'track'},
+        {'title': 'Sell tickets', 'ar': 'بيع التذاكر', 'href': '/en/sell', 'kind': 'sell'},
+        {'title': 'Track order', 'ar': 'تتبع الطلب', 'href': '/en/trackorder', 'kind': 'track'},
         {'title': 'Help centre', 'ar': 'مركز المساعدة', 'href': '/en/faq', 'kind': 'help'}]}
 
 

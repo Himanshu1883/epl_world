@@ -18,7 +18,7 @@
 .ep-workspace .option-form .errorlist{margin:0;padding:0;list-style:none;color:#b21b27;font-size:11px}
 @media(max-width:700px){.ep-workspace .option-form>form{grid-template-columns:1fr;padding:16px}}
 </style>{% endblock %}
-{% block title %}{{ title }} · Listing form options · TixTransfer{% endblock %}
+{% block title %}{{ title }} · Listing form options · EPL World{% endblock %}
 {% block content %}<div class="ep-workspace"><header class="ws-heading"><div><a href="{% url 'dashboard:listing-options' %}">← Listing form options</a><h1>{% if option %}{{ option.name }}{% else %}Add option{% endif %}</h1><p>{% if option %}{{ option.get_kind_display }}{% else %}A new choice for the "List tickets" form.{% endif %}</p></div></header>
 <section class="seo-card option-form"><form method="post">{% csrf_token %}
 {% if form.non_field_errors %}<div class="of-full">{{ form.non_field_errors }}</div>{% endif %}

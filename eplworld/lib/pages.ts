@@ -1,10 +1,10 @@
 import {cache} from "react";
-import {django} from "./django";
+import {publicRead} from "./django";
 import type {Locale} from "./locale";
 
-export type PageCopy = {title:string;description:string;sections:{key:string;heading:string;body:string;cta:string;limit?:number}[]};
+export type PageCopy = {target?:string;image?:string;link?:string;action?:string;alias?:string;title:string;description:string;sections:{key:string;heading:string;body:string;cta:string;image?:string;href?:string;limit?:number}[]};
 export const pagesFor = cache(async (lang:Locale):Promise<Record<string,PageCopy>>=>{
-  const res = await django(`/api/public/epl-pages/${lang}/`);
+  const res = await publicRead(`/api/public/epl-pages/${lang}/`,20);
   if(!res.ok) throw new Error("Content service unavailable");
   return res.json();
 });

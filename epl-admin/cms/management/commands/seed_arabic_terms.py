@@ -25,7 +25,7 @@ class Command(BaseCommand):
         if not isinstance(translations, dict):
             raise CommandError('Expected an object keyed by English passages.')
         sections = list(PageSection.objects.select_for_update().filter(
-            page__slug='tix-terms-and-conditions', page__is_published=True, is_visible=True).exclude(body=''))
+            page__slug='epl-company-terms-and-conditions', page__is_published=True, is_visible=True).exclude(body=''))
         if not sections:
             raise CommandError('No published terms sections found.')
         missing = set()

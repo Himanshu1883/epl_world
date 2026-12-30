@@ -4,5 +4,5 @@ Please upload the ticket files for listing {{ listing.public_ref }} in My Accoun
 
 As agreed when you listed, the hold of {{ sale.amount|money:sale.currency }} on your card ending {{ listing.card_last4 }} is released once the buyer has their tickets. If the tickets aren't delivered, the card can be charged.
 
-TixTransfer
+EPL World
 {{ site_url }}

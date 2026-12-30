@@ -23,7 +23,7 @@ def _event() -> dict:
 
 
 def _order() -> dict:
-    booking = {'pk': 1, 'booking_no': 'TT-SAMPLE1', 'quantity': 2, 'currency': 'GBP', 'total': '240.00',
+    booking = {'pk': 1, 'booking_no': 'EPL-SAMPLE1', 'quantity': 2, 'currency': 'GBP', 'total': '240.00',
                'email': 'fan@example.com', 'dialing_code': '+44', 'mobile': '7700900123',
                'supplier_booking_no': 'SB-100200', 'get_status_display': 'Confirmed'}
     card = {'event_month': 'Mar', 'event_day': '14', 'event_year': '2027', 'event_time': '17:30',
@@ -108,9 +108,9 @@ def sample_context(key: str, requested_by: str = '') -> dict:
         'listing.upload_reminder': {**_listing(), 'sale': _sale(), 'upload_by': timezone.localdate() + timedelta(days=2)},
         'listing.delivered': {**_listing(), 'sale': _sale(), 'hold_released': True},
         'listing.hold_failed': {**_listing(), 'sale': _sale(), 'reason': 'Your card was declined.',
-                                'booking': {'booking_no': 'TT-SAMPLE1'}},
+                                'booking': {'booking_no': 'EPL-SAMPLE1'}},
         'listing.hold_failed_team': {**_listing(), 'sale': _sale(), 'reason': 'Your card was declined.',
-                                     'booking': {'booking_no': 'TT-SAMPLE1'}},
+                                     'booking': {'booking_no': 'EPL-SAMPLE1'}},
         'ticket_request.received': _ticket_request(), 'ticket_request.team_alert': _ticket_request(),
         'system.test': {'requested_by': requested_by},
     }

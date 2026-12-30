@@ -20,7 +20,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         if '1box' in str(settings.DATABASES['default']['NAME']).lower():
-            raise CommandError('Use the Tixtransfer database, not the original 1box database.')
+            raise CommandError('Use the EPL World database, not the original 1box database.')
         candidates = ([Path(options['credentials']).expanduser()] if options['credentials'] else
             [settings.BASE_DIR / '.env.admin', settings.BASE_DIR.parent / '.env.admin'])
         path = next((candidate for candidate in candidates if candidate.is_file()), None)

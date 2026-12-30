@@ -1,5 +1,6 @@
 "use server";
 
+import { getCopy } from "@/lib/copy-server";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { django } from "@/lib/django";
@@ -24,8 +25,9 @@ async function postAuth(path: string, lang: Locale, body: Record<string, string>
 }
 
 export async function authenticateCustomer(mode: AccountAction, locale: Locale, previous: AuthState, form: FormData): Promise<AuthState> {
+  const ui = await getCopy("customer-actions");
   const lang = locale === "ar" ? "ar" : "en";
-  const t = (ar: string, en: string) => localize(lang, ar, en);
+  const t = (ar: string, en: string) => ui(localize(lang, ar, en));
   const email = String(form.get("email") || "").trim().slice(0, 254);
   const password = String(form.get("password") || "").slice(0, 256);
   const name = String(form.get("name") || "").trim().slice(0, 255);

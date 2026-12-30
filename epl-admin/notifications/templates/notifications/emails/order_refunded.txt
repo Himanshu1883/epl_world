@@ -6,5 +6,5 @@ Refunds usually reach your account within 5–10 working days, depending on your
 
 If you have any questions, reply to this email.
 
-Team TixTransfer
+Team EPL World
 {{ site_url }}

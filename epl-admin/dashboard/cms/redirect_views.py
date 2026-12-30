@@ -26,7 +26,7 @@ REMOVAL_CODES = (404, 410)
 
 def _own_hosts():
     host = (urlsplit(getattr(settings, 'FRONTEND_URL', '')).hostname or '').lower()
-    return {name for name in (host, 'uat.tixtransfer.com','www.tixtransfer.com','tixtransfer.com', '1boxoffice.com', 'www.1boxoffice.com') if name}
+    return {name for name in (host, 'uat.eplworld.com','tickets.eplworld.com','eplworld.com', '1boxoffice.com', 'www.1boxoffice.com') if name}
 
 
 def _as_path(value):

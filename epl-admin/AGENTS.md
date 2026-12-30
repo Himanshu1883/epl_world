@@ -1,4 +1,4 @@
-# Agent instructions — Tixtransfer backend
+# Agent instructions — EPL World backend
 
 This is a Django 5 / DRF backend. Humans read [README.md](README.md). Follow this file so you reuse code instead of copying it.
 

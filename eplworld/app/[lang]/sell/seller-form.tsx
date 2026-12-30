@@ -1,5 +1,6 @@
 "use client";
 
+import { useCopy } from "@/lib/copy-client";
 import { useState, type FormEvent } from "react";
 
 import { localize, type Locale } from "@/lib/locale";
@@ -12,7 +13,8 @@ const fields = [
 ] as const;
 
 export default function SellerForm({ terms, lang, labels }: { labels:Record<string,string>; terms: string; lang: Locale }) {
-  const t = (ar: string, en: string) => labels[en] || localize(lang, ar, en);
+  const ui = useCopy("sell-seller-form");
+  const t = (ar: string, en: string) => ui(localize(lang, ar, en), labels[en]);
   const [kind, setKind] = useState("individual");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);

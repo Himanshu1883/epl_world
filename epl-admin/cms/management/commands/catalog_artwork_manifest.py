@@ -10,7 +10,7 @@ from storefront.homepage import ensure_section
 from storefront.jobs import defer_rebuilds, request_rebuild
 
 FIELDS = ['id','file','original_name','title','seo_filename','alt_text','caption','rights','rights_owner','width','height','content_type','byte_size','library_path','variants']
-HERO = 'https://listmyticket.s3.eu-west-2.amazonaws.com/backend-uploads/tixtransfer/cms/home-hero-test-69c2fcce93.webp'
+HERO = f'{settings.FRONTEND_URL}/stand-roar.webp'
 
 class Command(BaseCommand):
     help = 'Export or apply S3 artwork assignments; never re-sync catalogue data.'

@@ -1,3 +1,4 @@
+from dashboard.cms.interface_copy import interface_editor
 from dashboard.storefront_settings import storefront_settings
 from dashboard.storefront_menus import storefront_menus
 from dashboard.cms.analytics_views import analytics_settings
@@ -52,6 +53,7 @@ from dashboard.cms.trust_views import trust_content
 from dashboard.storefront_homepage import homepage_sections
 
 urlpatterns = [
+    path("interface-copy/", interface_editor, name="interface-copy"),
     path("epl-pages/", epl_editor, name="epl-pages"),
     path('storefront/settings/', storefront_settings, name='storefront-settings'),
     path('storefront/menus/', storefront_menus, name='storefront-menus'),

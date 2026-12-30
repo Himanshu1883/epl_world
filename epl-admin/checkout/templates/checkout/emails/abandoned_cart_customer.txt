@@ -13,6 +13,6 @@ Complete my booking:
 
 Prices and availability are confirmed when you reserve your tickets again. The link opens your basket on any device and is valid for 7 days.
 
-Team TixTransfer
+Team EPL World
 {{ site_url }}
 {% endautoescape %}
